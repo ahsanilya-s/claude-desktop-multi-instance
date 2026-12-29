@@ -1,6 +1,6 @@
 # Final technical report, version 1.0.0
 
-29 December 2026. Nothing is published yet.
+29 December 2026.
 
 ## Result
 
@@ -33,5 +33,4 @@ its windows through documented Windows properties, and stays in the notification
 
 1. Install the release file on a PC with 0.1 instances and check the pinned icon.
 2. One real sign-in through sign-in links.
-3. First GitHub workflow run with the new program.
-4. The rest of the untested list in [TEST-RESULTS.md](TEST-RESULTS.md).
+3. The rest of the untested list in [TEST-RESULTS.md](TEST-RESULTS.md).

@@ -14,6 +14,8 @@
 
 The program suites last ran against the release configuration. Website check: 0 failures (tags, links, anchors, structured data).
 
+The program and script suites and PSScriptAnalyzer also pass on GitHub, on Windows Server 2022 and 2025.
+
 ## By hand, with a throwaway signed-out Claude in a test folder
 
 | Check | Result |
@@ -41,4 +43,3 @@ Two signed-in accounts were found, with figures of different ages. No settings w
 - Reopening after a real Claude update (the rule itself has a test).
 - That Claude Desktop uses the separate Claude Code folder once signed in.
 - Windows 10, Arm, Cowork in an extra Claude, a real screen reader.
-- The GitHub workflows with the new program, and PSScriptAnalyzer (not installed on this PC; the workflow runs it).

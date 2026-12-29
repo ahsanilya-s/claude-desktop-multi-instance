@@ -81,7 +81,7 @@ Use it only with accounts that are yours, and within Anthropic's
 | --- | --- |
 | Windows 11 Pro (build 26300), Claude Desktop 20.3155.1 | Automated tests, and by hand: own taskbar button, links to the right window, quit, normal Claude unaffected |
 | Install, "Run without installing", update and uninstall | By hand in a test folder on the same PC, with the debug build |
-| Windows Server 2022 and 2025 | Automated tests are set up on GitHub; first run with version 1.0 still to come |
+| Windows Server 2022 and 2025 | Automated tests on every change |
 | A complete browser sign-in through sign-in links; reopening after a real update | Built and tested in parts, not yet from start to finish |
 | Windows 10, Windows on Arm, Cowork in an extra Claude | Not tested. [Reports are welcome](https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues) |
 
