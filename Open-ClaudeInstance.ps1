@@ -91,7 +91,7 @@ param(
     [string]$Snapshot
 )
 
-$ToolVersion = '0.1.0'
+$ToolVersion = '1.0.0'
 
 if ($PSVersionTable.PSEdition -eq 'Core') {
     # Get-AppxPackage, the picker and the compiled title helper all need Windows PowerShell (.NET Framework).
@@ -249,7 +249,7 @@ function Get-ClaudeExe {
 function Get-MainDataDir {
     $root = Join-Path $env:LOCALAPPDATA 'Claude-Data'
     if (Test-Path $root) {
-        $d = Get-ChildItem $root -Directory -ErrorAction SilentlyContinue |
+        $d = Get-ChildItem $root -Directory -Filter 'Claude_*' -ErrorAction SilentlyContinue |
             Where-Object { Test-Path (Join-Path $_.FullName 'config.json') } | Select-Object -First 1
         if ($d) { return $d.FullName }
     }
@@ -260,9 +260,13 @@ function Get-InstanceDir([string]$InstName) { Join-Path $env:APPDATA "Claude-$In
 
 # A best guess: once you are signed in, Claude keeps a token cache entry in config.json.
 # Only the presence of that key is checked; the token itself is never read out or sent anywhere.
+# Claude is a packaged app, so Windows may keep its files in the package's own copy of the Roaming folder.
 function Test-SignedIn([string]$Dir) {
     $f = Join-Path $Dir 'config.json'
-    if (-not (Test-Path $f)) { return $false }
+    if (-not (Test-Path $f)) {
+        $f = Join-Path $env:LOCALAPPDATA ('Packages\Claude_pzs8sxrjxfjjc\LocalCache\Roaming\{0}\config.json' -f (Split-Path $Dir -Leaf))
+        if (-not (Test-Path $f)) { return $false }
+    }
     try { return ((Get-Content $f -Raw) -match '"oauth:tokenCache') } catch { return $false }
 }
 

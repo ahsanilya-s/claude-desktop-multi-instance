@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting. Please check the [troubleshooting page](https://ahsanilya-s.github.io/claude-desktop-multi-instance/faq.html) first.
+        Thanks for reporting. Please check the [troubleshooting page](https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/docs/TROUBLESHOOTING.md) first.
         Before you paste anything, remove names, email addresses and account details.
   - type: textarea
     id: what-happened
@@ -19,14 +19,14 @@ body:
     attributes:
       label: Steps to reproduce
       placeholder: |
-        1. Double-click "Claude 2" on the desktop
+        1. In Twinstance, choose Open for Claude 2
         2. ...
   - type: input
     id: tool-version
     attributes:
       label: Tool version
-      description: "Run: powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:USERPROFILE\\ClaudeInstances\\Open-ClaudeInstance.ps1\" -Version"
-      placeholder: claude-desktop-multi-instance 0.1.0
+      description: "Shown under Help and about. PowerShell version: run the script with -Version."
+      placeholder: Twinstance 1.0.0
     validations:
       required: true
   - type: input
@@ -48,6 +48,6 @@ body:
   - type: textarea
     id: list-output
     attributes:
-      label: Output of -List
-      description: The folder paths contain your Windows user name; replace it if you like.
+      label: Log
+      description: Help and about > Open log. Links and e-mail addresses are masked; check it before you paste.
       render: text

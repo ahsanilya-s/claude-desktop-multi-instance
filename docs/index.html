@@ -3,176 +3,152 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Run multiple Claude Desktop accounts on Windows | claude-desktop-multi-instance</title>
-<meta name="description" content="Free, open-source PowerShell script that runs several Claude Desktop windows side by side on Windows, each signed in to its own account, with numbered icons, window titles and a quick picker. Unofficial.">
+<title>Run multiple Claude Desktop accounts on Windows | Twinstance</title>
+<meta name="description" content="Use two or more Claude accounts at once on Windows, each in its own Claude Desktop window with its own sign-in and taskbar button. Free, open source, unofficial.">
 <link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="claude-desktop-multi-instance">
-<meta property="og:title" content="Run multiple Claude Desktop accounts side by side on Windows">
-<meta property="og:description" content="One PowerShell script: extra Claude Desktop instances with their own sign-in, numbered icons, labelled window titles and a picker. Free, MIT, unofficial.">
+<meta property="og:site_name" content="Twinstance">
+<meta property="og:title" content="Run multiple Claude Desktop accounts on Windows">
+<meta property="og:description" content="Use two or more Claude accounts at once on Windows, each in its own Claude Desktop window with its own sign-in and taskbar button. Free, open source, unofficial.">
 <meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/">
 <meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/social-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="claude-desktop-multi-instance: run several Claude Desktop accounts side by side on Windows">
+<meta property="og:image:alt" content="The Twinstance dashboard, listing several Claude Desktop accounts">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131a21" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/#app",
-      "name": "claude-desktop-multi-instance",
-      "alternateName": "Claude Desktop Multi-Instance for Windows",
-      "description": "PowerShell script that runs several Claude Desktop instances side by side on Windows, each with its own sign-in, settings and MCP servers, with numbered shortcut icons, labelled window titles and a picker window. Unofficial; not affiliated with Anthropic.",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Windows 10, Windows 11",
-      "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/",
-      "downloadUrl": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/releases/latest/download/claude-desktop-multi-instance.zip",
-      "softwareRequirements": "Claude Desktop for Windows; Windows PowerShell 5.1",
-      "license": "https://opensource.org/license/mit",
-      "isAccessibleForFree": true,
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "author": { "@type": "Person", "name": "Ahsan Ilyas", "url": "https://github.com/ahsanilya-s" }
-    },
-    {
-      "@type": "SoftwareSourceCode",
-      "name": "claude-desktop-multi-instance",
-      "codeRepository": "https://github.com/ahsanilya-s/claude-desktop-multi-instance",
-      "programmingLanguage": "PowerShell",
-      "runtimePlatform": "Windows PowerShell 5.1",
-      "license": "https://opensource.org/license/mit",
-      "targetProduct": { "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/#app" }
-    }
-  ]
+  "@type": "SoftwareApplication",
+  "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/#app",
+  "name": "Twinstance",
+  "description": "Twinstance opens Claude Desktop several times on one Windows PC, so you can use two or more Claude accounts at once, each in its own window with its own sign-in and settings. Unofficial; not made or endorsed by Anthropic.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "softwareVersion": "1.0.0",
+  "softwareRequirements": "Claude Desktop for Windows; .NET Framework 4.8",
+  "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/",
+  "downloadUrl": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/releases/latest",
+  "screenshot": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/dashboard.png",
+  "sameAs": "https://github.com/ahsanilya-s/claude-desktop-multi-instance",
+  "license": "https://opensource.org/license/mit",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Ahsan Ilyas",
+    "url": "https://github.com/ahsanilya-s"
+  }
 }
 </script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="in">
-  <a class="name" href="./">claude-desktop-multi-instance</a>
-  <nav aria-label="Sections">
-    <a href="#install">Install</a>
-    <a href="#use">Use</a>
-    <a href="#how">How it works</a>
-    <a href="#tested">Tested</a>
-    <a href="#limits">Limits</a>
+  <a class="name" href="./">Twinstance</a>
+  <nav aria-label="Site">
+    <a href="./" aria-current="page">Home</a>
     <a href="faq.html">FAQ</a>
+    <a href="usage-limits.html">Usage limits</a>
+    <a href="compare.html">Compare</a>
     <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">GitHub</a>
   </nav>
 </div></header>
 
-<main>
-<h1>Run multiple Claude Desktop accounts side by side on Windows</h1>
-<p class="lead">A free PowerShell script that opens extra copies of Claude Desktop, each signed in to its own account. Each copy has its own settings and MCP servers, a numbered icon, a window title like “Claude 2 - Work”, and a place in a one-key picker.</p>
-<p class="note">Unofficial community tool, not made or endorsed by Anthropic · MIT licence · no admin rights, no installer · <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">source on GitHub</a></p>
-
-<h2 id="install">Install</h2>
-<p>You need Windows 10 or 11 and <a href="https://claude.ai/download">Claude Desktop</a>. Paste this into PowerShell (no admin needed):</p>
-<pre><code>$dir = "$env:USERPROFILE\ClaudeInstances"
-$zip = "$env:TEMP\claude-desktop-multi-instance.zip"
-Invoke-WebRequest -UseBasicParsing https://github.com/ahsanilya-s/claude-desktop-multi-instance/releases/latest/download/claude-desktop-multi-instance.zip -OutFile $zip
-Expand-Archive $zip $dir -Force
-Unblock-File "$dir\Open-ClaudeInstance.ps1"
-powershell -NoProfile -ExecutionPolicy Bypass -File "$dir\Open-ClaudeInstance.ps1" -Setup</code></pre>
-<p>Expected output: <code>Desktop shortcuts ready: Claude 2, Claude - choose instance.</code></p>
-<ol>
-  <li>Double-click <b>Claude 2</b> on your desktop. A second Claude window opens.</li>
-  <li><b>Sign in with your email address</b>, and type the code from the email into the Claude 2 window. If the first button opens your browser, pick the email option instead; it may be under “Sign in another way”. Google and browser sign-in return to your normal Claude (<a href="https://github.com/anthropics/claude-code/issues/98549">known limitation</a>).</li>
-  <li>Open <b>Claude - choose instance</b> on your desktop to see all your instances.</li>
+<main id="main">
+<div class="top">
+<div>
+<h1>Run multiple Claude Desktop accounts on Windows</h1>
+<p>Twinstance opens Claude Desktop several times on one Windows PC, so you can use two or more Claude accounts at once, each in its own window with its own sign-in and settings. It is free and open source, and it leaves your normal Claude as it is.</p>
+<p class="get" id="install"><a class="button" href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/releases/latest">Download Twinstance</a> <span class="note">Windows 10 or 11 · under 1 MB · no admin rights</span></p>
+<ol class="steps">
+  <li><b>Install.</b> Open <code>Twinstance.exe</code> from the release page and choose <b>Install</b>. <a href="#smartscreen">Windows may warn you first</a>.</li>
+  <li><b>Add.</b> Choose <b>Set up Claude 2</b>. A second Claude window opens.</li>
+  <li><b>Sign in.</b> Continue with the other account's email address and type the <a href="#sign-in">code</a> into that window.</li>
 </ol>
-<p class="note">To look first: download the zip from the <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/releases/latest">latest release</a>, check it against <code>SHA256SUMS.txt</code>, read the one script, then run the last line. To update, paste the same commands again. Your instances, labels and sign-ins are kept.</p>
-
-<h2 id="what">What you get</h2>
-<div class="cols">
-  <ul>
-    <li><b>Separate accounts side by side.</b> Each instance is the real Claude Desktop with its own data folder: its own sign-in, settings and MCP servers.</li>
-    <li><b>Easy to tell apart.</b> Numbered shortcut icons, optional labels such as “Work”, and window titles that show in Alt+Tab and taskbar previews.</li>
-    <li><b>A quick picker.</b> Press 1-9 to open an instance, and see which are signed in and open.</li>
-    <li><b>A real Quit.</b> The X only hides Claude in the tray. Quit closes an extra instance properly and frees its memory.</li>
-    <li><b>Your normal Claude stays as it is.</b> The tool never changes or quits it.</li>
-  </ul>
-  <figure>
-    <img src="assets/picker.png" width="781" height="311" alt="The picker window lists Claude 1 (normal), Claude 2 Work, Claude 3 Client A and Claude 4, with columns for the label, sign-in state and window state, and buttons New instance, Set label, Quit and Open.">
-    <figcaption>The picker, with sample labels. The icons here are placeholders; on your PC they are your installed Claude icon with a number badge.</figcaption>
-  </figure>
+<p class="note">You need <a href="https://claude.com/download">Claude Desktop</a>. Twinstance is unofficial: Anthropic does not make or endorse it.</p>
 </div>
-<p><b>Who it is for:</b> anyone with a work account and a personal account, such as an employer's Team or Enterprise seat plus a personal plan, and consultants or developers who keep a separate Claude setup per client. Claude Desktop runs one account per Windows user. <a href="https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account">Anthropic's help center</a> describes switching between accounts with different emails as logging out and back in.</p>
+<figure>
+  <a href="assets/dashboard.png">
+  <picture>
+    <source srcset="assets/dashboard-dark.png" media="(prefers-color-scheme: dark)">
+    <img src="assets/dashboard.png" width="1000" height="439" alt="The Twinstance dashboard: a list of Claude windows, each with its name and email address, the share of the five-hour and weekly limits used, a status, and a button to open it.">
+  </picture>
+  </a>
+  <figcaption>Every Claude in one list. Figures are the last ones Claude saved on your PC, not live.</figcaption>
+</figure>
+</div>
 
-<h2 id="use">Everyday use</h2>
-<div class="table"><table>
-  <tr><th>To</th><th>Do this</th></tr>
-  <tr><td>Open Claude 2</td><td>Double-click <b>Claude 2</b> on the desktop</td></tr>
-  <tr><td>See all instances</td><td>Double-click <b>Claude - choose instance</b>, then press the instance's number (Enter opens the selected row, Esc closes)</td></tr>
-  <tr><td>Add Claude 3, 4, …</td><td>Picker → <b>New instance</b></td></tr>
-  <tr><td>Name an instance</td><td>Picker → <b>Set label</b>. The shortcut and window title change within seconds</td></tr>
-  <tr><td>Close an instance completely</td><td>Picker → select it → <b>Quit</b></td></tr>
-  <tr><td>Open your normal Claude</td><td>From the Start menu as usual, or picker → Claude 1</td></tr>
+<h2 id="what">What it does</h2>
+<ul class="two">
+  <li><b>Opens several Claudes side by side.</b> Each one is the Claude Desktop you installed, unmodified, with its own data folder.</li>
+  <li><b>Keeps them apart.</b> Each extra Claude has its own taskbar button, a numbered icon in a colour you pick, and a title such as “Claude 2 - Work”.</li>
+  <li><b>Shows who is where.</b> Open or closed, signed in or out, the email address, and the five-hour and weekly use Claude last saved.</li>
+  <li><b>Reminds you.</b> When a limit has reset, when a new figure shows 80% or more, or at a time you type in.</li>
+  <li><b>Reopens after updates.</b> A Claude update closes every window and restarts only the first. Twinstance is built to open the others again.</li>
+  <li><b>Tidies up.</b> Rename, quit, restart or remove an extra Claude, with or without its data.</li>
+</ul>
+<p>The taskbar buttons, reminders and reopening work while Twinstance runs. It stays in the notification area, next to the clock.</p>
+
+<h2 id="separate">What is separate and what is shared</h2>
+<div class="table" role="region" aria-label="What is separate and what is shared" tabindex="0"><table>
+<thead><tr><th scope="col">Separate for each Claude</th><th scope="col">Shared</th></tr></thead>
+<tbody>
+<tr><td>Sign-in</td><td>Usage limits, if two windows use the <b>same</b> account</td></tr>
+<tr><td>Settings and cache</td><td>Chats, if two windows use the same account: chats belong to the account, not the window</td></tr>
+<tr><td>Connectors (MCP servers) set up in that window</td><td>The Quick Entry shortcut and Claude's own “open at login” setting</td></tr>
+<tr><td>Taskbar button, icon and title</td><td>The Claude in Chrome connection</td></tr>
+<tr><td>Claude Code settings: your choice, separate by default</td><td>Claude's tray icon and the name “Claude” on its notifications</td></tr>
+</tbody>
 </table></div>
 
-<h3 id="cli">Command line</h3>
-<p>Run <code>powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\ClaudeInstances\Open-ClaudeInstance.ps1"</code> with one of these options:</p>
-<div class="table"><table>
-  <tr><th>Options</th><th>What it does</th></tr>
-  <tr><td><i>(none)</i> or <code>-Name Instance2</code></td><td>Opens Claude 2, and creates it on first use</td></tr>
-  <tr><td><code>-Name Instance3</code></td><td>Opens Claude 3. Any name of letters, digits and dashes works</td></tr>
-  <tr><td><code>-Name Instance2 -Label Work</code></td><td>Sets the label without opening it</td></tr>
-  <tr><td><code>-Name Instance2 -Quit</code></td><td>Quits Claude 2 properly. Never touches your normal Claude</td></tr>
-  <tr><td><code>-Picker</code> · <code>-List</code></td><td>Shows the picker · prints every instance with its state and data folder</td></tr>
-  <tr><td><code>-Setup</code> · <code>-Version</code></td><td>Rebuilds icons and shortcuts · prints the version</td></tr>
-</table></div>
+<h2 id="sign-in">Why sign-in can land in the wrong window</h2>
+<p>Windows sends every <code>claude:</code> link to one program, normally your first Claude. So a Google sign-in or an email link meant for Claude 2 can finish in Claude 1 (<a href="https://github.com/anthropics/claude-code/issues/98549">#98549</a>). There are two ways round it:</p>
+<ul>
+  <li><b>Email code. Nothing to set up.</b> In the new window, continue with your email address and type the code from the email there. Do not click the link on this PC. If you see only a link, open it on another device such as your phone: <a href="https://support.claude.com/en/articles/13189465-logging-in-to-your-claude-account">it then shows a code</a>.</li>
+  <li><b>Sign-in links. Set up once.</b> In Twinstance choose <b>Set up sign-in links</b>, then pick Twinstance for the link type CLAUDE in Windows Settings. Sign-in links then go to the window you are signing in to. If that is not clear, Twinstance asks. It never stores, logs or sends a link.</li>
+</ul>
 
-<h2 id="how">How it works</h2>
-<p>Claude Desktop is an Electron app. Electron and Chromium accept a <code>--user-data-dir</code> switch, and the app's “only one copy” lock belongs to that data folder, so a copy started with another folder runs alongside your normal Claude. The script:</p>
+<h2 id="limits">Limits, stated plainly</h2>
+<ul>
+  <li><b>It does not give you more usage.</b> It does not bypass or raise any limit. See <a href="usage-limits.html">how the limits work</a>.</li>
+  <li><b>Usage figures are not live.</b> They can be hours or days old, or missing. The live figure is in Claude under Settings &gt; Usage.</li>
+  <li><b>Each open Claude needs its own memory,</b> hundreds of megabytes. Quit the ones you are not using.</li>
+  <li><b>A Claude update can break it.</b> Some of the files it reads are undocumented and may change.</li>
+  <li><b>Follow Anthropic's terms.</b> Use accounts that are yours, such as one for work and one for personal use. See <a href="faq.html#allowed">is it allowed?</a></li>
+  <li><b>Windows only.</b> For macOS and Linux see <a href="compare.html#tools">other tools</a>.</li>
+</ul>
+<h3 id="tested">Tested, and not tested yet</h3>
+<ul>
+  <li><b>Tested on 29 December 2026</b> with Windows 11 Pro (build 26300) and Claude Desktop 20.3155.1: automated tests, plus a live check with a signed-out second Claude. Its own taskbar button, delivery of a link to the right window, bringing the window forward and quitting all worked. The normal Claude was not affected.</li>
+  <li><b>Not tested yet:</b> a complete browser or email-link sign-in through Twinstance, separate Claude Code settings once signed in, reopening after a real Claude update, Windows 10, Windows on Arm, and Cowork in an extra window.</li>
+</ul>
+
+<h2 id="privacy">Privacy</h2>
+<p>Twinstance makes no network requests. It does not read your passwords, only checks whether a sign-in is stored, and does not change Claude's files. It reads usage figures, account details such as your email address, and limit messages that Claude saved on your PC. <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/SECURITY.md">SECURITY.md</a> has the full list.</p>
+
+<h2 id="smartscreen">“Windows protected your PC”</h2>
+<p>Twinstance is not code-signed, so Windows may show this warning. Microsoft shows it for <a href="https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation">unsigned files it does not know yet</a>. Before you go on, check that your file is the published one:</p>
 <ol>
-  <li>Finds the installed Claude Desktop: the MSIX version from claude.ai or the Microsoft Store, or the older per-user installer.</li>
-  <li>Starts it with <code>--user-data-dir="%APPDATA%\Claude-&lt;Name&gt;"</code>.</li>
-  <li>Starts a helper of about 2 MB, compiled on your PC from source in the script. The helper keeps the window title and exits with that instance.</li>
+  <li>Download only from the <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/releases/latest">release page</a>.</li>
+  <li>Run this in PowerShell and compare the result with <code>SHA256SUMS.txt</code> on that page:
+<pre><code>Get-FileHash "$env:USERPROFILE\Downloads\Twinstance.exe"</code></pre></li>
+  <li>If they match and you trust the source, choose <b>More info</b>, then <b>Run anyway</b>.</li>
 </ol>
-<p>The script makes no network requests and needs no admin rights. <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/SECURITY.md">SECURITY.md</a> lists exactly what it reads and writes.</p>
-
-<h2 id="tested">Tested setups</h2>
-<div class="table"><table>
-  <tr><th>Setup</th><th>Status</th></tr>
-  <tr><td>Windows 11 Pro 64-bit (build 26300), Claude Desktop 4.23118.0 (MSIX from claude.ai), Windows PowerShell 5.1</td><td>Tested by hand in November 2026: open, sign-in with an email code, labels, titles, picker, Quit</td></tr>
-  <tr><td>Windows Server 2022 and 2025 on GitHub Actions</td><td>Automated tests on every change</td></tr>
-  <tr><td>Windows 10 · Windows on Arm · the older Claude installer</td><td>Not tested yet. Reports are welcome</td></tr>
-  <tr><td>PowerShell 7 (<code>pwsh</code>)</td><td>Not supported. Use Windows PowerShell; the shortcuts already do</td></tr>
-  <tr><td>macOS, Linux</td><td>Not supported. See the alternatives below</td></tr>
-</table></div>
-
-<h2 id="limits">Limitations</h2>
-<ul>
-  <li><b>It is unofficial.</b> A Claude Desktop update can change how the app starts. One 2026 Store build ignored <code>--user-data-dir</code> (<a href="https://github.com/anthropics/claude-code/issues/103068">#103068</a>); the current version works again.</li>
-  <li><b>Sign-in in extra instances needs an email code.</b> Google and browser sign-in finish in your normal Claude (<a href="https://github.com/anthropics/claude-code/issues/98549">#98549</a>).</li>
-  <li><b>Self-updates can restart an instance as your normal profile</b> (<a href="https://github.com/anthropics/claude-code/issues/104138">#104138</a>). Close it and reopen it from its shortcut.</li>
-  <li><b>Memory.</b> Each open instance is a full Claude Desktop, around 1 GB on the maintainer's PC. Quit the ones you are not using.</li>
-  <li><b>Use it for accounts that are yours.</b> Anthropic's <a href="https://www.anthropic.com/legal/consumer-terms">Consumer Terms</a> forbid sharing accounts. Its <a href="https://www.anthropic.com/legal/aup">Usage Policy</a> forbids using extra accounts to evade bans or detection.</li>
-</ul>
-<p>More answers: <a href="faq.html">FAQ and troubleshooting</a>.</p>
-
-<h2 id="alternatives">Alternatives</h2>
-<p>Other community projects, listed for convenience and not reviewed:</p>
-<ul>
-  <li><b>Windows:</b> <a href="https://github.com/vodongha/claude-desktop-clone">claude-desktop-clone</a>, <a href="https://github.com/Zoltak-Dev/ai-multi-instance">ai-multi-instance</a>, <a href="https://github.com/Oizopower/ClaudeSwitch">ClaudeSwitch</a>, <a href="https://github.com/longnc100500/claude-desktop-profiles">claude-desktop-profiles</a></li>
-  <li><b>macOS:</b> <a href="https://github.com/jmdarre-v/claude-multiprofile">claude-multiprofile</a>, <a href="https://github.com/sarhej/claude-fix">claude-fix</a></li>
-  <li><b>Without a tool:</b> a separate Windows user account per Claude account, or claude.ai in a separate browser profile.</li>
-</ul>
-
-<h2 id="contribute">Contribute and get help</h2>
-<p>
-  <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Issues</a> ·
-  <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Discussions</a> ·
-  <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/CONTRIBUTING.md">Contributing guide</a> ·
-  <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/SECURITY.md">Security policy</a> ·
-  <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/releases">Releases</a>
-</p>
+<p>A work PC, or Smart App Control on Windows 11, may block unsigned programs completely. You can also <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">read the code</a> and build it yourself.</p>
+<p>The earlier PowerShell version (0.1) is still available as <code>claude-desktop-multi-instance.zip</code>: <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/docs/POWERSHELL.md">how to use it</a>.</p>
 </main>
 
 <footer>
-  MIT licence © 2026 Ahsan Ilyas. Claude and Anthropic are trademarks of Anthropic. This project is not affiliated with, endorsed by or sponsored by Anthropic, and contains no Anthropic code or artwork.
+  <p>Twinstance is unofficial. It is not made, endorsed or sponsored by Anthropic. Claude and Anthropic are trademarks of Anthropic.</p>
+  <p>MIT licence © 2026 Ahsan Ilyas · <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/SECURITY.md">Security</a> · <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a problem</a> · <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> · Page updated 29 December 2026</p>
 </footer>
 <script src="assets/site.js"></script>
 </body>

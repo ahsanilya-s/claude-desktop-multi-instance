@@ -7,8 +7,10 @@
 /claude-256.png
 /claude.ico
 
-# Build output (tools\Build-Release.ps1)
+# Build output
 /dist/
+bin/
+obj/
 
 # Editors and Windows
 .vscode/

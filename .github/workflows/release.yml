@@ -15,7 +15,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Run tests
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Test the program
+        shell: powershell
+        run: |
+          dotnet run --project tests\Twinstance.Tests -c Release
+          if ($LASTEXITCODE -ne 0) { throw 'Tests failed.' }
+
+      - name: Test the PowerShell version
         shell: powershell
         run: .\tests\Run-Tests.ps1
 
@@ -31,6 +41,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
-          gh release create $env:TAG dist/claude-desktop-multi-instance.zip dist/SHA256SUMS.txt `
+          gh release create $env:TAG dist/Twinstance.exe dist/claude-desktop-multi-instance.zip dist/SHA256SUMS.txt `
             --title $env:TAG --notes-file dist/RELEASE_NOTES.md --verify-tag
           if ($LASTEXITCODE -ne 0) { throw "gh release create failed with exit code $LASTEXITCODE" }

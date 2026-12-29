@@ -4,6 +4,6 @@
 
 ## How I tested
 
-- [ ] `powershell -NoProfile -ExecutionPolicy Bypass -File tests\Run-Tests.ps1` passes
-- [ ] Tried it by hand with Claude Desktop (version: ...). This is needed for changes to opening, quitting, titles or the picker
+- [ ] `dotnet run --project tests\Twinstance.Tests` passes (program), or `tests\Run-Tests.ps1` (script)
+- [ ] Tried it by hand with Claude Desktop (version: ...). This is needed for changes to opening, quitting, taskbar buttons, links or usage
 - [ ] Updated `README.md` and the `Unreleased` part of `CHANGELOG.md` if users will notice the change

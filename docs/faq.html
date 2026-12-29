@@ -3,146 +3,187 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FAQ and troubleshooting: multiple Claude Desktop accounts on Windows | claude-desktop-multi-instance</title>
-<meta name="description" content="Answers about running several Claude Desktop instances on Windows: signing in to a second account, where data is stored, removing an instance, and fixing common problems.">
+<title>FAQ: two Claude accounts at once on Windows | Twinstance</title>
+<meta name="description" content="Short answers: how to use two Claude Desktop accounts at once on Windows, whether it is allowed, what happens to usage limits, and how to fix sign-in problems.">
 <link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/faq.html">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="claude-desktop-multi-instance">
-<meta property="og:title" content="FAQ and troubleshooting: multiple Claude Desktop accounts on Windows">
-<meta property="og:description" content="Signing in to a second account, where data is stored, removing an instance, and fixing common problems.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Twinstance">
+<meta property="og:title" content="Questions about running two Claude accounts on Windows">
+<meta property="og:description" content="Short answers: how to use two Claude Desktop accounts at once on Windows, whether it is allowed, what happens to usage limits, and how to fix sign-in problems.">
 <meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/faq.html">
 <meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Twinstance dashboard, listing several Claude Desktop accounts">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131a21" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    { "@type": "Question", "name": "Can I use two Claude accounts at the same time in Claude Desktop on Windows?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Not with Claude Desktop alone; it runs one account per Windows user. This free script starts extra copies of the installed app, each with its own data folder (via the --user-data-dir switch), so each copy can be signed in to a different account at the same time." } },
-    { "@type": "Question", "name": "Why does signing in to the second instance finish in my normal Claude?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Google and browser sign-in return to the app through a claude:// link, and Windows hands that link to the first Claude that is running. In an extra instance, sign in with your email address and type the emailed code into that instance's window." } },
-    { "@type": "Question", "name": "Is this an official Anthropic tool?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. It is an independent open-source script (MIT licence) that starts the official Claude Desktop you already installed. It is not affiliated with or endorsed by Anthropic." } },
-    { "@type": "Question", "name": "Does it modify Claude Desktop or my normal Claude?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. It does not patch or inject into the app, and it never changes or quits your normal Claude. It starts the installed app with a separate data folder and renames the extra windows' titles." } },
-    { "@type": "Question", "name": "Does it get around usage limits?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. Each instance uses the account you sign in with, under that account's limits. Anthropic's terms forbid sharing accounts and using extra accounts to evade bans or detection, so use it only for accounts that are yours." } },
-    { "@type": "Question", "name": "Where does each instance keep its data?",
-      "acceptedAnswer": { "@type": "Answer", "text": "In %APPDATA%\\Claude-<Name> (sign-in, settings, MCP configuration, cache), with Claude's logs in %LOCALAPPDATA%\\Claude-<Name>\\logs. Your chats stay in your Claude account." } },
-    { "@type": "Question", "name": "How do I remove an instance?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Quit it in the picker, delete its desktop shortcut, delete %APPDATA%\\Claude-<Name> and %LOCALAPPDATA%\\Claude-<Name>, and remove its entry from instances.json in the tool's folder." } },
-    { "@type": "Question", "name": "Does it work on macOS, Linux or with PowerShell 7?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. It is for Windows 10 and 11 with Windows PowerShell 5.1, which is built into Windows. Community projects for macOS exist, such as claude-multiprofile and claude-fix." } }
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/faq.html",
+      "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/faq.html",
+      "name": "Questions about running two Claude accounts on Windows",
+      "description": "Short answers: how to use two Claude Desktop accounts at once on Windows, whether it is allowed, what happens to usage limits, and how to fix sign-in problems.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-29",
+      "about": {
+        "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/#app"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Twinstance",
+          "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "FAQ",
+          "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/faq.html"
+        }
+      ]
+    }
   ]
 }
 </script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="in">
-  <a class="name" href="./">claude-desktop-multi-instance</a>
-  <nav aria-label="Sections">
-    <a href="./#install">Install</a>
-    <a href="./#use">Use</a>
-    <a href="./#how">How it works</a>
-    <a href="#faq">FAQ</a>
-    <a href="#troubleshooting">Troubleshooting</a>
+  <a class="name" href="./">Twinstance</a>
+  <nav aria-label="Site">
+    <a href="./">Home</a>
+    <a href="faq.html" aria-current="page">FAQ</a>
+    <a href="usage-limits.html">Usage limits</a>
+    <a href="compare.html">Compare</a>
     <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">GitHub</a>
   </nav>
 </div></header>
 
-<main>
-<h1>FAQ and troubleshooting</h1>
-<p class="note">For <a href="./">claude-desktop-multi-instance</a>, a free script that runs several Claude Desktop accounts side by side on Windows. Unofficial, not affiliated with Anthropic.</p>
+<main id="main">
+<h1>Questions about running two Claude accounts on Windows</h1>
+<p class="jump">Jump to: <a href="#basics">Basics</a> · <a href="#rules">Rules and safety</a> · <a href="#sign-in">Signing in</a> · <a href="#usage">Usage limits</a> · <a href="#data">Data and removal</a> · <a href="#fix">Fix a problem</a></p>
 
-<h2 id="troubleshooting">Troubleshooting</h2>
-<details open><summary>Claude 2 is still signed out, or the sign-in finished in my normal Claude</summary>
-  <p>Google and browser sign-in return through a <code>claude://</code> link, which Windows hands to the first Claude that is running (<a href="https://github.com/anthropics/claude-code/issues/98549">#98549</a>). In Claude 2, sign in with your <b>email address</b> and type the code from the email into the Claude 2 window. If the first button opens your browser, look for the email option, which may be under “Sign in another way”.</p>
-</details>
-<details open><summary>Claude 2 opened with my normal account</summary>
-  <p>It was started without its own data folder, for example when Claude restarted itself after an update (<a href="https://github.com/anthropics/claude-code/issues/104138">#104138</a>). Close that window and open Claude 2 from its desktop shortcut or the picker.</p>
-</details>
-<details open><summary>Claude 2 shows a blank white window</summary>
-  <p>In the picker, select Claude 2, click <b>Quit</b>, then open it again. On the maintainer's PC this happened after Claude 2 had been hidden in the tray for a long time while memory was low. Quitting instances you are not using avoids it.</p>
-</details>
-<details><summary>Clicking the shortcut does nothing</summary>
-  <p>An open instance only hidden in the tray comes forward when you click its shortcut. If nothing appears:</p>
-  <ul>
-    <li>Run <code>-List</code> to see whether it is open, then Quit it in the picker and open it again.</li>
-    <li>Check that the tool's folder still exists.</li>
-    <li>If you moved the folder, run <code>-Setup</code> again from its new place.</li>
-  </ul>
-</details>
-<details><summary>The window title stays “Claude”</summary>
-  <p>The title helper starts once the window exists, which can take up to 30 seconds. Check that <code>bin\ClaudeTitleKeeper-v1.exe</code> exists in the tool's folder, and that antivirus did not block it. It is compiled on your PC, so it is unsigned.</p>
-</details>
-<details><summary>“Claude Desktop is not installed for this Windows account”</summary>
-  <p>Install Claude Desktop from <a href="https://claude.ai/download">claude.ai/download</a> while you are signed in to Windows as yourself, then run <code>-Setup</code>.</p>
-</details>
-<details><summary>“Running scripts is disabled on this system”</summary>
-  <p>Use the full command, which allows this one script without changing your system policy:</p>
-  <pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\ClaudeInstances\Open-ClaudeInstance.ps1" -Setup</code></pre>
-  <p>The desktop shortcuts use the same method.</p>
-</details>
-<details><summary>The download fails with “Could not create SSL/TLS secure channel”</summary>
-  <p>This happens on older Windows 10. Run this line first, then the install commands again:</p>
-  <pre><code>[Net.ServicePointManager]::SecurityProtocol = 'Tls12'</code></pre>
-</details>
-<details><summary>The script says PowerShell 7 is not supported</summary>
-  <p>Run it with Windows PowerShell (<code>powershell.exe</code>), which is built into Windows. The picker, the app lookup and the title helper need it.</p>
-</details>
+<h2 id="basics">Basics</h2>
+<h3 id="two">Can I use two Claude accounts at the same time in Claude Desktop?</h3>
+<p><b>Yes, with a second window that has its own data folder.</b> Claude Desktop holds one sign-in per data folder. Twinstance starts the same app again with another folder, so each window can be signed in to a different account. Without a tool like this, Anthropic's help page says to <a href="https://support.claude.com/en/articles/13189465-logging-in-to-your-claude-account">log out and log in with the other address</a>.</p>
 
-<h2 id="faq">Questions</h2>
-<h3>Can I use two Claude accounts at the same time in Claude Desktop on Windows?</h3>
-<p>Not with Claude Desktop alone; it runs one account per Windows user. This script starts extra copies of the installed app, each with its own data folder (via the <code>--user-data-dir</code> switch), so each copy can be signed in to a different account at the same time.</p>
-<h3>Why does signing in to the second instance finish in my normal Claude?</h3>
-<p>Google and browser sign-in return to the app through a <code>claude://</code> link, and Windows hands that link to the first Claude that is running. In an extra instance, sign in with your email address and type the emailed code into that instance's window.</p>
-<h3>Is this an official Anthropic tool?</h3>
-<p>No. It is an independent open-source script (MIT licence) that starts the official Claude Desktop you already installed. It is not affiliated with or endorsed by Anthropic.</p>
-<h3>Does it modify Claude Desktop or my normal Claude?</h3>
-<p>No. It does not patch or inject into the app, and it never changes or quits your normal Claude. It starts the installed app with a separate data folder and renames the extra windows' titles.</p>
-<h3>Does it get around usage limits?</h3>
-<p>No. Each instance uses the account you sign in with, under that account's limits. Anthropic's <a href="https://www.anthropic.com/legal/consumer-terms">Consumer Terms</a> forbid sharing accounts, and its <a href="https://www.anthropic.com/legal/aup">Usage Policy</a> forbids using extra accounts to evade bans or detection. Use it only for accounts that are yours.</p>
-<h3>Can two instances use the same account?</h3>
-<p>Yes, just as you can use Claude on two devices. This is handy if you want two different MCP server setups.</p>
-<h3>Where does each instance keep its data?</h3>
+<h3 id="install">How do I install it?</h3>
+<p><b>Download <code>Twinstance.exe</code> from the <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/releases/latest">latest release</a>, open it and choose Install.</b> It installs for your Windows user only and needs no admin rights. You need Windows 10 or 11 with .NET Framework 4.8, which is part of Windows 10 1903 and later and of Windows 11, and Claude Desktop.</p>
+
+<h3 id="how-many">How many Claudes can I open?</h3>
+<p><b>Twinstance sets no fixed number. Memory is the practical limit.</b> Each open Claude uses hundreds of megabytes of its own.</p>
+
+<h3 id="free">Is it free?</h3>
+<p><b>Yes.</b> It is open source under the MIT licence. You still need a Claude account for each window, on whatever plan that account has.</p>
+
+<h3 id="keep-running">Does Twinstance have to stay open?</h3>
+<p><b>For some things, yes.</b> The separate taskbar buttons, reminders and reopening after an update need Twinstance running in the notification area. Claudes that are already open stay open if you exit it.</p>
+
+<h3 id="platforms">Does it work on macOS or Linux?</h3>
+<p><b>No, Windows only.</b> The <a href="compare.html#tools">comparison page</a> lists projects that say they support macOS or Linux.</p>
+
+
+<h2 id="rules">Rules and safety</h2>
+<h3 id="allowed">Is it allowed by Anthropic?</h3>
+<p><b>We found no rule against having more than one account, but Anthropic has not approved this tool, and we cannot promise how it will act.</b> This is what its pages said when we read them on 29 December 2026:</p>
 <ul>
-  <li><b>Sign-in, settings, MCP configuration and cache:</b> <code>%APPDATA%\Claude-&lt;Name&gt;</code>.</li>
-  <li><b>Claude's logs:</b> <code>%LOCALAPPDATA%\Claude-&lt;Name&gt;\logs</code>.</li>
-  <li><b>The tool's own settings</b> (numbers and labels): <code>instances.json</code> in the folder you installed the tool to.</li>
-  <li><b>Your chats:</b> in your Claude account, as always.</li>
+  <li>The <a href="https://www.anthropic.com/legal/consumer-terms">Consumer Terms</a> set no limit on accounts per person. They do forbid sharing your login, letting others use your account, and bypassing protective measures.</li>
+  <li>The <a href="https://www.anthropic.com/legal/aup">Usage Policy</a> forbids creating or using several accounts to avoid detection, or another account to get around a ban.</li>
+  <li>Anthropic's own Claude Code guide describes <a href="https://code.claude.com/docs/en/authentication">staying signed in to several accounts at once</a>, such as work and personal. That is about Claude Code, not about this tool or Claude Desktop.</li>
 </ul>
-<h3>How do I remove an instance?</h3>
+<p>Use accounts that are yours, for a normal reason such as keeping work and personal apart. If your employer provides the account, its rules apply too. Read the current terms yourself: this is not legal advice.</p>
+
+<h3 id="ban">Can I be banned for using two accounts?</h3>
+<p><b>Nobody outside Anthropic can rule that out.</b> The rules we found are aimed at sharing accounts, evading bans and avoiding detection. If you want certainty, ask <a href="https://support.claude.com/">Anthropic support</a>.</p>
+
+<h3 id="official">Is Twinstance an official Anthropic app?</h3>
+<p><b>No.</b> It is an independent project by Ahsan Ilyas. Anthropic does not make, endorse or support it.</p>
+
+<h3 id="safe">Is it safe? What can it see?</h3>
+<p><b>It makes no network requests and does not read your passwords or use your stored sign-in.</b> It only checks whether a sign-in is stored, and reads your email address, usage figures and limit messages from files Claude saved on your PC. The code is <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">public</a>, and <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/SECURITY.md">SECURITY.md</a> lists what it reads and writes. It has no code signature and no outside audit.</p>
+
+<h3 id="warning">Why does Windows warn me about the download?</h3>
+<p><b>Because the file is not code-signed.</b> See <a href="./#smartscreen">how to check the file first</a>.</p>
+
+<h3 id="modify">Does it change my normal Claude?</h3>
+<p><b>No.</b> It never quits your normal Claude or changes its files. You can still open that Claude the usual way.</p>
+
+
+<h2 id="sign-in">Signing in</h2>
+<h3 id="wrong-window">Why did sign-in open in my first Claude?</h3>
+<p><b>Windows sends every <code>claude:</code> link to one program, normally the first Claude.</b> Sign in to the new window with an email code instead of the link, or <a href="./#sign-in">set up sign-in links</a> once.</p>
+
+<h3 id="google">Can I use Google sign-in in the second Claude?</h3>
+<p><b>That is what the sign-in links setting is for.</b> Choose <b>Set up sign-in links</b> in Twinstance and pick Twinstance for the link type CLAUDE in Windows Settings. Link delivery to the right window has been tested. A complete Google sign-in through it has not been tested yet, so use the email code if it fails.</p>
+
+<h3 id="wrong-account">The browser offers the wrong account. What now?</h3>
+<p><b>Your browser is still signed in to the first account.</b> Choose another account there, or use the email code.</p>
+
+
+<h2 id="usage">Usage limits</h2>
+<h3 id="more-usage">Does a second window give me more usage?</h3>
+<p><b>No, not on the same account.</b> Two windows on one account share one limit. Different accounts each have their own limits. Twinstance does not bypass, pool or raise them.</p>
+
+<h3 id="reset">When does my limit reset?</h3>
+<p><b>The five-hour limit resets five hours after your first message. The weekly limit resets at a fixed time that Anthropic assigns to your account.</b> See <a href="usage-limits.html">how the limits work</a>.</p>
+
+<h3 id="old-figure">Why is the usage figure old or missing?</h3>
+<p><b>Twinstance can only show what Claude last saved on this PC.</b> Open Settings &gt; Usage in that Claude for the live figure. See <a href="usage-limits.html#shown">what each figure means</a>.</p>
+
+
+<h2 id="data">Data and removal</h2>
+<h3 id="where">Where is the data of each Claude?</h3>
+<p><b>In its own folder under <code>%LOCALAPPDATA%\Claude-Data</code></b>, for example <code>twinstance-2</code>. Claudes made by version 0.1 stay in their old folder. To see a folder, use <b>Open the data folder</b> in that Claude's menu.</p>
+
+<h3 id="chats">Can I see the same chats in both windows?</h3>
+<p><b>Only if both windows use the same account.</b> Chats belong to the account, not to the window.</p>
+
+<h3 id="claude-code">Are Claude Code settings separate too?</h3>
+<p><b>They are meant to be, by default.</b> Twinstance gives each new Claude its own Claude Code settings folder. You can turn that off when you add one. We have not yet confirmed that Claude Desktop uses the folder once you are signed in.</p>
+
+<h3 id="cowork">Does Cowork work in the second Claude?</h3>
+<p><b>We have not tested it.</b> Two other projects, <a href="https://github.com/thomasog/multi-claude">multi-claude</a> and <a href="https://github.com/Freenitial/Claude_Desktop_Profiles_Manager">Claude Desktop Profiles Manager</a>, say Cowork on Windows runs in one profile at a time.</p>
+
+<h3 id="upgrade">I used the PowerShell version. Do I lose anything?</h3>
+<p><b>No.</b> Install Twinstance and it finds the Claudes you made with version 0.1, with their names. Their data stays where it is.</p>
+
+<h3 id="remove">How do I remove a second Claude or uninstall?</h3>
 <ol>
-  <li>Quit it in the picker.</li>
-  <li>Delete its desktop shortcut.</li>
-  <li>Delete <code>%APPDATA%\Claude-&lt;Name&gt;</code> and <code>%LOCALAPPDATA%\Claude-&lt;Name&gt;</code>.</li>
-  <li>Remove its entry from <code>instances.json</code>.</li>
+  <li>To remove one Claude, open its menu in Twinstance and choose <b>Remove</b>. Tick <b>Also delete its data from this PC</b> if you want its files gone too. That cannot be undone.</li>
+  <li>To uninstall Twinstance, go to Windows Settings &gt; Apps &gt; Installed apps. The data of your extra Claudes stays unless you removed it first.</li>
 </ol>
-<p>A one-step <code>-Remove</code> command is on the roadmap.</p>
-<h3>How do I uninstall the tool?</h3>
-<ol>
-  <li>Quit the extra instances.</li>
-  <li>Delete the desktop shortcuts “Claude 2 …” and “Claude - choose instance”.</li>
-  <li>Delete <code>%USERPROFILE%\ClaudeInstances</code>.</li>
-  <li>Optional: delete each instance's data folders, as described above.</li>
-</ol>
-<h3>Does it work on macOS, Linux or with PowerShell 7?</h3>
-<p>No. It is for Windows 10 and 11 with Windows PowerShell 5.1. For macOS, see community projects such as <a href="https://github.com/jmdarre-v/claude-multiprofile">claude-multiprofile</a> and <a href="https://github.com/sarhej/claude-fix">claude-fix</a>.</p>
-<h3>Is it safe? What does it access?</h3>
-<ul>
-  <li>It runs as you, without admin rights, and makes no network requests.</li>
-  <li>It reads an instance's <code>config.json</code> only to see whether a sign-in key is present. It never reads out or sends the token.</li>
-  <li>Its code is one readable file, and its title helper is compiled from source on your PC.</li>
-</ul>
-<p>The full list is in <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/SECURITY.md">SECURITY.md</a>.</p>
-<p class="note">Still stuck? <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask in Discussions</a> or <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues/new?template=bug_report.yml">report a bug</a>.</p>
+<p>Your Claude accounts and the chats in them are not affected.</p>
+
+
+<h2 id="fix">Fix a problem</h2>
+<h3 id="same-icon">Claude 2 sits under my normal Claude’s taskbar icon</h3>
+<p><b>Check that Twinstance is running.</b> To keep it running, turn on <b>Start Twinstance with Windows</b> in its settings. If an old pin does not light up, unpin it, open Claude 2, then pin its taskbar button.</p>
+
+<h3 id="normal-account">Claude 2 shows my normal account</h3>
+<p><b>Close that window and open Claude 2 from Twinstance.</b> It was started without its own folder, which can happen when Claude restarts itself after an update (<a href="https://github.com/anthropics/claude-code/issues/104138">#104138</a>).</p>
+
+<h3 id="closed">Claude 2 closed by itself</h3>
+<p><b>A Claude update probably closed it</b> (<a href="https://github.com/anthropics/claude-code/issues/104140">#104140</a>). If Twinstance is running, it is built to open it again. If it does not, open it from the list.</p>
+
+<h3 id="links-off">I chose Twinstance for links, but they still open the first Claude</h3>
+<p><b>Look at the button at the top of Twinstance. It should say “Sign-in links: on”.</b> If not, open Windows Settings &gt; Apps &gt; Default apps, search for CLAUDE under link types and choose Twinstance again.</p>
+
+<p>More fixes are in the <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/docs/TROUBLESHOOTING.md">troubleshooting guide</a>. Still stuck? <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask in Discussions</a>.</p>
 </main>
 
 <footer>
-  MIT licence © 2026 Ahsan Ilyas. Claude and Anthropic are trademarks of Anthropic. This project is not affiliated with, endorsed by or sponsored by Anthropic.
+  <p>Twinstance is unofficial. It is not made, endorsed or sponsored by Anthropic. Claude and Anthropic are trademarks of Anthropic.</p>
+  <p>MIT licence © 2026 Ahsan Ilyas · <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/SECURITY.md">Security</a> · <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a problem</a> · <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> · Page updated 29 December 2026</p>
 </footer>
-<script src="assets/site.js"></script>
 </body>
 </html>

@@ -21,7 +21,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Run tests (Windows PowerShell 5.1)
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Test the program
+        shell: powershell
+        run: |
+          dotnet run --project tests\Twinstance.Tests -c Release -- --shots shots
+          if ($LASTEXITCODE -ne 0) { throw 'Tests failed.' }
+
+      - name: Test the PowerShell version (5.1)
         shell: powershell
         run: .\tests\Run-Tests.ps1
 
@@ -42,4 +52,6 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: release-files-${{ matrix.os }}
-          path: dist/
+          path: |
+            dist/
+            shots/

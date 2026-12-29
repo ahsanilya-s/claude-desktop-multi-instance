@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ways to use two Claude accounts on Windows, compared | Twinstance</title>
+<meta name="description" content="Twinstance, Windows user accounts, browser profiles, a --user-data-dir shortcut and other open-source tools: what each does, its limits, and when to choose it.">
+<link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/compare.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Twinstance">
+<meta property="og:title" content="Ways to use two Claude accounts on one Windows PC">
+<meta property="og:description" content="Twinstance, Windows user accounts, browser profiles, a --user-data-dir shortcut and other open-source tools: what each does, its limits, and when to choose it.">
+<meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/compare.html">
+<meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Twinstance dashboard, listing several Claude Desktop accounts">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131a21" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/compare.html",
+      "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/compare.html",
+      "name": "Ways to use two Claude accounts on one Windows PC",
+      "description": "Twinstance, Windows user accounts, browser profiles, a --user-data-dir shortcut and other open-source tools: what each does, its limits, and when to choose it.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-29",
+      "about": {
+        "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/#app"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Twinstance",
+          "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Compare",
+          "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/compare.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="name" href="./">Twinstance</a>
+  <nav aria-label="Site">
+    <a href="./">Home</a>
+    <a href="faq.html">FAQ</a>
+    <a href="usage-limits.html">Usage limits</a>
+    <a href="compare.html" aria-current="page">Compare</a>
+    <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<h1>Ways to use two Claude accounts on one Windows PC</h1>
+<p><b>If claude.ai in a browser is enough for you, use two browser profiles: there is nothing to install.</b> If you need two Claude Desktop windows at once, use a tool such as Twinstance, or a shortcut with its own data folder. For the strongest separation, use two Windows accounts.</p>
+<p class="note">Checked on 29 December 2026. We make Twinstance, so read this with that in mind.</p>
+
+<h2 id="ways">Four ways at a glance</h2>
+<div class="table" role="region" aria-label="Comparison of ways to use two Claude accounts" tabindex="0"><table>
+<thead><tr><th scope="col"></th><th scope="col">Twinstance</th><th scope="col">Browser profiles</th><th scope="col">Windows user accounts</th><th scope="col">Plain shortcut</th></tr></thead>
+<tbody>
+<tr><th scope="row">What you use</th><td>Claude Desktop</td><td>claude.ai</td><td>Claude Desktop</td><td>Claude Desktop</td></tr>
+<tr><th scope="row">Both on one screen</th><td>Yes</td><td>Yes</td><td>No, you switch Windows user</td><td>Yes</td></tr>
+<tr><th scope="row">Kept apart</th><td>Claude's sign-in, settings, connectors, cache</td><td>History, passwords, settings and site sign-ins of the browser</td><td>Each user's settings, documents and apps</td><td>Claude's sign-in, settings, connectors, cache</td></tr>
+<tr><th scope="row">Telling them apart</th><td>Own taskbar button, numbered icon, title</td><td>The browser's profile name and picture</td><td>Different Windows desktop</td><td>Windows share Claude's one taskbar button</td></tr>
+<tr><th scope="row">Browser sign-in</th><td>Email code, or links sent to the right window after one setup</td><td>Normal</td><td>Normal, inside each Windows account</td><td>Email code; links go to the first Claude</td></tr>
+<tr><th scope="row">After a Claude update</th><td>Built to reopen the others</td><td>Not affected</td><td>Not compared</td><td>You reopen it yourself</td></tr>
+<tr><th scope="row">Main drawback</th><td>Unofficial and unsigned; can break with a Claude update</td><td>No desktop extensions; local files and local connectors need the desktop app</td><td>Slower to switch; apps and files set up twice</td><td>No list, reminders or usage view</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="choose">When each one is the better choice</h2>
+<h3 id="browser">Browser profiles</h3>
+<p><b>Choose this if you mainly chat.</b> It is the simplest way and works on any system. Google says <a href="https://support.google.com/chrome/answer/2364824?hl=en&amp;co=GENIE.Platform%3DDesktop">Chrome profiles</a> keep bookmarks, history, passwords and other settings separate. You can also use Claude Desktop for one account and a browser for the other. Anthropic says <a href="https://support.claude.com/en/articles/11725091-when-to-use-desktop-and-web-connectors">desktop extensions</a> are not available on the web, and that <a href="https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile">local files and local connectors</a> need the desktop app.</p>
+<h3 id="windows-users">Windows user accounts</h3>
+<p><b>Choose this if work and personal files must not mix at all.</b> Microsoft says each user can have <a href="https://support.microsoft.com/en-us/windows/security/identity-signin/manage-user-accounts-in-windows">their own settings, documents and applications</a>. No tool that runs inside one Windows account, Twinstance included, separates your files like that. The cost is that you cannot see both Claudes side by side.</p>
+<h3 id="shortcut">A plain shortcut</h3>
+<p><b>Choose this if you want no extra program and do not mind some manual work.</b> It uses the same method as Twinstance. Create a shortcut with this target:</p>
+<pre><code>"%LOCALAPPDATA%\Microsoft\WindowsApps\claude-desktop.exe" --user-data-dir="%LOCALAPPDATA%\Claude-Data\work"</code></pre>
+<p>This is for the current packaged Claude Desktop; the older installer uses another path. Sign in with an email code. <code>--user-data-dir</code> is a switch of Electron and Chromium, and one past Claude version ignored it (<a href="https://github.com/anthropics/claude-code/issues/103068">#103068</a>). A Claude update closes the window and does not reopen it (<a href="https://github.com/anthropics/claude-code/issues/104140">#104140</a>).</p>
+<h3 id="twinstance">Twinstance</h3>
+<p><b>Choose this if you use two or more Claude Desktop windows on Windows every day</b> and want to tell them apart, see them in one list and be reminded of resets. Avoid it if your PC blocks unsigned programs, if you need live usage figures, or if you want only tested features: <a href="./#tested">some are not tested yet</a>.</p>
+
+<h2 id="tools">Other open-source tools</h2>
+<p>These facts come from each project's own README. We have not tested or reviewed the tools, and they may have changed since. “Not mentioned” means the README does not say.</p>
+<div class="table" role="region" aria-label="Other open-source tools" tabindex="0"><table>
+<thead><tr><th scope="col">Project</th><th scope="col">Runs on</th><th scope="col">How it works</th><th scope="col">Usage view</th><th scope="col">Look at it if</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://github.com/jackson-cmd/claude-multi-desktop">claude-multi-desktop</a></th><td>macOS, Windows, Linux</td><td>Side by side. Command line; menu bar app on macOS. MIT</td><td>Live, macOS only; it reads each account's saved sign-in</td><td>You use a Mac, or want one tool on several systems</td></tr>
+<tr><th scope="row"><a href="https://github.com/PriyanshuGeTRekT/Claude-Code-Desktop-Switcher">Claude Profile Switcher</a></th><td>Windows, macOS, Linux</td><td>Side by side. PowerShell app on Windows with own taskbar buttons, optional sign-in links and reopening. MIT</td><td>Not mentioned</td><td>You want to copy Claude Code chats between accounts, or need macOS or Linux</td></tr>
+<tr><th scope="row"><a href="https://github.com/thomasog/multi-claude">multi-claude</a></th><td>Windows, macOS; Linux experimental</td><td>Side by side. Small scripts, own taskbar button on Windows. MIT</td><td>Not mentioned</td><td>You prefer a short script and the command line</td></tr>
+<tr><th scope="row"><a href="https://github.com/Freenitial/Claude_Desktop_Profiles_Manager">Claude Desktop Profiles Manager</a></th><td>Windows</td><td>Side by side. One native program with badges, taskbar pins and sign-in links. Partly open source; paid licence for company use of one part</td><td>Not mentioned</td><td>You want recent sessions in the taskbar menu</td></tr>
+<tr><th scope="row"><a href="https://github.com/aaditya-v-more/claude-graft">Claude Graft</a></th><td>macOS, Windows (x64)</td><td>Side by side. Can also continue Claude Code on another account near a limit, using your accounts' logins. MIT</td><td>Five-hour and weekly</td><td>You want usage in the menu bar or taskbar. Check Anthropic's terms before you use the shared-usage part</td></tr>
+<tr><th scope="row"><a href="https://github.com/SnlperStripes/claude-account-switcher">claude-account-switcher</a></th><td>Windows, macOS; Linux beta</td><td>One account at a time. Swaps the saved sign-in and restarts Claude. Apache 2.0</td><td>Live, asked from Anthropic with each account's sign-in</td><td>You want one window and quick switching</td></tr>
+</tbody>
+</table></div>
+<p><b>How Twinstance differs:</b> it never uses your sign-in, so it cannot show live usage. It never moves work between accounts. And it runs only on Windows.</p>
+<p>Something wrong or out of date? <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Tell us</a> and we will correct it.</p>
+</main>
+
+<footer>
+  <p>Twinstance is unofficial. It is not made, endorsed or sponsored by Anthropic. Claude and Anthropic are trademarks of Anthropic.</p>
+  <p>MIT licence © 2026 Ahsan Ilyas · <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/SECURITY.md">Security</a> · <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a problem</a> · <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> · Page updated 29 December 2026</p>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

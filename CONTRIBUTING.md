@@ -21,23 +21,24 @@ most. By taking part you agree to follow the [code of conduct](CODE_OF_CONDUCT.m
 
 ## Development setup
 
-You need Windows 10 or 11, Windows PowerShell 5.1 (built in) and Git. Claude Desktop is only needed to try changes by
-hand.
+You need Windows 10 or 11, Git and the [.NET SDK 10](https://dotnet.microsoft.com/download). Claude Desktop is only needed
+to try changes by hand.
 
 ```powershell
 git clone https://github.com/ahsanilya-s/claude-desktop-multi-instance.git
 cd claude-desktop-multi-instance
+dotnet run --project tests\Twinstance.Tests
 powershell -NoProfile -ExecutionPolicy Bypass -File tests\Run-Tests.ps1
 ```
 
-The tests:
+The first command tests the program, the second the PowerShell version. The tests need no Claude Desktop and no network
+once packages are restored, work in a temporary folder, and build every window off-screen. Add `--shots <folder>` after `--`
+to save pictures of all windows.
 
-- need no modules and no network
-- never start Claude
-- work in a temporary folder, with `APPDATA`, `LOCALAPPDATA` and the desktop folder pointed there
-- build the picker off-screen
+To build the release files: `powershell -NoProfile -ExecutionPolicy Bypass -File tools\Build-Release.ps1`. The result is in
+`dist\`. [ARCHITECTURE.md](docs/dev/ARCHITECTURE.md) explains the parts and why they are built this way.
 
-CI also runs PSScriptAnalyzer. To run it yourself:
+CI also runs PSScriptAnalyzer on the scripts:
 
 ```powershell
 Install-Module PSScriptAnalyzer -Scope CurrentUser    # once
@@ -46,25 +47,17 @@ Invoke-ScriptAnalyzer -Path . -Recurse -Settings .\PSScriptAnalyzerSettings.psd1
 
 ## Trying changes with Claude Desktop
 
-- Run the script from your clone with a throwaway instance name, so your real instances stay as they are:
-  `powershell -NoProfile -ExecutionPolicy Bypass -File .\Open-ClaudeInstance.ps1 -Name Test1`.
-  - It keeps its settings next to the script; git ignores them.
-  - It makes a desktop shortcut for that instance.
-  - Remove the test instance afterwards. The README explains how.
-- Never test by quitting or killing your normal Claude. `-Quit` only targets extra instances; keep it that way.
-- To redraw the README screenshot, run `powershell -NoProfile -ExecutionPolicy Bypass -File tools\New-Screenshot.ps1`.
-  It draws the picker off-screen with sample data and placeholder icons.
+- Debug builds use the folder in the environment variable `TWINSTANCE_TEST_ROOT` instead of your real settings. Set it to an
+  empty folder outside `AppData`, and your own instances and shortcuts stay as they are.
+- Never test by closing your normal Claude. The program only quits extra instances; keep it that way.
 
 ## Guidelines
 
-- **Windows PowerShell 5.1:** no external modules, and no compiled binaries in the repository. The title helper is
-  compiled from source when it is first needed.
-- **ASCII only** in `.ps1` and `.psd1` files, because Windows PowerShell reads UTF-8 files without a BOM as ANSI. The
-  tests check this.
-- **One file for users:** `Open-ClaudeInstance.ps1` stays self-contained.
+- **The program:** C# for .NET Framework 4.8, which Windows already has, and no packages. No network code.
+- **The script:** Windows PowerShell 5.1, one file, ASCII only, no modules.
+- **Usage figures:** show only what Claude saved or said, with its age. Never an estimate that looks like a fact.
 - **No Anthropic artwork** in the repository. The icons come from the user's installed app at run time.
-- **The picker is a work tool.** Keep it compact, with the list taking most of the window. No banners or large
-  headings.
+- **The windows are work tools.** Keep them compact, with the list taking most of the space. No banners or large headings.
 - **Comments** stay short and explain why.
 - **Tests and docs:** add or update a test when behaviour changes. When users will notice a change, update
   `README.md` and the `Unreleased` part of `CHANGELOG.md`.
@@ -76,11 +69,7 @@ that your contribution is licensed under the project's [MIT licence](LICENSE).
 
 ## Releasing (maintainers)
 
-1. Set `$ToolVersion` in `Open-ClaudeInstance.ps1`. In `CHANGELOG.md`, move the `Unreleased` items into a new
-   version section and add its link at the bottom.
-2. Commit, then tag and push the tag: `git tag -a v0.2.0 -m "v0.2.0"`, then `git push origin v0.2.0`.
-3. The Release workflow then:
-   - runs the tests
-   - builds `claude-desktop-multi-instance.zip`, `SHA256SUMS.txt` and the release notes with
-     `tools\Build-Release.ps1`
-   - publishes the GitHub release
+1. Set the version in `src\Twinstance\Twinstance.csproj` and `$ToolVersion` in `Open-ClaudeInstance.ps1` to the same number.
+   In `CHANGELOG.md`, move the `Unreleased` items into a new version section and add its link at the bottom.
+2. Commit, then tag and push the tag: `git tag -a v1.0.1 -m "v1.0.1"`, then `git push origin v1.0.1`.
+3. The Release workflow tests, builds `Twinstance.exe`, the zip, `SHA256SUMS.txt` and the release notes, and publishes them.

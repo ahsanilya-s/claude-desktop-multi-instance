@@ -165,6 +165,10 @@ try {
         Assert-Equal $false (Test-SignedIn $d) 'signed out'
         Set-Content (Join-Path $d 'config.json') '{"locale":"en-US","oauth:tokenCacheV2":"..."}'
         Assert-Equal $true (Test-SignedIn $d) 'signed in'
+        $packaged = Join-Path $env:LOCALAPPDATA 'Packages\Claude_pzs8sxrjxfjjc\LocalCache\Roaming\Claude-Packaged'
+        New-Item -ItemType Directory -Force -Path $packaged | Out-Null
+        Copy-Item (Join-Path $d 'config.json') $packaged
+        Assert-Equal $true (Test-SignedIn (Get-InstanceDir 'Packaged')) 'signed in, files kept by the package'
     }
 
     Test-Case 'first -Setup prepares Claude 2 and both desktop shortcuts' {
