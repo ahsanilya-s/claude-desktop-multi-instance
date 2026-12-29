@@ -9,7 +9,7 @@
 | Program: core (instances, folders, links, removal, update watch) | 22 | 0 |
 | Program: usage (figures, resets, notices) | 14 | 0 |
 | Program: system (window identity, shortcuts, install, pipe) | 9 | 0 |
-| Program: screens (drawn off-screen, light and dark) | 3 | 0 |
+| Program: screens (drawn off-screen, light and dark) | 4 | 0 |
 | PowerShell script | 30 | 0 |
 
 The program suites last ran against the release configuration. Website check: 0 failures (tags, links, anchors, structured data).

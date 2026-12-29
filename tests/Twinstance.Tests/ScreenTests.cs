@@ -18,9 +18,11 @@ public static class ScreenTests
 {
     private static App? app; private static Hub? hub;
 
-    private static (App, Hub) Make(int extra)
+    private static (App, Hub) Make(int extra, bool claude = true)
     {
         hub = new Hub(AppEnv.Sandbox(Runner.Root)); hub.Store.Settings.DesktopShortcuts = false;
+        // A stand-in for Claude, so the windows look the same on a PC without it. It is never started.
+        if (claude) { var exe = Path.Combine(hub.Env.Local, @"AnthropicClaude\app-20.3155.1\claude.exe"); Directory.CreateDirectory(Path.GetDirectoryName(exe)!); File.Copy(typeof(App).Assembly.Location, exe, true); }
         foreach (var label in new[] { "Work", "Client", "Research" }.Take(extra)) hub.Add(label, true);
         if (Runner.PlainIcons)
             foreach (var i in hub.Store.Instances)
@@ -75,6 +77,11 @@ public static class ScreenTests
         });
         Look(new MainWindow(a, h), "dashboard-history", w => All<Button>((DependencyObject)w.Content).First(b => AutomationProperties.GetName(b).Contains("usage history")).RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent)));
         Theme.Apply(a, "dark"); Look(new MainWindow(a, h), "dashboard-dark"); Look(new MainWindow(a, h), "dashboard-history-dark", w => All<Button>((DependencyObject)w.Content).First(b => AutomationProperties.GetName(b).Contains("usage history")).RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent)), 820);
+    }
+    public static void Without_Claude_the_dashboard_says_so()
+    {
+        var (a, h) = Make(1, false); Fill(h); var missing = ClaudeInstall.Find(h.Env) == null; // depends on the PC
+        Look(new MainWindow(a, h), "no-claude", w => Check.Equal(missing, All<Button>((DependencyObject)w.Content).Any(b => b.Content as string == "Get Claude Desktop"), "offers Claude Desktop only when it is missing"));
     }
     public static void First_start_offers_one_click_set_up()
     {

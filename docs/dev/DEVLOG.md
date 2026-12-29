@@ -20,5 +20,7 @@ Short record of the work on version 1.0 and why things went the way they did. Ne
   42 passing tests had missed. The worst: "Run without installing" crashed in release builds, a link could go to an instance that had already
   signed in, removed 0.1 instances came back, and deleting data failed on paths over 260 characters. All fixed; most got a test.
 - **Install test**: the first run stalled because the test script waited for the installed app itself. Fixed in the script.
+- **First GitHub run: 47 of 48.** The dashboard test assumed Claude Desktop is installed, and the servers do not have it. The test
+  now brings its own stand-in. The program was right.
 - **Live test**: see TEST-RESULTS.md. The second process seen for about five seconds after "open again" is Claude's own
   hand-over to the running copy, not a second window.
