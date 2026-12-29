@@ -101,4 +101,7 @@ Good to know:
 
 Prefer one readable script to a program? The [PowerShell version](docs/POWERSHELL.md) is still included in each release.
 
+Made by [Ahsan Ilyas](https://github.com/ahsanilya-s), software engineer, open to remote work:
+[ahsanilyas.me](https://ahsanilyas.me) · [LinkedIn](https://www.linkedin.com/in/sheikhahsanilyas)
+
 MIT licence. Claude is a trademark of Anthropic; this project is not affiliated with Anthropic.
