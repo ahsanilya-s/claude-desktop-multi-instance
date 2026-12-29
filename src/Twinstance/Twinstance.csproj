@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>12</LangVersion>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- .NET Framework 4.8 has no nullable annotations, so BCL calls are not checked. -->
+    <NoWarn>$(NoWarn);CS8632</NoWarn>
+    <RootNamespace>Twinstance</RootNamespace>
+    <AssemblyName>Twinstance</AssemblyName>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <Version>1.0.0</Version>
+    <Product>Twinstance</Product>
+    <Company>Ahsan Ilyas</Company>
+    <Copyright>MIT licence, 2026 Ahsan Ilyas</Copyright>
+    <Description>Run multiple Claude Desktop accounts side by side (unofficial)</Description>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType>embedded</DebugType>
+    <Deterministic>true</Deterministic>
+    <GenerateSupportedRuntime>true</GenerateSupportedRuntime>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Management" />
+    <Resource Include="Assets\app.ico" />
+    <InternalsVisibleTo Include="Twinstance.Tests" />
+  </ItemGroup>
+</Project>

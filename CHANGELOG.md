@@ -6,6 +6,34 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-29
+
+The tool is now a small Windows program, **Twinstance**. Instances made with 0.1 are found and kept.
+
+### Added
+
+- Each extra Claude has its own taskbar button, icon and title. In 0.1 it was grouped under the normal Claude's icon.
+- Sign-in links can be sent to the right window. The user chooses this once in Windows Settings.
+- Dashboard with account, open or closed, five-hour and weekly use, availability and a seven-day history. Figures are the
+  last ones Claude saved on the PC, always shown with their age or reset time.
+- Notifications: a limit has reset, 80% or more used, or a time the user enters.
+- Extra Claudes are opened again after a Claude update closed them.
+- Rename, icon colour, restart, and remove with or without data.
+- Separate Claude Code settings for new instances (can be switched off).
+- One file that installs, updates and uninstalls itself, without administrator rights.
+- Light, dark and high-contrast colours; keyboard and screen-reader support.
+
+### Changed
+
+- Shortcuts of existing instances open through Twinstance. Copies of the old ones are kept.
+- New instances keep their data in `%LOCALAPPDATA%\Claude-Data\twinstance-<number>`.
+- The PowerShell script moved to second place. It is still released as `claude-desktop-multi-instance.zip`.
+
+### Fixed
+
+- PowerShell version: `-List` and the picker showed "not signed in" for instances whose files Windows keeps in Claude's
+  package folder.
+
 ## [0.1.0] - 2026-11-07
 
 First public release.
@@ -27,5 +55,6 @@ First public release.
 - `-List`, `-Label`, `-Version`, and built-in help (`Get-Help .\Open-ClaudeInstance.ps1 -Full`).
 - Test suite that needs no modules, no network and no Claude Desktop. PSScriptAnalyzer and CI run on GitHub Actions.
 
-[Unreleased]: https://github.com/ahsanilya-s/claude-desktop-multi-instance/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/ahsanilya-s/claude-desktop-multi-instance/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/ahsanilya-s/claude-desktop-multi-instance/compare/v0.1.0...v1.0.0
 [0.1.0]: https://github.com/ahsanilya-s/claude-desktop-multi-instance/releases/tag/v0.1.0

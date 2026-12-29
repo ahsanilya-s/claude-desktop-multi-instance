@@ -18,7 +18,43 @@ release notes unless you would rather not be.
 Problems in Claude Desktop itself go to Anthropic, under its
 [responsible disclosure policy](https://www.anthropic.com/responsible-disclosure-policy).
 
-## What the tool does on your PC
+## What Twinstance does on your PC
+
+It runs as you, without administrator rights, and makes no network connections. It does not patch, inject code into or
+copy Claude Desktop.
+
+**It starts** the Claude Desktop you installed, with `--user-data-dir` and, if chosen, `CLAUDE_CONFIG_DIR` for that process.
+
+**It writes**
+
+- `%LOCALAPPDATA%\Programs\Twinstance` (the program) and `%LOCALAPPDATA%\Twinstance` (settings, icons, log, copies of
+  replaced shortcuts). The settings hold the e-mail address of each account, as found on this PC.
+- Shortcuts for the extra Claudes: Start menu, desktop, and existing taskbar pins that open them.
+- Folders for new instances: `%LOCALAPPDATA%\Claude-Data\twinstance-<number>` and `%USERPROFILE%\.claude-twinstance-<number>`.
+- Registry, current user only: its entry under Uninstall; if chosen, start with Windows; if chosen, an entry that offers
+  Twinstance for `claude:` links. Windows, not Twinstance, stores your choice.
+- On the windows of extra Claudes: taskbar identity, icon and title, through documented Windows functions.
+
+**It reads**
+
+- `config.json` of each instance: account and organization ID, and whether a sign-in entry exists. The sign-in entry
+  itself is encrypted by Claude and is not used.
+- `plan-usage-history.json`: saved usage percentages.
+- One local session settings file, for the account's e-mail address.
+- Claude Code session files of the last eight days, at most the last megabyte of each, only to find Claude's own "limit
+  reached" records.
+- The list of running `claude.exe` processes and their command lines.
+
+**Links.** A `claude:` link can hold a sign-in code. Only plain links are accepted (no spaces, quotes or backslashes, so
+none can add a switch), they go once to the chosen Claude over its command line, and they are never stored or logged.
+Commands between Twinstance processes use a pipe that only your Windows user can open.
+
+**Quit** sends the windows of that instance the standard end-of-session messages. Nothing is ever force-closed, and the
+normal Claude is never closed.
+
+**Removing data** deletes only folders that belong to that one instance, and does not follow folder links.
+
+## What the PowerShell version does
 
 This list is for anyone reviewing the script, `Open-ClaudeInstance.ps1`.
 
