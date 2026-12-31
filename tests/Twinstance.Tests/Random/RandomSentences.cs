@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Twinstance.Core;
@@ -7,9 +6,8 @@ using Twinstance.Core;
 namespace Twinstance.Tests;
 
 /// <summary>
-/// Sentences about sharing whose meaning is known: which account, which way, how much. Twinstance may refuse
-/// one, but must
-/// never do something else. With slips, one or two letters in each are wrong.
+/// Sentences about sharing whose meaning is known: which account, which way, how much. Twinstance may refuse one, but
+/// must never do something else. With slips, one or two letters in each are wrong.
 /// </summary>
 internal static class RandomSentences
 {

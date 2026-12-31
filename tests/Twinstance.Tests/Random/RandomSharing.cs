@@ -10,8 +10,8 @@ namespace Twinstance.Tests;
 
 /// <summary>
 /// Random sharing, stopping and reading by three accounts, next to a simple model of who may read what. Every
-/// conversation,
-/// note and task has a word of its own. An answer must never hold the word of something the asker may not read.
+/// conversation, note and task has a word of its own. An answer must never hold the word of something the asker may
+/// not read.
 /// </summary>
 internal static class RandomSharing
 {

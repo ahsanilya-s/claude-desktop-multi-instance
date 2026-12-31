@@ -107,6 +107,7 @@ public static class Program
 #if DEBUG
         if (Environment.GetEnvironmentVariable("TWINSTANCE_TEST_ROOT") is { Length: > 0 } root)
             return AppEnv.Sandbox(root);
+
 #endif
         return AppEnv.Current();
     }
@@ -146,6 +147,7 @@ public static class Program
 #if DEBUG
     // Debug builds start straight away, unless the first-run question itself is being tested.
     private static bool Debugging => Environment.GetEnvironmentVariable("TWINSTANCE_TEST_SETUP") == null;
+
 #else
     private static bool Debugging => false;
 #endif

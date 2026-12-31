@@ -27,10 +27,9 @@ internal enum Act
 }
 
 /// <summary>
-/// What the words of a request ask for. Who may read what is only changed by a sentence that is understood to its last
-/// word: "with Claude 2, but not the project" must not become "with Claude 2". Whatever is left over goes
-/// back to Claude,
-/// which does understand free words and asks again in the exact ones.
+/// What the words of a request ask for. Who may read what is only changed by a sentence that is understood to its
+/// last word: "with Claude 2, but not the project" must not become "with Claude 2". Whatever is left over goes back
+/// to Claude, which does understand free words and asks again in the exact ones.
 /// </summary>
 internal sealed class Meaning
 {
@@ -133,9 +132,9 @@ internal sealed class Meaning
     }
 
     /// <summary>
-    /// Whether free words only ask to share or to stop sharing. They have to say so plainly: "remove the old
-    /// page" has the
-    /// same form as "remove Claude 2", and a request that is taken for a word about sharing is missing in the brief.
+    /// Whether free words only ask to share or to stop sharing. They have to say so plainly: "remove the old page"
+    /// has the same form as "remove Claude 2", and a request that is taken for a word about sharing is missing in the
+    /// brief.
     /// </summary>
     public static bool OnlyShares(string words)
     {
@@ -212,9 +211,8 @@ internal sealed class Meaning
         $@"\b(?:shar(?:e|es|ed|ing)|unshare|{Rights}|let|allow\w*|permit\w*|grant\w*|revoke\w*|authori[sz]e\w*|give|show|send|hand|stop)\b");
 
     /// <summary>
-    /// A reason at the end changes nothing: "so it can continue". One that names an account can say with
-    /// whom, and "since
-    /// Monday" is a limit. For sharing it can say how much: "so it can read this conversation". Then no more
+    /// A reason at the end changes nothing: "so it can continue". One that names an account can say with whom, and
+    /// "since Monday" is a limit. For sharing it can say how much: "so it can read this conversation". Then no more
     /// than that is meant.
     /// </summary>
     private static IEnumerable<(string Line, string Why, List<string> Much)> WithoutReasons(string line)
@@ -500,9 +498,8 @@ internal sealed class Meaning
     }
 
     /// <summary>
-    /// "Done 2 RESULT", "mark 2 as done", "task 2 is finished", "done, 3 tests added for task 2". The mark
-    /// cannot be taken
-    /// back, so where the number is not plain, or there is a condition, no task is meant: the number stays 0.
+    /// "Done 2 RESULT", "mark 2 as done", "task 2 is finished", "done, 3 tests added for task 2". The mark cannot be
+    /// taken back, so where the number is not plain, or there is a condition, no task is meant: the number stays 0.
     /// </summary>
     /// <param name="full">The same with its last words, such as "now", which can belong to the result.</param>
     private static Meaning? Done(string line, string full)

@@ -5,11 +5,9 @@ using System.Linq;
 namespace Twinstance.Core;
 
 /// <summary>
-/// Notices when a Claude update closed an extra instance. Windows closes every Claude for an update and
-/// restarts only the
-/// normal one. An instance is reopened only if it ended without being asked to through this app, and within
-/// two minutes a
-/// newer version is installed and no old one runs. If the user closed it in those same two minutes, it is
+/// Notices when a Claude update closed an extra instance. Windows closes every Claude for an update and restarts only
+/// the normal one. An instance is reopened only if it ended without being asked to through this app, and within two
+/// minutes a newer version is installed and no old one runs. If the user closed it in those same two minutes, it is
 /// opened once too often.
 /// </summary>
 public sealed class UpdateWatch

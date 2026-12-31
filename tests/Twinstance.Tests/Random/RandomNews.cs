@@ -8,9 +8,8 @@ using Twinstance.Core;
 namespace Twinstance.Tests;
 
 /// <summary>
-/// A second look in the same conversation: everything asked, said, decided, changed, stopped and taken back
-/// since the first
-/// look has to be in it, and nothing that is known already.
+/// A second look in the same conversation: everything asked, said, decided, changed, stopped and taken back since the
+/// first look has to be in it, and nothing that is known already.
 /// </summary>
 internal static class RandomNews
 {

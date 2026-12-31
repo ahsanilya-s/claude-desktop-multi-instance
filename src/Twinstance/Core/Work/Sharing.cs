@@ -9,8 +9,7 @@ using System.Threading;
 namespace Twinstance.Core;
 
 /// <summary>
-/// The person allowed one account to read another account's work. Accounts are named as in
-/// <see cref="Account.Key"/>.
+/// The person allowed one account to read another account's work. Accounts are named as in <see cref="Account.Key"/>.
 /// </summary>
 internal sealed class Grant
 {

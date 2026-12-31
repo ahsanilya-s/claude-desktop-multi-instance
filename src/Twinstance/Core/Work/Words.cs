@@ -9,9 +9,8 @@ namespace Twinstance.Core;
 internal static class Words
 {
     /// <summary>
-    /// Characters per token in Claude's own answers: 2.75 on average over 354 of them (30 Dec 2026), from 2.5
-    /// to 3.0 for
-    /// most. Good enough to keep a text to a size; shown to people only as "about".
+    /// Characters per token in Claude's own answers: 2.75 on average over 354 of them (30 Dec 2026), from 2.5 to 3.0
+    /// for most. Good enough to keep a text to a size; shown to people only as "about".
     /// </summary>
     public const double PerToken = 2.75;
     public static int Tokens(int characters) => (int)Math.Ceiling(characters / PerToken);

@@ -8,9 +8,9 @@ namespace Twinstance.Tests;
 
 /// <summary>
 /// A tiny runner: every public static method of the test classes is a test. It needs no packages, no network and no
-/// Claude Desktop, and works only in a temporary folder. Use: Twinstance.Tests.exe [part of a test name]
-/// [--part 2/6] [--shots folder] [--plain-icons]
-/// With --part, several copies can share the tests and run at the same time. For --random see RandomTests.
+/// Claude Desktop, and works only in a temporary folder. Use: Twinstance.Tests.exe [part of a test name] [--part 2/6]
+/// [--shots folder] [--plain-icons] With --part, several copies can share the tests and run at the same time. For
+/// --random see RandomTests.
 /// </summary>
 public static class Runner
 {

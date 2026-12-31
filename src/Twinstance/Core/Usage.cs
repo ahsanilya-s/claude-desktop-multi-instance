@@ -249,9 +249,8 @@ public sealed class UsageReader
 
     internal static LimitHit? ParseHit(string line)
     {
-        // The quick test first; a line can be megabytes and very few are refusals. The structure is then
-        // checked, so text
-        // in a conversation that merely mentions these words does not count.
+        // The quick test first; a line can be megabytes and very few are refusals. The structure is then checked, so
+        // text in a conversation that merely mentions these words does not count.
         if (line.Length > 1 << 20 || line.IndexOf("\"rate_limit_info\"", StringComparison.Ordinal) < 0)
             return null;
         var entry = Json.ParseObject(line);

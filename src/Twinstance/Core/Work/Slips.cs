@@ -6,9 +6,8 @@ using System.Text.RegularExpressions;
 namespace Twinstance.Core;
 
 /// <summary>
-/// Slips of the finger: "stop shareing with cluade 2". They count only where the words mean nothing as they
-/// are, so what
-/// is plain never changes. What would be given is still shown to the person first.
+/// Slips of the finger: "stop shareing with cluade 2". They count only where the words mean nothing as they are, so
+/// what is plain never changes. What would be given is still shown to the person first.
 /// </summary>
 internal static class Slips
 {

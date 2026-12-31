@@ -8,11 +8,10 @@ using Twinstance.Core;
 namespace Twinstance.Tests;
 
 /// <summary>
-/// Made-up conversations next to a simple model of what the person wants: limits, stops, a closed app,
-/// messages in between,
-/// going back, background work, standing rules, requests to Twinstance. The brief must name the right state,
-/// the right open
-/// request and every rule, stay within its size, and be the same whether the file was read at once or while it grew.
+/// Made-up conversations next to a simple model of what the person wants: limits, stops, a closed app, messages in
+/// between, going back, background work, standing rules, requests to Twinstance. The brief must name the right state,
+/// the right open request and every rule, stay within its size, and be the same whether the file was read at once or
+/// while it grew.
 /// </summary>
 internal static class RandomBriefs
 {

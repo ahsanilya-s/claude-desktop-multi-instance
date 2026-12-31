@@ -12,9 +12,8 @@ using Twinstance.Core;
 namespace Twinstance.UI;
 
 /// <summary>
-/// The readings of the last seven days. Readings are joined only within one limit period, because nothing is
-/// known about
-/// the time between two periods. The table view beside it lists the same numbers.
+/// The readings of the last seven days. Readings are joined only within one limit period, because nothing is known
+/// about the time between two periods. The table view beside it lists the same numbers.
 /// </summary>
 internal sealed class HistoryChart : FrameworkElement
 {

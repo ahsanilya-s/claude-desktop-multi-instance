@@ -4,12 +4,10 @@ using System.IO;
 namespace Twinstance.Tests;
 
 /// <summary>
-/// Made-up cases next to a simple model of what is right. A few of each run with all the other tests. They
-/// find what no list
-/// of examples has, so run many after a change to the brief, the permissions or the reading of sentences:
-/// Twinstance.Tests.exe --random briefs|news|sharing|sentences SEED MANY [--long | --slips] [--only N]
-/// A fault is printed with its number, such as #7/12. "--random briefs 7 1000 --only 12" shows that
-/// conversation and its brief.
+/// Made-up cases next to a simple model of what is right. A few of each run with all the other tests. They find what
+/// no list of examples has, so run many after a change to the brief, the permissions or the reading of sentences:
+/// Twinstance.Tests.exe --random briefs|news|sharing|sentences SEED MANY [--long | --slips] [--only N] A fault is
+/// printed with its number, such as #7/12. "--random briefs 7 1000 --only 12" shows that conversation and its brief.
 /// </summary>
 public static class RandomTests
 {

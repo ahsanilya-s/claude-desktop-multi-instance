@@ -5,9 +5,8 @@ using System.Linq;
 namespace Twinstance.Core;
 
 /// <summary>
-/// Finds where an instance's files really are. Claude is a packaged app, so what it writes below AppData can
-/// land in the
-/// package's own LocalCache folder while the folder everyone else sees stays empty.
+/// Finds where an instance's files really are. Claude is a packaged app, so what it writes below AppData can land in
+/// the package's own LocalCache folder while the folder everyone else sees stays empty.
 /// </summary>
 public static class DataFolders
 {
