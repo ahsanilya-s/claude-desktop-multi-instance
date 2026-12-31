@@ -69,10 +69,58 @@ unless they closed it outside Twinstance in those same two minutes.
 A missing five-hour figure is shown as "no figure", never 0%: some plans have no such limit. Weekly resets fall on a
 fixed day and time per account. One is shown as "expected" only when Claude gave the exact time in an earlier week.
 
+## Shared work
+
+One account goes on with what another did. Claude Desktop keeps a record of every Code tab and Cowork conversation in
+`<data folder>\claude-code-sessions` or `local-agent-mode-sessions`, below a folder for the account and organisation, and the
+text in a transcript file (measured). So the folder says whose work it is, even where several accounts took turns in one window.
+
+| Decision | Why |
+| --- | --- |
+| Permission belongs to an account, not to a window, and nothing is shared by default | People sign out and in again: one data folder can hold the work of several accounts |
+| Only a click in Twinstance's own window gives permission | Text in a conversation, or a model, must not be able to give it |
+| A sentence that shares or ends sharing counts only if it is understood to its last word | "With everyone except Claude 2" must not become "with everyone". What is not plain goes back to Claude, which asks the person |
+| One open question for each conversation | A later request closes the window of the one before, so a click cannot allow what is no longer asked |
+| The brief is chosen by rules, not written by a model | It costs no tokens and needs no sign-in. An account at its limit could not summarise its own work |
+| Order when room is short: the last request and its state, the plan, decisions, the first request, files, requests in between, Claude's own summary | The first ones are what the next Claude cannot work without |
+| 3,000 tokens at most, counted as 2.75 characters each | There is no local way to count. 354 of Claude's own answers had 2.75 on average, most 2.5 to 3.0 (measured) |
+| An answer is not taken for the end while something still runs or steps are open | Claude often goes on by itself when something in the background ends. The brief names what had not reported back |
+| "Continue" after a limit or a stop belongs to the request before it, and a request to Twinstance is no work | The brief has to say what the person wants, and "continue" alone does not |
+| "Yes" belongs to what Claude offered last, "go on with the invoices" to the request with those words | Tying them to any open request brought back work that nobody had asked for |
+| Work that a limit cut and that nobody took up again is told, unless it was called off. If other work was done since, the next Claude asks | The last request can have its answer while the real work before it is still half done |
+| A message sent while Claude was at work belongs to what it interrupted | The file has no sign for it: of 1,955 real requests, 54 came in before the one before had ended, 41 of those within four minutes (measured) |
+| Standing rules ("never push to main") are told wherever they were said, and once | They count for all later work. A rule that can be read in another part of the brief is not repeated |
+| The person's rules get room of their own beside the decisions, and long ones are shortened before one is left out | They hold for all later work, so they come before Claude's own summary |
+| Of decisions and notes the newest stay, of a plan the open steps. Every shortened list says what is left out | A later decision can change an earlier one; a list that does not say so passes for a whole one |
+| Room that is left goes to the person's own words that were cut | A request or a rule cut in the middle is worse than a shorter answer |
+| Only files that stand as `@"path"` in the person's words, or right after them, count as given by the person | After its own summary Claude reads files again by itself: 1,099 of 1,245 attachments (measured) |
+| Of a pasted log the lines that differ stay | Hundreds of lines that differ only in their numbers say nothing new |
+| A typing mistake is mended only if the words are not plain as they are | "Stop" and "shop" are one letter apart |
+| Work the person stopped, and messages of other conversations, are told apart from what the person wants | The next Claude asks before it goes on with those |
+| Every quoted line is marked, and marks of the system in it are written out | Nothing in an old conversation may pass for an instruction |
+| Keys are taken out before a text is cut | Half a key is not recognised any more |
+| More on demand: `read`, `find` | A look-up costs a few hundred tokens instead of the whole history. `read CODE turn 3 steps` gives the commands too |
+| A second `continue` in the same conversation brings only what is new | About 100 tokens when nothing changed |
+| The code of a conversation is the beginning of Claude's own ID: five characters, or more if an older one begins the same | Short to type, and a code that was told once stays right |
+| A file that another program holds, or that is damaged, is never taken for an empty one | The next save would lose permissions, notes or the list of instances |
+| Read when asked, no copy kept | Nothing to keep in step, and nothing more to protect |
+| A plugin in the skills folder of Claude Code | A documented place. It loads in every conversation, without a marketplace, and is gone when the folder is deleted |
+| The plugin passes the person's words over standard input | No shell reads them, so quotes and `$(…)` stay plain text |
+| Opening the other Claude uses its [documented links](https://claude.com/docs/desktop/deep-links) | They fill in the text and never send it. The person presses Enter |
+| The person starts every handover; a limit never does | See below |
+
+**The rules.** Read on 30 December 2026: Anthropic's Consumer Terms, Usage Policy and help pages do not say whether someone
+may go on with a second account after a limit. They forbid bypassing restrictions, sharing sign-ins and automated access.
+Moving your own work between your own accounts is not restricted. So this feature carries text the person chose, on their
+word, and has no trigger, queue or switch connected with limits.
+
+**Not a lock.** All instances run as one Windows user, and any of them could open these files directly. The permission keeps
+work from being mixed up by accident; it does not stop a program that wants to read it.
+
 ## Deliberately not built
 
-Reading tokens or cookies, calling usage endpoints, scraping claude.ai, switching accounts when one is limited,
-sharing usage between accounts, automating sign-in. Anthropic's rules forbid handling Claude.ai credentials or
+Reading tokens or cookies, calling usage endpoints, scraping claude.ai, switching accounts by itself or because one is
+limited, sharing usage between accounts, automating sign-in. Anthropic's rules forbid handling Claude.ai credentials or
 automated access, and these features would put users' accounts at risk. The app makes no network requests at all.
 
 ## Still shared between instances
@@ -94,7 +142,14 @@ on notifications. Whether two Cowork machines can run at once has not been teste
 | `Core/LinkRouter` | Validates and delivers `claude://` links |
 | `Core/Usage` | Usage figures and their age |
 | `Core/Reminders` | What to notify, and when |
+| `Core/JsonLines`, `Story`, `Words` | Read a transcript of any size: requests, answers, plan, decisions, files |
+| `Core/Conversations` | Every Code tab and Cowork conversation on the PC, its account and project |
+| `Core/Sharing` | Permissions, notes, tasks and what was read (`work\shared.json`) |
+| `Core/Onward` | Whether words agree, go on, add something or call something off |
+| `Core/Meaning`, `Names`, `Slips` | What a request to Twinstance asks for, which accounts its words name, and typing mistakes in it |
+| `Core/Brief`, `WorkDesk` | Makes the brief; answers `continue`, `find`, `share` and the other requests |
+| `Core/WorkClient`, `ClaudePlugin`, `Plugin/` | `Twinstance.exe work`, and the plugin that calls it from the Code tab |
 | `Core/Hub` | Joins the parts; refreshes every 3 s, faster after opening something |
 | `Core/Setup` | Install, update, uninstall |
 | `Program`, `App` | Single copy, commands over a pipe, tray, timer |
-| `UI/*` | Dashboard, chooser, dialogs, wording |
+| `UI/*` | Dashboard, shared work, permission, chooser, dialogs, wording |

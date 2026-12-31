@@ -1,6 +1,6 @@
 # Development log
 
-Short record of the work on version 1.0 and why things went the way they did. Newest last.
+Short record of the work and why things went the way they did. Newest last.
 
 **29 December 2026**
 
@@ -24,3 +24,54 @@ Short record of the work on version 1.0 and why things went the way they did. Ne
   now brings its own stand-in. The program was right.
 - **Live test**: see TEST-RESULTS.md. The second process seen for about five seconds after "open again" is Claude's own
   hand-over to the running copy, not a second window.
+
+**30 December 2026: shared work**
+
+- **Asked for:** go on with one account's work in another, without explaining it again, with few tokens and with permission.
+- **Rules first.** Anthropic's terms neither allow nor forbid going on with a second account after a limit. Decision: the
+  person starts every handover, and nothing is tied to a limit.
+- **Looked at the files.** The record of each conversation lies below its account and organisation. So permission belongs to
+  the account, not to the window: people sign out and in again, and one window can hold the work of several accounts.
+- **Brief by rules, not by a model.** An account at its limit could not summarise its own work, and a summary costs tokens.
+- **Plugin.** Its module passes the person's words over standard input, so no shell reads them. The command for Claude
+  versions without modules broke on an apostrophe; its instructions now say how to quote one.
+- **29 tests found two real faults:** an answer was lost when a background job reported after it, and "page 2 of the requests"
+  gave request 2.
+- **Looking at the screens** found white round buttons in dark mode, Enter deleting a note, a right click that acted on the
+  line chosen before, and titles of other people's conversations in plain sight.
+- **Trials with a fresh Claude** that got only the brief: it finished a half-done task in one go. In the second trial it knew
+  the state of a very long conversation, but could not tell that Claude's own summary was older than the brief. The brief
+  now says so.
+- **An independent review found 12 faults that 84 passing tests had missed.** The worst: a conversation without a folder could
+  be shared as "everything", an everyday word such as "work" was taken for the name of an account, and an answer was called
+  the end while tests still ran in the background. Each now has a test. Writing those found one more, and comparing the
+  brief with what happened next in real conversations another: a turn can end without a word.
+- **A trial showed a gap:** asked to go on with stopped work, a new Claude wanted to know how it had been done, and that could
+  not be looked up. Now it can, step by step with the commands.
+- **A second independent review proved 12 more faults,** each with a made-up conversation. The worst: "continue" after a limit hid
+  what the person really wanted, "share with everyone except Claude 2" shared with everyone, and a list of permissions that
+  another program held for a moment counted as empty and was written over. The last one also exists for the settings of 1.0.0.
+- **Reading sentences was built anew.** Looking for known words in them could not be made safe. A sentence about sharing now has
+  to be understood to its last word, else nothing changes and Claude asks.
+- **Random checks found what lists of examples had not.** Sentences: "revoke the salaries for the second Claude" ended sharing
+  for all. Conversations, next to a simple model of what the person wants: "continue" typed twice counted as one line written
+  twice, and work cut short because the app was closed was called finished after a small question. Sharing by three accounts,
+  next to a model of who may read what: no difference in 2,250 steps.
+
+**31 December 2026: shared work, checked further**
+
+- **A third independent review proved 12 more faults.** The worst: "yes" was tied to an older request and not to what Claude had
+  just offered, of two requests cut by limits the first was given up, an order under a very long paste was lost, and the
+  second look left out decisions. Each has a test now.
+- **Typing mistakes.** With one or two random slips, 71 of 2,100 sentences led to a question about something else. Now a slip is
+  mended only if the words are not plain as they are: 13 of 3,000.
+- **Counting instead of guessing.** Counts on the 131 real conversations of the test PC (no text was looked at) showed that most
+  attachments are Claude's own reading and not files the person gave, that a message can come in while Claude works without a
+  sign of it, and that the newest decisions were left out where there were many.
+- **The random conversations had been too short and had no standing rules.** With long texts and rules they found that the last
+  rule of a list was always dropped, that a rule at the end of a shortened request was lost, and that one kind of request was
+  told nowhere.
+- **Testing the tests.** About 50 deliberate faults, one at a time, showed what no test would have noticed: 13 have a test now.
+  They also led to a real fault: rules beyond the eighth, search results beyond the twelfth and tasks beyond the thirtieth
+  were left out without a word. Every shortened list says so now. The made-up conversations, permissions and sentences became
+  part of the tests.

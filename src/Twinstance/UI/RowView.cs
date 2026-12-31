@@ -79,7 +79,7 @@ internal sealed class RowView : Border
     public void Refresh(InstanceState next)
     {
         state = next; var now = DateTime.UtcNow; var i = Instance;
-        title.Text = i.IsMain && i.Label.Length == 0 ? "Claude (normal)" : i.Title; title.ToolTip = title.Text;
+        title.Text = i.IsMain && i.Label.Length == 0 ? "Claude 1 (normal)" : i.Title; title.ToolTip = title.Text;
         account.Text = next.Email.Length > 0 ? next.Email : next.SignedIn ? "Signed in" : "Not signed in"; account.ToolTip = account.Text;
         if (next.SignedIn && next.Email.Length == 0) account.ToolTip = "Claude has not saved this account's e-mail address on this PC. Give it a name with the ... button to tell accounts apart.";
         if (next.SameAs != null) { account.Text += ", same account as Claude " + next.SameAs.Number; account.ToolTip = "Both windows use one account, so they share its limits."; }

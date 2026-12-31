@@ -30,7 +30,7 @@
       "name": "Questions about running two Claude accounts on Windows",
       "description": "Short answers: how to use two Claude Desktop accounts at once on Windows, whether it is allowed, what happens to usage limits, and how to fix sign-in problems.",
       "inLanguage": "en",
-      "dateModified": "2026-12-29",
+      "dateModified": "2026-12-30",
       "about": {
         "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/#app"
       }
@@ -71,7 +71,7 @@
 
 <main id="main">
 <h1>Questions about running two Claude accounts on Windows</h1>
-<p class="jump">Jump to: <a href="#basics">Basics</a> · <a href="#rules">Rules and safety</a> · <a href="#sign-in">Signing in</a> · <a href="#usage">Usage limits</a> · <a href="#data">Data and removal</a> · <a href="#fix">Fix a problem</a></p>
+<p class="jump">Jump to: <a href="#basics">Basics</a> · <a href="#rules">Rules and safety</a> · <a href="#sign-in">Signing in</a> · <a href="#usage">Usage limits</a> · <a href="#shared">Shared work</a> · <a href="#data">Data and removal</a> · <a href="#fix">Fix a problem</a></p>
 
 <h2 id="basics">Basics</h2>
 <h3 id="two">Can I use two Claude accounts at the same time in Claude Desktop?</h3>
@@ -110,13 +110,13 @@
 <p><b>No.</b> It is an independent project by Ahsan Ilyas. Anthropic does not make, endorse or support it.</p>
 
 <h3 id="safe">Is it safe? What can it see?</h3>
-<p><b>It makes no network requests and does not read your passwords or use your stored sign-in.</b> It only checks whether a sign-in is stored, and reads your email address, usage figures and limit messages from files Claude saved on your PC. The code is <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">public</a>, and <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/SECURITY.md">SECURITY.md</a> lists what it reads and writes. It has no code signature and no outside audit.</p>
+<p><b>It makes no network requests and does not read your passwords or use your stored sign-in.</b> It only checks whether a sign-in is stored, and reads your email address, usage figures and limit messages from files Claude saved on your PC. For <a href="#shared">shared work</a> it also reads your conversations of the Code tab and Cowork there. The code is <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">public</a>, and <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/SECURITY.md">SECURITY.md</a> lists what it reads and writes. It has no code signature and no outside audit.</p>
 
 <h3 id="warning">Why does Windows warn me about the download?</h3>
 <p><b>Because the file is not code-signed.</b> See <a href="./#smartscreen">how to check the file first</a>.</p>
 
 <h3 id="modify">Does it change my normal Claude?</h3>
-<p><b>No.</b> It never quits your normal Claude or changes its files. You can still open that Claude the usual way.</p>
+<p><b>No.</b> It never quits your normal Claude or changes its files. You can still open that Claude the usual way. Only you can add something: the request <code>/twinstance</code> for <a href="#shared">shared work</a>. It is one folder of its own, and one click removes it.</p>
 
 
 <h2 id="sign-in">Signing in</h2>
@@ -141,12 +141,29 @@
 <p><b>Twinstance can only show what Claude last saved on this PC.</b> Open Settings &gt; Usage in that Claude for the live figure. See <a href="usage-limits.html#shown">what each figure means</a>.</p>
 
 
+<h2 id="shared">Shared work</h2>
+<h3 id="continue">Can I continue a conversation in another Claude account?</h3>
+<p><b>Yes, if it was held in the Code tab or Cowork on the same PC.</b> In the other Claude, start a conversation in the same project folder and type <code>/twinstance continue</code>. After you allow it, that Claude gets a brief of the work and goes on. See <a href="./#shared">how to set it up</a>. Chats of the Chat tab are stored at Anthropic and not on your PC, so they cannot be continued this way.</p>
+
+<h3 id="who-reads">Can my accounts now read each other's conversations?</h3>
+<p><b>Not until you allow it, each time for one account.</b> You choose one conversation, one project or everything, and can take it back. What was read before stays in the other conversation, and went to Anthropic under that account. This is consent and not a lock: all your Claudes run as one Windows user, so their files are not protected from each other.</p>
+
+<h3 id="tokens">How many tokens does continuing cost?</h3>
+<p><b>About 3,000 at most for the brief, however long the conversation was.</b> Twinstance picks it from Claude's own files without asking a model, so making it costs nothing. The other Claude can look up single answers for a few hundred more. Asking again in the same conversation brings only what is new. These are estimates: only Anthropic counts exactly.</p>
+
+<h3 id="after-limit">May I go on with a second account after a limit?</h3>
+<p><b>Anthropic's terms do not say.</b> On 30 December 2026 the <a href="https://www.anthropic.com/legal/consumer-terms">Consumer Terms</a> and the <a href="https://www.anthropic.com/legal/aup">Usage Policy</a> set no limit on accounts per person and did not mention this case, but they forbid bypassing protective measures and restrictions. Using more accounts just to get round a limit could be seen as that. So Twinstance never switches by itself and nothing in it is tied to a limit: you decide when to continue somewhere else. If you depend on it, ask <a href="https://support.claude.com/">Anthropic support</a>.</p>
+
+<h3 id="parallel">Can two accounts work on the same project at once?</h3>
+<p><b>Yes. Give each its own task.</b> <code>/twinstance add</code> writes a task down, <code>/twinstance take 2</code> takes it, and the others see that it is taken. <code>/twinstance status</code> shows who is working and on which files. Files are not locked, so for changes in the same place let one work in a separate copy, such as a git worktree.</p>
+
+
 <h2 id="data">Data and removal</h2>
 <h3 id="where">Where is the data of each Claude?</h3>
 <p><b>In its own folder under <code>%LOCALAPPDATA%\Claude-Data</code></b>, for example <code>twinstance-2</code>. Claudes made by version 0.1 stay in their old folder. To see a folder, use <b>Open the data folder</b> in that Claude's menu.</p>
 
 <h3 id="chats">Can I see the same chats in both windows?</h3>
-<p><b>Only if both windows use the same account.</b> Chats belong to the account, not to the window.</p>
+<p><b>Only if both windows use the same account.</b> Chats belong to the account, not to the window. To go on with work of another account, use <a href="#continue">shared work</a>.</p>
 
 <h3 id="claude-code">Are Claude Code settings separate too?</h3>
 <p><b>They are meant to be, by default.</b> Twinstance gives each new Claude its own Claude Code settings folder. You can turn that off when you add one. We have not yet confirmed that Claude Desktop uses the folder once you are signed in.</p>
@@ -184,7 +201,7 @@
 <footer>
   <p>Twinstance is unofficial. It is not made, endorsed or sponsored by Anthropic. Claude and Anthropic are trademarks of Anthropic.</p>
   <p>Made by <a rel="author" href="https://github.com/ahsanilya-s">Ahsan Ilyas</a>, software engineer, open to remote work: <a rel="me" href="https://ahsanilyas.me">ahsanilyas.me</a> · <a rel="me" href="https://www.linkedin.com/in/sheikhahsanilyas">LinkedIn</a></p>
-  <p>MIT licence © 2026 Ahsan Ilyas · <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/SECURITY.md">Security</a> · <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a problem</a> · <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> · Page updated 29 December 2026</p>
+  <p>MIT licence © 2026 Ahsan Ilyas · <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/SECURITY.md">Security</a> · <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a problem</a> · <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> · Page updated 30 December 2026</p>
 </footer>
 </body>
 </html>

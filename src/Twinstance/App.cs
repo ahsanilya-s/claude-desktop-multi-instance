@@ -43,7 +43,10 @@ public sealed class App : Application
         Log.Write($"Twinstance {Program.Version} started; Claude {ClaudeInstall.Find(hub.Env)?.Version.ToString() ?? "not found"}");
         Theme.Apply(this, hub.Store.Settings.Theme);
         SystemEvents.UserPreferenceChanged += OnPreferenceChanged;
-        _ = Pipe.ListenAsync(pipeName, m => Dispatcher.BeginInvoke(new Action(() => Handle(m))), stop.Token);
+        _ = Pipe.ListenAsync(pipeName, m => Dispatcher.BeginInvoke(new Action(() => Handle(m))), stop.Token,
+            m => WorkRequest.Read(m) is { } r ? Task.Run(() => hub.Work.AnswerAsync(r)) : Task.FromResult("Twinstance did not understand the request."));
+        hub.Work.Ask = q => Dispatcher.InvokeAsync(() => AskAsync(q)).Task.Unwrap();
+        _ = Task.Run(() => { hub.Plugin.Refresh(); hub.Work.CleanUp(TimeSpan.Zero); });
         MakeTray();
         hub.Notify += due =>
         {
@@ -61,10 +64,11 @@ public sealed class App : Application
             await hub.RefreshAsync();
         };
         timer.Start();
+        var daily = new DispatcherTimer { Interval = TimeSpan.FromHours(12) }; daily.Tick += (_, _) => Task.Run(() => hub.Work.CleanUp(TimeSpan.FromDays(7))); daily.Start();
     }
 
     private void OnPreferenceChanged(object sender, UserPreferenceChangedEventArgs e) =>
-        Dispatcher.BeginInvoke(new Action(() => { Theme.Apply(this, hub.Store.Settings.Theme); if (window != null) Theme.TitleBar(window); }));
+        Dispatcher.BeginInvoke(new Action(() => { Theme.Apply(this, hub.Store.Settings.Theme); if (window != null) Theme.TitleBar(window); if (work != null) Theme.TitleBar(work); }));
 
     /// <summary>Looks more often for a while, so a new window gets its own taskbar button straight away.</summary>
     private void Quick() { quickUntil = DateTime.UtcNow.AddSeconds(25); timer.Interval = TimeSpan.FromMilliseconds(200); }
@@ -103,6 +107,23 @@ public sealed class App : Application
 
     private void SignInHelp(Instance instance) { signIn?.Close(); signIn = new SignInDialog(this, hub, instance); signIn.Show(); }
     private SignInDialog? signIn;
+
+    /// <summary>
+    /// A conversation asked for work of another account. The window stands above Claude but does not take the keyboard,
+    /// so what the person is typing does not end up in it. It closes by itself if the conversation asks something else.
+    /// </summary>
+    private Task<bool> AskAsync(Consent q)
+    {
+        var answer = new TaskCompletionSource<bool>(); var d = new ConsentDialog(hub.Work, q) { Topmost = true, ShowActivated = false };
+        d.Closed += (_, _) => answer.TrySetResult(d.Allowed); d.Show(); q.Gone.Token.Register(() => Dispatcher.BeginInvoke(new Action(d.Close))); return answer.Task;
+    }
+
+    public void ShowWork(string search = "")
+    {
+        if (work == null) { work = new WorkWindow(this, hub, search); work.Closed += (_, _) => work = null; } else if (search.Length > 0) work.Search(search);
+        work.Show(); if (work.WindowState == WindowState.Minimized) work.WindowState = WindowState.Normal; work.Activate();
+    }
+    private WorkWindow? work;
 
     public void ShowLinks(bool guide = false) { links?.Close(); links = new LinksDialog(this, hub, guide); links.Show(); }
     private LinksDialog? links;
@@ -174,6 +195,7 @@ public sealed class App : Application
             }
             menu.Items.Add(new Forms.ToolStripSeparator());
             menu.Items.Add("Dashboard", null, (_, _) => ShowWindow());
+            menu.Items.Add("Shared work", null, (_, _) => ShowWork());
             menu.Items.Add("Exit Twinstance", null, (_, _) => Exit());
             e.Cancel = false;
         };

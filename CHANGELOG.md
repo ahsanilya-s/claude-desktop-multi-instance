@@ -6,6 +6,21 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Shared work:** go on in one Claude with what another account did in the Code tab or Cowork on the same PC.
+  `/twinstance continue` fetches a brief of about 3,000 tokens at most, with the request, progress, decisions, rules and
+  files, also those you had attached; more is looked up only when needed.
+- Permission for each account, for one conversation, a project or everything. Nothing is shared until you choose Allow.
+  Give and take it back in Claude (`/twinstance share`, `/twinstance stop`) or in the new **Shared work** window.
+- Notes and tasks that all allowed accounts see, so conversations can work side by side without doing the same.
+- A small plugin that teaches the Code tab the request `/twinstance`. It is added and removed with one button.
+
+### Changed
+
+- The normal Claude is listed as "Claude 1 (normal)".
+- Check marks and round buttons are easier to read in dark colours.
+
 ### Fixed
 
 - If another program held the settings file while Twinstance started, the list of instances began empty and could be saved

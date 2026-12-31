@@ -16,7 +16,7 @@ namespace Twinstance.UI;
 internal sealed class MainWindow : Window
 {
     private readonly App app; private readonly Hub hub; private readonly Dictionary<string, RowView> rows = new();
-    private readonly StackPanel list = new(); private readonly TextBlock foot = new(); private readonly Button links = new(), add = new() { Content = "_Add a Claude" };
+    private readonly StackPanel list = new(); private readonly TextBlock foot = new(); private readonly Button links = new(), add = new() { Content = "_Add a Claude" }, work = new() { Content = "_Shared work", Margin = new Thickness(8, 0, 0, 0), ToolTip = "Go on with one account's work in another, and decide who may read what." };
     private DateTime sayUntil; private const string Source = "Figures are what Claude last saved on this PC, not live.";
 
     public MainWindow(App app, Hub hub)
@@ -29,13 +29,13 @@ internal sealed class MainWindow : Window
 
         add.SetResourceReference(StyleProperty, "Primary"); add.Click += (_, _) => AddOne();
         foreach (var b in new[] { links }) b.SetResourceReference(StyleProperty, "Quiet");
-        links.Click += (_, _) => app.ShowLinks();
+        links.Click += (_, _) => app.ShowLinks(); work.Click += (_, _) => app.ShowWork();
         var settings = RowView.Glyph("\uE713"); settings.ToolTip = "Settings"; AutomationProperties.SetName(settings, "Settings");
         settings.Click += (_, _) => { new SettingsDialog(app, hub) { Owner = this }.ShowDialog(); Rebuild(); };
         var help = RowView.Glyph("\uE946"); help.ToolTip = "Help and about"; AutomationProperties.SetName(help, "Help and about");
         help.Click += (_, _) => new HelpDialog { Owner = this }.ShowDialog();
         var bar = new DockPanel { Margin = new Thickness(12, 7, 8, 7), LastChildFill = false };
-        DockPanel.SetDock(add, Dock.Left); bar.Children.Add(add); links.Margin = new Thickness(8, 0, 0, 0); bar.Children.Add(links);
+        DockPanel.SetDock(add, Dock.Left); bar.Children.Add(add); bar.Children.Add(work); links.Margin = new Thickness(8, 0, 0, 0); bar.Children.Add(links);
         foreach (var b in new[] { help, settings }) { DockPanel.SetDock(b, Dock.Right); bar.Children.Add(b); }
 
         var heads = new Grid { Margin = new Thickness(12, 0, 8, 0), Height = 24 };

@@ -7,8 +7,9 @@
 - Method: starts the installed, unmodified Claude Desktop with a separate --user-data-dir folder for each extra window.
 - Sign-in: Windows sends every claude: link to one program, normally the first Claude. Use an email code, or set Twinstance as the app for the CLAUDE link type in Windows Settings.
 - Usage: shows the last five-hour and weekly figures Claude saved on the PC. They are not live, can be days old, and can be missing.
+- Shared work: `/twinstance continue` in the Code tab goes on with work another account did on the same PC. The person allows it first, for one conversation, one project or everything. The other Claude gets a brief of about 3,000 tokens at most, not the history. Chats of the Chat tab are not on the PC and not included. Every handover is started by the person.
 - It does not bypass, raise or combine usage limits, read passwords, use or copy stored sign-ins, or make network requests.
-- Not tested yet: a complete browser sign-in through its link routing, reopening after a real Claude update, Windows 10, Arm, Cowork in an extra window.
+- Not tested yet: shared work between two signed-in windows from start to finish, Windows 10, Arm, Cowork in an extra window.
 
 ## Pages
 

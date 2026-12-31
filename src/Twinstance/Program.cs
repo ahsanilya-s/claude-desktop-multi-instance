@@ -21,6 +21,9 @@ public static class Program
     [STAThread]
     public static int Main(string[] args)
     {
+        // A conversation asks for shared work. This side only passes words on, so it may run inside Claude's package.
+        if (args.Length > 0 && args[0] == "work") return WorkClient.Run(args.Skip(1).ToArray());
+
         // Started from inside Claude (for example from a Claude Code session), Windows would hide the folders and
         // settings this app writes inside Claude's own package. Start again as an ordinary program.
         var outside = args.Length > 0 && args[0] == "--outside";
@@ -28,10 +31,7 @@ public static class Program
         if (!outside && Native.CurrentPackageFamily() != null) return StartOutside(args);
 
         Native.SetCurrentProcessExplicitAppUserModelID("Twinstance.Dashboard");
-        var env = AppEnv.Current();
-#if DEBUG
-        if (Environment.GetEnvironmentVariable("TWINSTANCE_TEST_ROOT") is { Length: > 0 } root) env = AppEnv.Sandbox(root);
-#endif
+        var env = Env();
         Log.File = Path.Combine(env.OwnDir, "log.txt");
         var quiet = args.Contains("--quiet"); var command = args.FirstOrDefault();
         var setup = new Setup(env);
@@ -71,6 +71,14 @@ public static class Program
         return code;
     }
 
+    internal static AppEnv Env()
+    {
+#if DEBUG
+        if (Environment.GetEnvironmentVariable("TWINSTANCE_TEST_ROOT") is { Length: > 0 } root) return AppEnv.Sandbox(root);
+#endif
+        return AppEnv.Current();
+    }
+
     /// <summary>One line for the running copy: a command, a tab and its value. Null if the arguments make no sense.</summary>
     internal static string? ToMessage(string[] args) => args.Length switch
     {
@@ -91,7 +99,7 @@ public static class Program
         return $"Twinstance-{WindowsIdentity.GetCurrent().User}-{Process.GetCurrentProcess().SessionId}-{hash:x8}";
     }
 
-    private static int StartOutside(string[] args)
+    internal static int StartOutside(string[] args)
     {
         using var starter = new System.Management.ManagementClass("Win32_Process");
         using var input = starter.GetMethodParameters("Create");
@@ -140,6 +148,7 @@ public static class Program
         var store = new InstanceStore(env); store.Load();
         var shortcuts = new Shortcuts(env, new Icons(env));
         foreach (var instance in store.Instances.Where(i => !i.IsMain)) shortcuts.Remove(instance, true);
+        new ClaudePlugin(env, store).Remove();
     }
 }
 
@@ -162,21 +171,49 @@ internal static class Pipe
         catch (Exception e) when (e is TimeoutException or IOException or UnauthorizedAccessException) { return false; }
     }
 
-    public static async Task ListenAsync(string name, Action<string> received, CancellationToken stop)
+    /// <summary>Sends a question and waits for the whole answer. Null if nobody is listening.</summary>
+    public static string? Request(string name, string message, int timeoutMs)
+    {
+        try
+        {
+            using var pipe = new NamedPipeClientStream(".", name, PipeDirection.InOut, PipeOptions.None, TokenImpersonationLevel.Identification);
+            pipe.Connect(timeoutMs); if (!pipe.GetAccessControl().GetOwner(typeof(SecurityIdentifier)).Equals(WindowsIdentity.GetCurrent().User)) return null;
+            Native.AllowSetForegroundWindow(-1); // the permission window belongs to the other side
+            var bytes = Encoding.UTF8.GetBytes(message + "\n"); pipe.Write(bytes, 0, bytes.Length); pipe.Flush(); if (pipe.ReadByte() != 1) return null;
+            using var answer = new MemoryStream(); pipe.CopyTo(answer); return Encoding.UTF8.GetString(answer.ToArray());
+        }
+        catch (Exception e) when (e is TimeoutException or IOException or UnauthorizedAccessException) { return null; }
+    }
+
+    /// <param name="answer">Answers questions. They can take minutes, so each connection is served on its own.</param>
+    public static async Task ListenAsync(string name, Action<string> received, CancellationToken stop, Func<string, Task<string>>? answer = null)
     {
         var user = WindowsIdentity.GetCurrent().User!;
         var security = new PipeSecurity(); security.SetOwner(user);
         security.AddAccessRule(new PipeAccessRule(user, PipeAccessRights.FullControl, AccessControlType.Allow));
         security.AddAccessRule(new PipeAccessRule(new SecurityIdentifier(WellKnownSidType.NetworkSid, null), PipeAccessRights.FullControl, AccessControlType.Deny));
         while (!stop.IsCancellationRequested)
+        {
+            NamedPipeServerStream? pipe = null;
             try
             {
-                using var pipe = new NamedPipeServerStream(name, PipeDirection.InOut, 4, PipeTransmissionMode.Byte, PipeOptions.Asynchronous, 0, 0, security);
+                pipe = new NamedPipeServerStream(name, PipeDirection.InOut, 16, PipeTransmissionMode.Byte, PipeOptions.Asynchronous, 0, 0, security);
                 await pipe.WaitForConnectionAsync(stop).ConfigureAwait(false);
-                var buffer = new byte[16384]; var used = 0;
-                // A client that connects and says nothing must not block the next one.
-                using var patience = new CancellationTokenSource(3000);
-                using (patience.Token.Register(() => pipe.Dispose()))
+                _ = ServeAsync(pipe, received, answer);
+            }
+            catch (OperationCanceledException) { pipe?.Dispose(); return; }
+            catch (Exception e) when (e is IOException or ObjectDisposedException or InvalidOperationException or UnauthorizedAccessException) { pipe?.Dispose(); await Task.Delay(200).ConfigureAwait(false); }
+        }
+    }
+
+    private static async Task ServeAsync(NamedPipeServerStream pipe, Action<string> received, Func<string, Task<string>>? answer)
+    {
+        using (pipe)
+            try
+            {
+                var buffer = new byte[65536]; var used = 0;
+                // A client that connects and says nothing must not hold a place for long.
+                using (var patience = new CancellationTokenSource(3000)) using (patience.Token.Register(() => pipe.Dispose()))
                 {
                     while (used < buffer.Length)
                     {
@@ -185,12 +222,14 @@ internal static class Pipe
                         used += n;
                         if (buffer[used - 1] == (byte)'\n') break;
                     }
-                    if (used == 0 || buffer[used - 1] != (byte)'\n') continue;
+                    if (used == 0 || buffer[used - 1] != (byte)'\n') return;
                     pipe.WriteByte(1); pipe.Flush();
                 }
-                received(Encoding.UTF8.GetString(buffer, 0, used - 1));
+                var message = Encoding.UTF8.GetString(buffer, 0, used - 1);
+                if (answer == null || !message.StartsWith("work\t", StringComparison.Ordinal)) { received(message); return; }
+                var text = Encoding.UTF8.GetBytes(await answer(message.Substring(5)).ConfigureAwait(false));
+                using (var patience = new CancellationTokenSource(20000)) using (patience.Token.Register(() => pipe.Dispose())) { await pipe.WriteAsync(text, 0, text.Length).ConfigureAwait(false); pipe.Flush(); }
             }
-            catch (OperationCanceledException) { return; }
-            catch (Exception e) when (e is IOException or ObjectDisposedException or InvalidOperationException or UnauthorizedAccessException) { await Task.Delay(200).ConfigureAwait(false); }
+            catch (Exception e) when (e is IOException or ObjectDisposedException or InvalidOperationException or UnauthorizedAccessException) { }
     }
 }

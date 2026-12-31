@@ -102,8 +102,8 @@ public static class CoreTests
     public static void Deleting_does_not_follow_folder_links()
     {
         var keep = Check.Write(Path.Combine(Runner.Root, @"precious\file.txt"), "x"); var dir = Path.Combine(Runner.Root, "gone"); Check.Write(Path.Combine(dir, @"sub\a.txt"), "a");
-        using (var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("cmd.exe", $"/c mklink /J \"{dir}\\link\" \"{Path.GetDirectoryName(keep)}\"") { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true })!) p.WaitForExit();
-        Check.True(Directory.Exists(Path.Combine(dir, "link")), "junction made"); Hub.DeleteTree(dir); Check.True(!Directory.Exists(dir), "deleted"); Check.True(File.Exists(keep), "target of the link is kept");
+        Check.Link(Path.Combine(dir, "link"), Path.GetDirectoryName(keep)!); Hub.DeleteTree(dir); Check.True(!Directory.Exists(dir), "deleted"); Check.True(File.Exists(keep), "target of the link is kept");
+        Check.Link(dir, Path.GetDirectoryName(keep)!); Hub.DeleteTree(dir); Check.True(!Directory.Exists(dir) && File.Exists(keep), "of a link only the link goes");
     }
 
     public static void Only_plain_Claude_links_are_accepted()

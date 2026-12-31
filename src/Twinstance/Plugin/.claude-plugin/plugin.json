@@ -1,0 +1,9 @@
+{
+  "name": "twinstance",
+  "version": "0.0.0-dev",
+  "description": "Go on with the work of another Claude account on this PC, and decide who may read yours. Placed by Twinstance; remove it there. Unofficial, not made by Anthropic.",
+  "author": { "name": "Twinstance" },
+  "homepage": "https://github.com/ahsanilya-s/claude-desktop-multi-instance",
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}

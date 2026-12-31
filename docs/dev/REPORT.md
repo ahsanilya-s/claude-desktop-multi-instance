@@ -31,6 +31,4 @@ its windows through documented Windows properties, and stays in the notification
 
 ## Open
 
-1. Install the release file on a PC with 0.1 instances and check the pinned icon.
-2. One real sign-in through sign-in links.
-3. The rest of the untested list in [TEST-RESULTS.md](TEST-RESULTS.md).
+The untested list in [TEST-RESULTS.md](TEST-RESULTS.md).
