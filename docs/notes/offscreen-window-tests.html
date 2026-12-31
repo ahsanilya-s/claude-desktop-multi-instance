@@ -73,7 +73,7 @@
 <dt>What it solves</dt><dd>Cut-off texts, unreadable colours and shifted columns that no ordinary test sees</dd>
 <dt>Works with</dt><dd>WPF on .NET Framework or .NET, on a PC and in CI</dd>
 <dt>Code</dt><dd><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/samples/OffscreenWindow.cs">OffscreenWindow.cs</a></dd>
-<dt>Tested</dt><dd>Windows 11 build 26300, and on every change on Windows Server 2022 and 2025</dd>
+<dt>Tested</dt><dd>Windows 11 build 26300 at 150% and as if at 100% scaling, .NET Framework 4.8 and .NET 10; on every change on Windows Server 2022 and 2025</dd>
 </dl>
 <nav aria-label="On this page">
 <ul>
@@ -99,7 +99,7 @@ window.Show();
 window.Dispatcher.Invoke(() =&gt; { }, DispatcherPriority.ApplicationIdle);  // until everything is laid out</code></pre>
 <p>It is the real window with real sizes. Everything can be asked now:</p>
 <ul>
-<li><b>Is a text cut off?</b> <code>LayoutInformation.GetLayoutClip</code> says whether the parent gave it too little room. For texts that end in &quot;…&quot; measure the same text again without a limit. In a row that is wider than the window every text has its room, and the last one is still not seen: compare its place with the part of the row that is shown.</li>
+<li><b>Is a text cut off?</b> Take the &quot;…&quot; away for a moment (<code>TextTrimming</code> to <code>None</code>, then <code>UpdateLayout</code>). Now <code>LayoutInformation.GetLayoutClip</code> says whether the text got less room than it takes. In a row that is wider than the window every text has its room, and the last one is still not seen: compare the place of its letters, <code>VisualTreeHelper.GetContentBounds</code>, with the part of the row that is shown.</li>
 <li><b>Can it be read?</b> Compare the text colour with the next solid background behind it. WCAG asks for 4.5 to 1. Count what lets light through, such as <code>Opacity</code>. Ask only what really paints there, the text itself, <code>Border</code> and <code>Panel</code>: a check box has a white background too, but only in its box.</li>
 <li><b>Can a screen reader name it?</b> Every visible button needs a text or an <code>AutomationProperties.Name</code>.</li>
 <li><b>Does the work area get the room?</b> &quot;The list starts within the first 75 units&quot; and &quot;a row is lower than 66 units&quot; are tests here. A design rule that is not a test gets lost with the next changes.</li>
@@ -109,8 +109,13 @@ window.Dispatcher.Invoke(() =&gt; { }, DispatcherPriority.ApplicationIdle);  // 
 <h2 id="what-it-found">What it found</h2>
 <p>The first pictures of this program showed dark text on blue buttons, a light scroll bar in dark mode, column headings beside their columns and reset times that were cut off. No test had noticed. Later ones showed white round buttons in dark mode, and titles of other people's conversations in plain sight.</p>
 <p>Looking is part of the test, and some things only the checks find. When the two for cut-off and faint texts were added here, the 41 pictures had all been looked at before. They still found a warning sign in light amber on white: 1.8 to 1, almost invisible.</p>
+<p>Then the checks were wrong themselves. They passed here, at 150% scaling, and failed on GitHub's servers, at 100%. That was a false alarm. Looking into it showed a real gap as well: texts with a bold word had never been looked at. With both mended, one fault was left: at 100% the last letter of a setting was cut off.</p>
 <h2 id="details-that-cost-time">Details that cost time</h2>
 <ul>
+<li><b><code>TextBlock.Text</code> is empty</b> when a text is made of parts, such as one with a bold word, and for buttons and labels with an access key (<code>_Save</code>). If the first part was added as a plain string, it holds only that. A check that skips empty texts leaves all these out without a word: 24 of 1,051 here. <code>new TextRange(t.ContentStart, t.ContentEnd).Text</code> gives the whole text.</li>
+<li><b>Ask the text itself, not a copy.</b> The first version here measured a second <code>TextBlock</code> with the same font. It lacked a setting that comes from the window, <code>TextOptions.TextFormattingMode</code>, so it broke some lines at other words. At 150% nothing was noticed. At 100% it called 26 of 1,051 texts cut off that were whole.</li>
+<li><b>Test at 100% as well.</b> Set the environment variable <code>__COMPAT_LAYER</code> to <code>DPIUNAWARE</code>, and a test program whose manifest says nothing about scaling runs as if at 100%.</li>
+<li><b>Test the check.</b> One that sees nothing passes everything. Give it a window full of known faults, and it has to find each.</li>
 <li>WPF allows one <code>Application</code> for each process. Make it once and give every test its own window.</li>
 <li>The test needs an STA thread: put <code>[STAThread]</code> on <code>Main</code>. A small runner of your own is easier than teaching this to a test framework.</li>
 <li>Make the data up, and make it hard: a long name, an empty list, four rows, four hundred rows, a language with long words.</li>
@@ -121,6 +126,7 @@ window.Dispatcher.Invoke(() =&gt; { }, DispatcherPriority.ApplicationIdle);  // 
 <li>It does not replace a person with a keyboard, a real screen reader or a second monitor.</li>
 <li>Comparing pictures dot by dot is another matter: fonts differ between Windows versions. Here people look at them.</li>
 <li>The check for contrast knows plain colours. A text on a picture or a gradient needs eyes.</li>
+<li>Both checks look at <code>TextBlock</code>, which buttons and labels use too. They do not see what a text box holds, or what a control draws itself, such as the words in a chart.</li>
 </ul>
 <h2 id="take-along">Take along</h2>
 <p>Do not test the clicks, test what is on the screen after them. That part needs no mouse.</p>

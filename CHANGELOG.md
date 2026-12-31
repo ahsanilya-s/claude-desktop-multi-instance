@@ -14,6 +14,7 @@ All notable changes to this project are listed here. The format follows
 ### Fixed
 
 - The sign for "Close to a limit" was hardly visible in light colours.
+- On screens with 100% scaling the last letter of "15 min" in the settings was cut off.
 - Settings, permissions, notes and tasks are on the disk before they take the place of the old file. A power cut at the wrong
   moment could have left an empty one.
 - A damaged settings file is moved aside. Before, the next save put it in the place of the last good version.

@@ -101,7 +101,12 @@ Short record of the work and why things went the way they did. Newest last.
   there. Two were in Twinstance itself: the settings were not saved in that moment either, and the text of a deleted note stayed in
   the backup. In the ideas, eight sentences about what exists were wrong, because tools had appeared in the same month, and about
   twenty citations said more than their source. Each point was checked again at its source before it was changed.
+- **Then GitHub's servers said no.** Every test passed here, at 150% scaling, and two failed there, at 100%. The new check for cut-off
+  texts measured a copy of each text, and the copy lacked one setting: a false alarm. Looking into it showed what nobody had noticed, the
+  two reviewers included: texts with a bold word and buttons with an access key were not looked at, because WPF says that they are empty.
+  With both mended, one real fault was left: at 100% the last letter of "15 min" in the settings was cut off. The check has a test of its
+  own now, with a window full of known faults.
 - **What to do next time:** search twice, the second time sorted by last update; open the paper and not only its summary; let somebody
-  else try to break every sample before it is called one.
+  else try to break every sample before it is called one; test the check before you trust it.
 - **Not done:** no promise about places in searches or answers of assistants. Nobody can give one, and no measurement was found
   that `llms.txt` changes anything. It is there because it costs nothing.

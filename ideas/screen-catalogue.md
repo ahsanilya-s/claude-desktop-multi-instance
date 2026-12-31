@@ -42,10 +42,12 @@ such pictures.
 
 1. A small library: give it a window, a name and made-up data. It draws the window off-screen and saves a picture, in light and dark, small
    and large.
-2. States for each window: empty, one entry, far too many, a very long name, an error.
+2. States for each window: empty, one entry, far too many, a very long name, an error. And two scalings: here a letter was cut off at 100%
+   and not at 150%.
 3. **Say what is not covered:** "2 of 14 windows have no picture". The program itself knows which windows it has.
 4. Hand the folder to one of the tools above, or show old beside new on one page, the different ones first.
-5. Checks that need no eye: cut-off text, too little contrast, buttons without a name.
+5. Checks that need no eye: cut-off text, too little contrast, buttons without a name. Give each a window full of known faults first. Ours
+   passed everything with a bold word in it, because it did not see it.
 
 ## Questions worth answering
 

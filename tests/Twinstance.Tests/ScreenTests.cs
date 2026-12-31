@@ -5,6 +5,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
@@ -100,15 +101,21 @@ public static class ScreenTests
         typeof(Hub).GetProperty("States")!.SetValue(h, states);
     }
 
-    private static void Look(Window w, string name, Action<Window>? then = null, double? width = null)
+    /// <summary>Shows the window where nobody sees it.</summary>
+    private static void Open(Window w)
     {
         w.WindowStartupLocation = WindowStartupLocation.Manual;
         w.ShowActivated = false;
         w.ShowInTaskbar = false;
         w.Left = w.Top = -9000;
         w.Loaded += (_, _) => { w.Left = w.Top = -9000; };
-        if (width != null) w.Width = width.Value;
         w.Show();
+    }
+
+    private static void Look(Window w, string name, Action<Window>? then = null, double? width = null)
+    {
+        if (width != null) w.Width = width.Value;
+        Open(w);
         try
         {
             Settle();
@@ -118,7 +125,7 @@ public static class ScreenTests
             foreach (var b in All<Button>(root).Where(b => b.IsVisible))
                 Check.True(Name(b).Length > 0, $"{name}: every button has a name for screen readers");
             foreach (var t in All<TextBlock>(root).Where(t => t.IsVisible && t.TextWrapping == TextWrapping.Wrap))
-                Check.True(t.ActualHeight > 0 || t.Text.Length == 0, $"{name}: text is laid out");
+                Check.True(t.ActualHeight > 0 || Texts.Whole(t).Length == 0, $"{name}: text is laid out");
             foreach (var fault in Texts.Faults(w, root)) Check.True(false, $"{name}: {fault}");
             if (Runner.Shots == null) return;
             var bitmap = new RenderTargetBitmap(
@@ -165,6 +172,9 @@ public static class ScreenTests
     private static string Name(Button b) => AutomationProperties.GetName(b) is { Length: > 0 } n
         ? n
         : b.Content as string ?? (b.Content is TextBlock t && t.Inlines.Count > 1 ? "text" : "");
+
+    private static bool Says(Window w, string what) =>
+        All<TextBlock>((DependencyObject)w.Content).Any(t => t.IsVisible && Texts.Whole(t).Contains(what));
 
     private static IEnumerable<T> All<T>(DependencyObject o) where T : DependencyObject
     {
@@ -440,7 +450,7 @@ public static class ScreenTests
         Look(new WorkWindow(a, h, "private"), "work-others-search", w =>
         {
             Until(
-                () => All<TextBlock>((DependencyObject)w.Content).Any(t => t.Text == "Nothing fits."),
+                () => Says(w, "Nothing fits."),
                 "a search does not give it away");
             Check.Equal(0, Lines(w).Items.Count);
         });
@@ -477,9 +487,7 @@ public static class ScreenTests
             Press(w, "Stop sharing");
             Until(() => h.Work.Sharing.Grants.Count == 2, "one permission less");
             Check.True(h.Work.Sharing.Grants.All(g => g.Conversation.Length == 0), "the chosen one");
-            Check.True(
-                All<TextBlock>((DependencyObject)w.Content).Any(t => t.IsVisible && t.Text.StartsWith("Stopped.")),
-                "says what happened");
+            Check.True(Says(w, "Stopped."), "says what happened");
         });
         Look(new WorkWindow(a, h), "work-tasks", w =>
         {
@@ -556,11 +564,9 @@ public static class ScreenTests
                 All<CheckBox>((DependencyObject)w.Content).Single(c => c.IsVisible).IsChecked == false,
                 "the other way round is not ticked");
             Check.True(
-                All<TextBlock>((DependencyObject)w.Content)
-                    .Any(t => string.Concat(t.Inlines.OfType<System.Windows.Documents.Run>().Select(r => r.Text))
-                        .Contains(
-                            "Claude 2 - Work (you@work.example) wants to read work of Claude 3 - Client "
-                                + "(projects@client.example).")),
+                Says(
+                    w,
+                    "Claude 2 - Work (you@work.example) wants to read work of Claude 3 - Client (projects@client.example)."),
                 "names both accounts in full");
             Until(() => allow.IsEnabled, "Allow");
         });
@@ -610,7 +616,7 @@ public static class ScreenTests
             Until(() => DateTime.UtcNow > wait, "a second");
             Check.True(!allow.IsEnabled, "not without saying whose account it is");
             Check.True(
-                !All<TextBlock>((DependencyObject)w.Content).Any(t => t.Text.Contains("survey answers")),
+                !All<TextBlock>((DependencyObject)w.Content).Any(t => Texts.Whole(t).Contains("survey answers")),
                 "the title stays with its owner");
             All<CheckBox>((DependencyObject)w.Content)
                 .Single(c => AutomationProperties.GetName(c).Contains("not signed in here now")).IsChecked = true;
@@ -709,14 +715,70 @@ public static class ScreenTests
         Check.True(!h.Plugin.IsOn, "not there unless asked for");
         Look(new PluginDialog(a, h), "plugin", w =>
         {
-            Check.True(
-                All<TextBlock>((DependencyObject)w.Content).Any(t => t.Text.Contains(@"\.claude\skills\twinstance")),
-                "says where it goes");
+            Check.True(Says(w, @"\.claude\skills\twinstance"), "says where it goes");
             Press(w, "Add to Claude");
         });
         Check.True(h.Plugin.IsOn, "added");
         Look(new PluginDialog(a, h), "plugin-on", w => Press(w, "Remove from Claude"));
         Check.True(!h.Plugin.IsOn && h.Plugin.Folders.All(f => !Directory.Exists(f)), "gone without a trace");
+    }
+
+    /// <summary>A check that sees nothing passes everything, so it has to find these.</summary>
+    public static void Texts_that_nobody_can_read_are_found()
+    {
+        Theme.Apply(Make(0).Item1, "light");
+        const string wide = "a row that is wider than the window, so that nobody sees its end";
+        var row = new StackPanel { Orientation = Orientation.Horizontal, Children = { new TextBlock { Text = wide } } };
+        var white = Brushes.White;
+        var black = Brushes.Black;
+        var w = new Window
+        {
+            Width = 300,
+            Height = 400,
+            Background = white,
+            Content = new StackPanel
+            {
+                Children =
+                {
+                    new TextBlock { Text = "fits" },
+                    new TextBlock { Text = "goes on in the next line", Width = 60, TextWrapping = TextWrapping.Wrap },
+                    new TextBlock { Text = "shows all of it when asked", Width = 60, ToolTip = "all of it" },
+                    new TextBlock { Text = "cannot be used now", Foreground = white, IsEnabled = false },
+                    new TextBlock { Text = "on its own colour", Foreground = white, Background = black },
+                    new TextBlock { Inlines = { new Run("a part on its own colour") { Foreground = white, Background = black } } },
+                    new TextBlock { Text = "too long for its room", Width = 60 },
+                    new TextBlock { Text = "too many lines for its room", Width = 60, Height = 20, TextWrapping = TextWrapping.Wrap },
+                    new TextBlock { Width = 60, Inlines = { new Run("made "), new Bold(new Run("of two parts")) } },
+                    new Button { Width = 50, Content = "_With a key" },
+                    row,
+                    new TextBlock { Text = "almost gone", Opacity = 0.15 },
+                    new TextBlock { Inlines = { new Run("clear, "), new Italic(new Run("but not here") { Foreground = white }) } }
+                }
+            }
+        };
+        Open(w);
+        try
+        {
+            Settle();
+            var found = Texts.Faults(w, (FrameworkElement)w.Content).ToList();
+            var right = new[]
+            {
+                "\"too long for its room\" is cut off",
+                "\"too many lines for its room\" is cut off",
+                "\"made of two parts\" is cut off",
+                "\"_With a key\" is cut off",
+                $"\"{wide}\" is partly outside",
+                "\"almost gone\" has a contrast of only 1.4",
+                "\"but not here\" has a contrast of only 1.0"
+            };
+            Check.True(
+                found.Count == right.Length && found.Zip(right, (f, r) => f.StartsWith(r)).All(same => same),
+                "found: " + string.Join("; ", found));
+        }
+        finally
+        {
+            w.Close();
+        }
     }
 
     public static void Every_dialog_opens()

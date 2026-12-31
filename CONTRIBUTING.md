@@ -72,6 +72,13 @@ The first command tests the program, the second the PowerShell version. The test
 once packages are restored, work in a temporary folder, and build every window off-screen. Add `--shots <folder>` after `--`
 to save pictures of all windows, or `--part 1/4` to `--part 4/4` in four terminals to run them at the same time.
 
+GitHub's servers show windows at 100% scaling. After a change to a window, try that here too, if your screen has another one:
+
+```powershell
+$env:__COMPAT_LAYER = 'DPIUNAWARE'    # for this terminal
+dotnet run --project tests\Twinstance.Tests -- ScreenTests
+```
+
 Some of the tests make up conversations, permissions and sentences, and compare what Twinstance does with a simple model of
 what is right. A few cases of each run every time. After a change to the brief, the permissions or the reading of sentences,
 run many of them. `7` is a seed, so take another number for other cases; the last number says how many:

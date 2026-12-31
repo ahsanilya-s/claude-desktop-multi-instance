@@ -16,7 +16,7 @@ copy: it needs `Program.cs`. The files need C# 10 or later, so a project for .NE
 | [Test-SameProgram.ps1](Test-SameProgram.ps1) | Builds two commits and shows that the program is the same | [Read](../notes/reformat-without-changing.md) |
 
 ```powershell
-dotnet run --project samples                   # all checks, about 10 seconds
+dotnet run --project samples                   # all checks, about 10 seconds once it is built
 dotnet run --project samples -- SafeFile       # one of them
 ```
 

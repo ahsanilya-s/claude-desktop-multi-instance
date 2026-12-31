@@ -5,6 +5,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Documents;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
@@ -41,21 +42,32 @@ public static class OffscreenWindow
     }
 
     /// <summary>Texts that do not fit into the room they got, or stand in a row that is wider than what is shown.</summary>
-    public static List<string> CutOff(DependencyObject root) =>
-        All<TextBlock>(root).Where(t => t.IsVisible && t.Text.Length > 0 && IsCut(t)).Select(t => t.Text).ToList();
+    public static List<string> CutOff(DependencyObject root) => All<TextBlock>(root)
+        .ToList()
+        .Where(t => t.IsVisible && Whole(t).Trim().Length > 0 && (IsCut(t) || IsOutside(t)))
+        .Select(Whole)
+        .ToList();
 
     /// <summary>
-    /// Texts with less contrast than 4.5 to 1, the least that WCAG asks for at normal size. It knows plain colours, not
-    /// pictures and gradients.
+    /// Texts, or parts of a text, with less contrast than 4.5 to 1, the least that WCAG asks for at normal size. It knows
+    /// plain colours, not pictures and gradients.
     /// </summary>
     /// <param name="paper">The colour of the window.</param>
     public static List<string> Faint(DependencyObject root, Color paper) => All<TextBlock>(root)
-        .Where(t => t.IsVisible && t.Text.Length > 0)
-        .Where(t => t.Foreground is SolidColorBrush ink
-            && Behind(t, paper) is var below
-            && Contrast(Over(ink.Color, Opacity(t), below), below) < 4.5)
-        .Select(t => t.Text)
+        .Where(t => t.IsVisible)
+        .SelectMany(t => Parts(t.Inlines)
+            .Where(part => part.Text.Trim().Length > 0
+                && part.Foreground is SolidColorBrush ink
+                && Behind(part, paper) is var below
+                && Contrast(Over(ink.Color, Opacity(t), below), below) < 4.5))
+        .Select(part => part.Text)
         .ToList();
+
+    /// <summary>
+    /// All that a text says. TextBlock.Text is empty for a text made of parts, such as one with a bold word, and for buttons
+    /// and labels with an access key.
+    /// </summary>
+    public static string Whole(TextBlock t) => new TextRange(t.ContentStart, t.ContentEnd).Text;
 
     /// <summary>A picture of the window's content, two dots for each unit.</summary>
     public static void Save(Window window, string path)
@@ -100,30 +112,30 @@ public static class OffscreenWindow
         }
     }
 
+    /// <summary>Each part can have its own colour.</summary>
+    private static IEnumerable<Run> Parts(IEnumerable<Inline> of) =>
+        of.SelectMany(p => p is Span s ? Parts(s.Inlines) : new[] { p }.OfType<Run>());
+
     private static bool IsCut(TextBlock t)
     {
-        // The parent gave it less room than it takes.
-        if (LayoutInformation.GetLayoutClip(t) != null) return true;
+        // A text that may end in "…" says that it fits. Without the dots, for a moment, it says how much room it takes. Do
+        // not measure a copy instead: one setting of the window forgotten, and the copy breaks its lines at other words.
+        var dots = t.TextTrimming;
+        t.SetCurrentValue(TextBlock.TextTrimmingProperty, TextTrimming.None);
+        t.UpdateLayout();
+        var needs = t.RenderSize;
+        var room = LayoutInformation.GetLayoutClip(t)?.Bounds ?? new Rect(needs);
+        t.SetCurrentValue(TextBlock.TextTrimmingProperty, dots);
+        t.UpdateLayout();
+        return room.Width + 1 < needs.Width || room.Height + 1 < needs.Height;
+    }
 
-        // It made itself fit, with "…" for instance: ask the same text without a limit.
-        var free = new TextBlock
-        {
-            Text = t.Text,
-            FontFamily = t.FontFamily,
-            FontSize = t.FontSize,
-            FontStyle = t.FontStyle,
-            FontWeight = t.FontWeight,
-            FontStretch = t.FontStretch,
-            Padding = t.Padding,
-            TextWrapping = t.TextWrapping
-        };
-        var wraps = t.TextWrapping != TextWrapping.NoWrap;
-        free.Measure(new Size(wraps ? t.ActualWidth : double.PositiveInfinity, double.PositiveInfinity));
-        var needs = free.DesiredSize;
-        if (needs.Width > t.ActualWidth + 1 || needs.Height > t.ActualHeight + 1) return true;
-
-        // It has its room, but in a row or a column of which only a part is shown. Where people can scroll, that is fine.
-        if (t.TextAlignment != TextAlignment.Left) needs = t.RenderSize;
+    /// <summary>
+    /// A text that has its room, but in a row or a column of which only a part is shown. Where people can scroll, that is fine.
+    /// </summary>
+    private static bool IsOutside(TextBlock t)
+    {
+        var letters = VisualTreeHelper.GetContentBounds(t);
         for (var up = VisualTreeHelper.GetParent(t); up is not (null or Window or ScrollContentPresenter); up = VisualTreeHelper.GetParent(up))
         {
             if (up is not FrameworkElement e) continue;
@@ -132,19 +144,26 @@ public static class OffscreenWindow
                 : LayoutInformation.GetLayoutClip(e)?.Bounds ?? Rect.Empty;
             if (shown.IsEmpty) continue;
             shown.Inflate(1, 1);
-            if (!shown.Contains(t.TransformToAncestor(e).TransformBounds(new Rect(needs)))) return true;
+            if (!shown.Contains(t.TransformToAncestor(e).TransformBounds(letters))) return true;
         }
         return false;
     }
 
     /// <summary>What a text stands on: every layer below it, down to the first that lets nothing through.</summary>
-    private static Color Behind(TextBlock t, Color paper)
+    private static Color Behind(TextElement part, Color paper)
     {
         var layers = new List<Color>();
-        for (DependencyObject up = t; up != null; up = VisualTreeHelper.GetParent(up))
+        for (DependencyObject? up = part; up != null; up = up is TextElement e ? e.Parent : VisualTreeHelper.GetParent(up))
         {
             // Not the background of a control: its template decides where that goes, in a check box only into the box.
-            var brush = up switch { TextBlock own => own.Background, Border b => b.Background, Panel p => p.Background, _ => null };
+            var brush = up switch
+            {
+                TextElement e => e.Background,
+                TextBlock t => t.Background,
+                Border b => b.Background,
+                Panel p => p.Background,
+                _ => null
+            };
             if (brush is not SolidColorBrush solid || solid.Color.A == 0) continue;
             layers.Add(solid.Color);
             if (solid.Color.A == 255) break;
@@ -170,6 +189,7 @@ public static class OffscreenWindow
 
     public static void Check()
     {
+        const string wide = "a row that is wider than the window, so that nobody sees its end";
         foreach (var dark in new[] { false, true })
         {
             var paper = dark ? Color.FromRgb(19, 26, 33) : Color.FromRgb(248, 250, 252);
@@ -178,7 +198,7 @@ public static class OffscreenWindow
 
             // The usual mistake: a colour that was chosen for the page stands on a button as well.
             button.Child = new TextBlock { Text = "on a button", Foreground = new SolidColorBrush(Color.FromRgb(30, 41, 59)) };
-            var window = new Window { Width = 300, Height = 200, Background = new SolidColorBrush(paper) };
+            var window = new Window { Width = 300, Height = 320, Background = new SolidColorBrush(paper) };
             window.Content = new StackPanel
             {
                 Children =
@@ -190,28 +210,45 @@ public static class OffscreenWindow
                     new StackPanel
                     {
                         Orientation = Orientation.Horizontal,
-                        Children = { new TextBlock { Text = "a row that is wider than the window, so nobody sees its end", Foreground = ink } }
+                        Children = { new TextBlock { Text = wide, Foreground = ink } }
                     },
+                    new TextBlock { Width = 60, Foreground = ink, Inlines = { new Run("made "), new Bold(new Run("of two parts")) } },
+                    new Button { Width = 40, Content = "_With a key" },
                     new TextBlock { Text = "almost gone", Foreground = ink, Opacity = 0.15 },
                     new TextBlock { Text = "on its own colour", Foreground = window.Background, Background = ink },
+                    new TextBlock { Foreground = ink, Inlines = { new Run("clear, "), new Run("but not here") { Foreground = window.Background } } },
                     button
                 }
             };
             var picture = Path.Combine(Program.Folder, dark ? "dark.png" : "light.png");
             Look(window, () =>
             {
-                var cut = CutOff(window);
-                Program.Expect(
-                    cut.Count == 3 && cut[0] == "a text for a wide column" && cut[1] == "shortened with dots" && cut[2].StartsWith("a row"),
-                    "three texts to be cut off, not: " + string.Join(", ", cut));
-                var faint = Faint(window, paper);
-                Program.Expect(
-                    faint.SequenceEqual(new[] { "almost gone", "on a button" }),
-                    "two faint texts, not: " + string.Join(", ", faint));
+                Expect(CutOff(window), "a text for a wide column", "shortened with dots", wide, "made of two parts", "_With a key");
+                Expect(Faint(window, paper), "almost gone", "but not here", "on a button");
                 Save(window, picture);
             });
             Program.Expect(new FileInfo(picture).Length > 500, "a picture");
         }
         Program.Expect(Math.Abs(Contrast(Colors.Black, Colors.White) - 21) < 0.001, "21 to 1 for black on white");
+
+        // The same text in 300 widths, whole in each, with its letters on whole dots of the screen.
+        var rows = new StackPanel();
+        for (var width = 200; width < 500; width++)
+        {
+            rows.Children.Add(new TextBlock
+            {
+                Text = "What it reads becomes part of its conversation, so it goes to Anthropic under that account. "
+                    + "You can stop this at any time; what was read stays there.",
+                Width = width,
+                TextWrapping = TextWrapping.Wrap,
+                TextTrimming = TextTrimming.CharacterEllipsis
+            });
+        }
+        var tall = new Window { Width = 600, Height = 300, Content = new ScrollViewer { Content = rows } };
+        TextOptions.SetTextFormattingMode(tall, TextFormattingMode.Display);
+        Look(tall, () => Expect(CutOff(tall)));
+
+        static void Expect(List<string> found, params string[] right) =>
+            Program.Expect(found.SequenceEqual(right), $"{string.Join(", ", right)}; found: {string.Join(", ", found)}");
     }
 }

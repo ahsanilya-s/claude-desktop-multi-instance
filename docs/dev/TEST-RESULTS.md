@@ -6,19 +6,20 @@
 
 | Suite | Passed | Failed |
 | --- | --- | --- |
-| Program, all suites, debug and release build | 159 | 0 |
+| Program, all suites, debug and release build, at 150% and as if at 100% scaling | 160 | 0 |
 | Samples | 7 | 0 |
 
 | Check | Result |
 | --- | --- |
 | The layout of the code (`c808807`: 55 files, 10,305 lines became 24,620) | The release build is the same byte for byte before and after, the program (2 files) and its tests (4 files) |
 | Long texts and patterns broken over several lines (`0f47d5c`) | The program before and after gave the same answers to 1,400 made-up sentences |
-| Every text in 41 pictures of windows: cut off, or less contrast than WCAG asks for | One fault, a warning sign with 1.8 to 1. It is mended, and the check is part of the tests |
+| Every text in 41 pictures of windows, at 150% and as if at 100% scaling: cut off, or less contrast than WCAG asks for | Two faults: a warning sign with 1.8 to 1, and at 100% the last letter of "15 min" in the settings. Both are mended, and the check is part of the tests |
+| That check for cut-off texts, beside a full copy without limits: 4,000 made-up texts, on .NET Framework and .NET 10, at both scalings | The same answer each time, except for 6 texts at 150% that are within one unit |
 | A settings file damaged twice, with a save in between | The list of windows was lost before; it is kept now, and a test says so |
 | The same file read by another program all the time while `SafeFile` saved it 325 times | Plain reading: 114,743 times, never half a text, 554 times no file. `SafeFile.Read`: 18,297 times, always a whole text |
 | Windows that appear while the samples run | None that can be seen |
 | Notes, samples and ideas read against code, papers and web pages by two reviewers with the task to prove them wrong | 23 faults in notes and samples, about 30 in ideas. All are corrected; each fault in code has a check now |
-| 16 deliberate faults, one at a time: 11 in the samples, 5 in the program and its windows | Each is noticed by a check. One was not at first; its test is better now |
+| 25 deliberate faults, one at a time: 15 in the samples, 6 in the program, 4 in the check of its windows | Each is noticed. Two were not at first; their tests are better now |
 | Reading one field from each line of a made-up log of 66 MB (4,000 lines, 40 of them with 1.5 MB), .NET Framework 4.8 | `BigLines` 198 to 262 MB/s, `File.ReadLines` alone about 105 MB/s, `JavaScriptSerializer` 13 to 15 MB/s. The same answers |
 | Website: tags, anchors, structured data, 33 pages; 150 links to other sites | No fault. LinkedIn does not answer programs, so that one was not checked |
 

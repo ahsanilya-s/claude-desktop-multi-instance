@@ -579,7 +579,7 @@ internal sealed class ReminderDialog : Dialog
 
 internal sealed class SettingsDialog : Dialog
 {
-    public SettingsDialog(App app, Hub hub) : base("Settings", 460)
+    public SettingsDialog(App app, Hub hub) : base("Settings", 480)
     {
         var s = hub.Store.Settings;
         void Save() => app.Try(hub.Store.Save);

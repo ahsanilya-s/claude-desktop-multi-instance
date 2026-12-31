@@ -27,5 +27,6 @@
   quotes or tools.
 - **`samples\`** stays without packages, one file for each idea, each with a `Check()`: `dotnet run --project samples`.
 - **No binaries or Anthropic logos in the repository;** instance icons are generated at run time from the installed app.
-- **Keep the windows compact.** The list gets most of the space.
+- **Keep the windows compact.** The list gets most of the space. After a change to a window, run its tests at 100% scaling too
+  (`CONTRIBUTING.md`).
 - **For user-visible changes,** update `README.md`, `docs\` and the `Unreleased` part of `CHANGELOG.md`.
