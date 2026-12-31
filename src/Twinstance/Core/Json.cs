@@ -15,7 +15,30 @@ internal static class Json
     internal static Dictionary<string, object?>? ParseObject(string text)
     {
         try { return new JavaScriptSerializer { MaxJsonLength = int.MaxValue, RecursionLimit = 200 }.DeserializeObject(text) as Dictionary<string, object?>; }
-        catch (Exception e) when (e is ArgumentException or InvalidOperationException) { return null; }
+        catch (Exception e) when (e is ArgumentException or InvalidOperationException or FormatException or OverflowException or IndexOutOfRangeException) { return null; } // FormatException: a broken \u sign
+    }
+
+    /// <summary>
+    /// Reads one of Twinstance's own files. Null only if it is not there. If another program holds it, this tries again
+    /// for a while and then throws: taken for an empty one, it would be written over with the next change.
+    /// </summary>
+    internal static string? ReadOwn(string path, int tries)
+    {
+        for (var n = 1; ; n++)
+            try
+            {
+                using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete); using var reader = new StreamReader(stream, Encoding.UTF8);
+                return reader.ReadToEnd();
+            }
+            catch (Exception e) when (e is FileNotFoundException or DirectoryNotFoundException) { return null; }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { if (n >= tries) throw new IOException(e.Message, e); System.Threading.Thread.Sleep(50); }
+    }
+
+    /// <summary>Keeps a copy of one of these files that cannot be understood, before the next change writes over it.</summary>
+    internal static void KeepDamaged(string path)
+    {
+        Log.Write($"{Path.GetFileName(path)} is damaged; a copy is kept");
+        try { File.Copy(path, path + ".damaged", true); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
     }
 
     /// <summary>Reads a file another program may have open. Null if it is missing, locked or too large.</summary>

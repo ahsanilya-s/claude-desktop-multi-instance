@@ -25,7 +25,7 @@ public sealed class Hub : IDisposable
 {
     public AppEnv Env { get; } public InstanceStore Store { get; } public Icons Icons { get; } public Shortcuts Shortcuts { get; }
     public ProcessMonitor Monitor { get; } = new(); public Launcher Launcher { get; } public LinkRouter Links { get; } public UsageReader Usage { get; }
-    public WindowIdentity Identity { get; }
+    public WindowIdentity Identity { get; } internal WorkDesk Work { get; } internal ClaudePlugin Plugin { get; }
     public List<InstanceState> States { get; private set; } = new();
     public event Action? Changed; public event Action<List<Notice>>? Notify;
 
@@ -37,7 +37,7 @@ public sealed class Hub : IDisposable
     {
         Env = env; Store = new InstanceStore(env); Icons = new Icons(env); Shortcuts = new Shortcuts(env, Icons);
         Launcher = new Launcher(env, Monitor); Links = new LinkRouter(); Usage = new UsageReader(env); Identity = new WindowIdentity(env, Icons);
-        Store.Load();
+        Store.Load(); Work = new WorkDesk(env, Store, Usage, () => States); Plugin = new ClaudePlugin(env, Store);
     }
 
     public async Task RefreshAsync(bool everything = false)
@@ -163,10 +163,17 @@ public sealed class Hub : IDisposable
         Launcher.Open(instance, link); lastUsedId = instance.Id;
     }
 
+    /// <summary>Opens a new conversation in an instance through Claude's own link. Claude fills the text in; the person sends it.</summary>
+    internal void Hand(Instance instance, string link)
+    {
+        if (!LinkRouter.IsSafe(link, LinkRouter.Longest)) throw new InvalidOperationException("That is not a link Claude can open.");
+        Launcher.Open(instance, link); lastUsedId = instance.Id;
+    }
+
     public Instance Add(string label, bool separateCode)
     {
         var instance = Store.Add(label, separateCode);
-        MakeShortcuts(instance);
+        MakeShortcuts(instance); Plugin.Refresh();
         return instance;
     }
 
@@ -194,8 +201,8 @@ public sealed class Hub : IDisposable
                 throw new InvalidOperationException($"Nothing was deleted, because this folder is not only {instance.Title}'s: {dir}");
         var account = deleteData ? Usage.ReadAccount(DataFolders.Resolve(Env, instance))?.Id : null;
         foreach (var dir in folders) DeleteTree(dir);
-        Shortcuts.Remove(instance, true);
-        if (account != null && !States.Any(s => s.Instance != instance && s.Account?.Id == account)) Store.Forget(account);
+        Shortcuts.Remove(instance, true); Plugin.Remove(instance);
+        if (account != null && !States.Any(s => s.Instance != instance && s.Account?.Id == account)) { Store.Forget(account); Work.Sharing.Forget(account); }
         Store.Remove(instance);
         if (deleteData) Store.Save(); // a second time, so the previous version of the file has no trace either
         Log.Write($"Removed Claude {instance.Number}{(deleteData ? " and its data" : "; its data was kept")}");
@@ -205,6 +212,7 @@ public sealed class Hub : IDisposable
     internal static void DeleteTree(string dir)
     {
         if (!dir.StartsWith(@"\\?\", StringComparison.Ordinal)) dir = @"\\?\" + DataFolders.Normal(dir);
+        if ((File.GetAttributes(dir) & FileAttributes.ReparsePoint) != 0) { Directory.Delete(dir, false); return; } // a link: only the link itself goes
         foreach (var sub in Directory.GetDirectories(dir))
             if ((File.GetAttributes(sub) & FileAttributes.ReparsePoint) != 0) Directory.Delete(sub, false); else DeleteTree(sub);
         foreach (var file in Directory.GetFiles(dir)) { File.SetAttributes(file, FileAttributes.Normal); File.Delete(file); }

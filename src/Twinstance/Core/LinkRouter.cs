@@ -24,6 +24,8 @@ public sealed class LinkRouter
     public const string ProgId = "Twinstance.Link";
     public const string AppName = "Twinstance";
     public static readonly TimeSpan ArmedFor = TimeSpan.FromMinutes(10);
+    /// <summary>The longest link Claude takes on Windows, by its own documentation.</summary>
+    internal const int Longest = 25500;
     private const string Capabilities = @"Software\Twinstance\Capabilities";
 
     private readonly RegistryKey root;
@@ -34,8 +36,8 @@ public sealed class LinkRouter
     /// Accepts only a plain claude: link. Quotes, spaces, backslashes and control characters are refused, so a web page
     /// cannot smuggle extra switches onto Claude's command line.
     /// </summary>
-    public static bool IsSafe(string? link) =>
-        link != null && link.Length <= 8192 && Regex.IsMatch(link, @"\Aclaude:(//)?[A-Za-z0-9][A-Za-z0-9\-._~:/?#\[\]@!$&'()*+,;=%]*\z", RegexOptions.IgnoreCase);
+    public static bool IsSafe(string? link, int longest = 8192) =>
+        link != null && link.Length <= longest && Regex.IsMatch(link, @"\Aclaude:(//)?[A-Za-z0-9][A-Za-z0-9\-._~:/?#\[\]@!$&'()*+,;=%]*\z", RegexOptions.IgnoreCase);
 
     public static LinkKind Kind(string link)
     {

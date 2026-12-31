@@ -41,6 +41,19 @@ public static class CoreTests
         var s = Loaded(); s.Add("Work"); s.Add("Home"); File.WriteAllText(Env.SettingsFile, "{ broken");
         var again = Loaded(); Check.True(again.Find("Claude2")?.Label == "Work", "previous version is used"); Check.True(File.Exists(Env.SettingsFile + ".damaged"), "damaged file is kept");
     }
+    public static void Settings_that_another_program_holds_are_never_taken_for_none()
+    {
+        var s = Loaded(); s.Add("Work"); s.Add("Home"); var before = File.ReadAllText(Env.SettingsFile);
+        using (new FileStream(Env.SettingsFile, FileMode.Open, FileAccess.Read, FileShare.None)) { var held = new InstanceStore(Env); var watch = System.Diagnostics.Stopwatch.StartNew(); Check.Throws<IOException>(() => held.Load(3), "it does not start with an empty list"); Check.True(watch.ElapsedMilliseconds < 2000, "nor wait for ever"); }
+        Check.Equal(before, File.ReadAllText(Env.SettingsFile), "the file is left as it was"); Check.Equal(3, Loaded().Instances.Count);
+        // One that is let go in time is read.
+        var hold = new FileStream(Env.SettingsFile, FileMode.Open, FileAccess.Read, FileShare.None); System.Threading.Tasks.Task.Delay(300).ContinueWith(_ => hold.Dispose()); Check.Equal(3, Loaded().Instances.Count, "after a moment");
+    }
+    public static void One_damaged_sign_does_not_stop_the_program()
+    {
+        var s = Loaded(); s.Add("Work"); s.Add("O'Neil"); var good = File.ReadAllText(Env.SettingsFile); Check.True(good.Contains("\\u0027"), "written as a sign");
+        foreach (var bad in new[] { good.Replace("\\u0027", "\\u00z7"), good.Replace("\\u0027", "\\u00\0\0"), good.Substring(0, good.IndexOf("\\u0027") + 4), good.Substring(0, good.IndexOf("\\u0027") + 1) }) { File.WriteAllText(Env.SettingsFile, bad); Check.True(Loaded().Find("Claude2")?.Label == "Work", "the version before is used"); }
+    }
     public static void Odd_settings_values_are_ignored()
     {
         Check.Write(Env.SettingsFile, "{\"instances\":[{\"id\":\"..\\\\evil\",\"number\":2,\"dataDir\":\"C:\\\\x\"},{\"id\":\"A\",\"number\":-1,\"dataDir\":\"C:\\\\x\"},{\"id\":\"B\",\"number\":3},{\"id\":\"C\",\"number\":4,\"dataDir\":\"C:\\\\c\",\"color\":\"red\"},7]}");
@@ -89,8 +102,8 @@ public static class CoreTests
     public static void Deleting_does_not_follow_folder_links()
     {
         var keep = Check.Write(Path.Combine(Runner.Root, @"precious\file.txt"), "x"); var dir = Path.Combine(Runner.Root, "gone"); Check.Write(Path.Combine(dir, @"sub\a.txt"), "a");
-        using (var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("cmd.exe", $"/c mklink /J \"{dir}\\link\" \"{Path.GetDirectoryName(keep)}\"") { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true })!) p.WaitForExit();
-        Check.True(Directory.Exists(Path.Combine(dir, "link")), "junction made"); Hub.DeleteTree(dir); Check.True(!Directory.Exists(dir), "deleted"); Check.True(File.Exists(keep), "target of the link is kept");
+        Check.Link(Path.Combine(dir, "link"), Path.GetDirectoryName(keep)!); Hub.DeleteTree(dir); Check.True(!Directory.Exists(dir), "deleted"); Check.True(File.Exists(keep), "target of the link is kept");
+        Check.Link(dir, Path.GetDirectoryName(keep)!); Hub.DeleteTree(dir); Check.True(!Directory.Exists(dir) && File.Exists(keep), "of a link only the link goes");
     }
 
     public static void Only_plain_Claude_links_are_accepted()

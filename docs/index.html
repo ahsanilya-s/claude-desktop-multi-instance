@@ -28,7 +28,7 @@
   "description": "Twinstance opens Claude Desktop several times on one Windows PC, so you can use two or more Claude accounts at once, each in its own window with its own sign-in and settings. Unofficial; not made or endorsed by Anthropic.",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Windows 10, Windows 11",
-  "softwareVersion": "1.0.0",
+  "softwareVersion": "1.1.0",
   "softwareRequirements": "Claude Desktop for Windows; .NET Framework 4.8",
   "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/",
   "downloadUrl": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/releases/latest",
@@ -92,11 +92,38 @@
   <li><b>Opens several Claudes side by side.</b> Each one is the Claude Desktop you installed, unmodified, with its own data folder.</li>
   <li><b>Keeps them apart.</b> Each extra Claude has its own taskbar button, a numbered icon in a colour you pick, and a title such as “Claude 2 - Work”.</li>
   <li><b>Shows who is where.</b> Open or closed, signed in or out, the email address, and the five-hour and weekly use Claude last saved.</li>
+  <li><b>Continues work in another account.</b> Type <code>/twinstance continue</code> to go on with what another account did on this PC. <a href="#shared">How it works</a>.</li>
   <li><b>Reminds you.</b> When a limit has reset, when a new figure shows 80% or more, or at a time you type in.</li>
   <li><b>Reopens after updates.</b> A Claude update closes every window and restarts only the first. Twinstance is built to open the others again.</li>
   <li><b>Tidies up.</b> Rename, quit, restart or remove an extra Claude, with or without its data.</li>
 </ul>
 <p>The taskbar buttons, reminders and reopening work while Twinstance runs. It stays in the notification area, next to the clock.</p>
+
+<h2 id="shared">Continue in another account</h2>
+<div class="top">
+<div>
+<p>Start work in one Claude and go on with it in another, without explaining it again or sending files. It works for conversations of the Code tab and Cowork that were held on this PC.</p>
+<ol class="steps">
+  <li><b>Add it once.</b> In Twinstance open <b>Shared work</b> and choose <b>Add to Claude</b>.</li>
+  <li><b>Ask.</b> In the other Claude, start a conversation in the same project folder and type <code>/twinstance continue</code>.</li>
+  <li><b>Allow.</b> Twinstance asks whether that account may read the conversation. Nothing is shared before, and you can take it back.</li>
+</ol>
+<ul>
+  <li><b>A brief, not the history.</b> The other Claude gets the request, the progress, your decisions and rules, and the files that matter: about 3,000 tokens at most. It looks up more only when it needs it.</li>
+  <li><b>Side by side.</b> Notes and tasks are there for every account you allow, so two can work at once and not do the same.</li>
+  <li><b>You start it, always.</b> Twinstance never switches accounts by itself, at a limit or otherwise. <a href="faq.html#after-limit">About the rules</a>.</li>
+</ul>
+</div>
+<figure>
+  <a href="assets/shared-work.png">
+  <picture>
+    <source srcset="assets/shared-work-dark.png" media="(prefers-color-scheme: dark)">
+    <img src="assets/shared-work.png" width="1045" height="483" loading="lazy" alt="Shared work in Twinstance: a list of conversations with their account, project, last use and the accounts that may read them, and the buttons Share and Continue in.">
+  </picture>
+  </a>
+  <figcaption>Every conversation on this PC, whose it is, and who may read it. The entries are made up.</figcaption>
+</figure>
+</div>
 
 <h2 id="separate">What is separate and what is shared</h2>
 <div class="table" role="region" aria-label="What is separate and what is shared" tabindex="0"><table>
@@ -128,12 +155,12 @@
 </ul>
 <h3 id="tested">Tested, and not tested yet</h3>
 <ul>
-  <li><b>Tested on 29 December 2026</b> with Windows 11 Pro (build 26300) and Claude Desktop 20.3155.1: automated tests, plus a live check with a signed-out second Claude. Its own taskbar button, delivery of a link to the right window, bringing the window forward and quitting all worked. The normal Claude was not affected.</li>
-  <li><b>Not tested yet:</b> a complete browser or email-link sign-in through Twinstance, separate Claude Code settings once signed in, reopening after a real Claude update, Windows 10, Windows on Arm, and Cowork in an extra window.</li>
+  <li><b>Tested on 29 December 2026</b> with Windows 11 Pro (build 26300) and Claude Desktop 20.3155.1: automated tests, plus a live check with a signed-out second Claude. Its own taskbar button, delivery of a link to the right window, bringing the window forward and quitting all worked. The normal Claude was not affected. In everyday use since then, one complete sign-in through a link worked, and Claude 2 was opened again after three Claude updates. Shared work was tested on 30 December with automated tests and in Claude Code 2.1.358 with a stand-in for the model.</li>
+  <li><b>Not tested yet:</b> shared work from start to finish between two signed-in Claude windows, separate Claude Code settings once signed in, Windows 10, Windows on Arm, and Cowork in an extra window.</li>
 </ul>
 
 <h2 id="privacy">Privacy</h2>
-<p>Twinstance makes no network requests. It does not read your passwords, only checks whether a sign-in is stored, and does not change Claude's files. It reads usage figures, account details such as your email address, and limit messages that Claude saved on your PC. <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/SECURITY.md">SECURITY.md</a> has the full list.</p>
+<p>Twinstance makes no network requests. It does not read your passwords, only checks whether a sign-in is stored, and does not change Claude's files. It reads usage figures, account details such as your email address, and limit messages that Claude saved on your PC. Shared work also reads your conversations of the Code tab and Cowork there, keeps no copy of them, and gives an account nothing from another until you allow it. <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/SECURITY.md">SECURITY.md</a> has the full list.</p>
 
 <h2 id="smartscreen">“Windows protected your PC”</h2>
 <p>Twinstance is not code-signed, so Windows may show this warning. Microsoft shows it for <a href="https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation">unsigned files it does not know yet</a>. Before you go on, check that your file is the published one:</p>
@@ -150,7 +177,7 @@
 <footer>
   <p>Twinstance is unofficial. It is not made, endorsed or sponsored by Anthropic. Claude and Anthropic are trademarks of Anthropic.</p>
   <p>Made by <a rel="author" href="https://github.com/ahsanilya-s">Ahsan Ilyas</a>, software engineer, open to remote work: <a rel="me" href="https://ahsanilyas.me">ahsanilyas.me</a> · <a rel="me" href="https://www.linkedin.com/in/sheikhahsanilyas">LinkedIn</a></p>
-  <p>MIT licence © 2026 Ahsan Ilyas · <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/SECURITY.md">Security</a> · <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a problem</a> · <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> · Page updated 29 December 2026</p>
+  <p>MIT licence © 2026 Ahsan Ilyas · <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/SECURITY.md">Security</a> · <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a problem</a> · <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> · Page updated 30 December 2026</p>
 </footer>
 <script src="assets/site.js"></script>
 </body>

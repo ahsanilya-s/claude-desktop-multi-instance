@@ -15,7 +15,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <Prefer32Bit>false</Prefer32Bit>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <Product>Twinstance</Product>
     <Company>Ahsan Ilyas</Company>
     <Copyright>MIT licence, 2026 Ahsan Ilyas</Copyright>
@@ -31,6 +31,8 @@
     <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Management" />
     <Resource Include="Assets\app.ico" />
+    <!-- The plugin for Claude Code; Core\ClaudePlugin.cs places it. Its tests and generated types stay out. -->
+    <EmbeddedResource Include="Plugin\**\*" Exclude="Plugin\tests\**;Plugin\tsconfig.json;Plugin\.claude-plugin\types\**" LogicalName="plugin/%(RecursiveDir)%(Filename)%(Extension)" />
     <InternalsVisibleTo Include="Twinstance.Tests" />
   </ItemGroup>
 </Project>

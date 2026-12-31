@@ -6,6 +6,33 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-31
+
+Work started with one account can now go on in another. This is the first version of shared work: it is well covered by
+automated tests, but has not been used yet from start to finish between two signed-in Claude windows. Please
+[report](https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues) what you see.
+
+### Added
+
+- **Shared work:** go on in one Claude with what another account did in the Code tab or Cowork on the same PC.
+  `/twinstance continue` fetches a brief of about 3,000 tokens at most, with the request, progress, decisions, rules and
+  files, also those you had attached; more is looked up only when needed.
+- Permission for each account, for one conversation, a project or everything. Nothing is shared until you choose Allow.
+  Give and take it back in Claude (`/twinstance share`, `/twinstance stop`) or in the new **Shared work** window.
+- Notes and tasks that all allowed accounts see, so conversations can work side by side without doing the same.
+- A small plugin that teaches the Code tab the request `/twinstance`. It is added and removed with one button.
+
+### Changed
+
+- The normal Claude is listed as "Claude 1 (normal)".
+- Check marks and round buttons are easier to read in dark colours.
+
+### Fixed
+
+- If another program held the settings file while Twinstance started, the list of instances began empty and could be saved
+  that way. Twinstance now waits, and says so if it cannot read the file.
+- One damaged character in the settings could stop the program from starting. It now uses the version before.
+
 ## [1.0.0] - 2026-12-29
 
 The tool is now a small Windows program, **Twinstance**. Instances made with 0.1 are found and kept.
@@ -55,6 +82,7 @@ First public release.
 - `-List`, `-Label`, `-Version`, and built-in help (`Get-Help .\Open-ClaudeInstance.ps1 -Full`).
 - Test suite that needs no modules, no network and no Claude Desktop. PSScriptAnalyzer and CI run on GitHub Actions.
 
-[Unreleased]: https://github.com/ahsanilya-s/claude-desktop-multi-instance/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/ahsanilya-s/claude-desktop-multi-instance/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/ahsanilya-s/claude-desktop-multi-instance/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/ahsanilya-s/claude-desktop-multi-instance/compare/v0.1.0...v1.0.0
 [0.1.0]: https://github.com/ahsanilya-s/claude-desktop-multi-instance/releases/tag/v0.1.0

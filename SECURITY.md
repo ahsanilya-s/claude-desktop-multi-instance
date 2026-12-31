@@ -29,6 +29,12 @@ copy Claude Desktop.
 
 - `%LOCALAPPDATA%\Programs\Twinstance` (the program) and `%LOCALAPPDATA%\Twinstance` (settings, icons, log, copies of
   replaced shortcuts). The settings hold the e-mail address of each account, as found on this PC.
+- For shared work, in `%LOCALAPPDATA%\Twinstance\work`: your permissions, notes and tasks, and a list of what was read (the
+  title, not the text). Pictures from a conversation are written there when a Claude asks for them. They are deleted after a
+  week, when Twinstance starts again, and all of them as soon as any permission ends.
+- Only if you choose **Add to Claude**: the folder `skills\twinstance` in the Claude Code settings folder of each Claude
+  (`%USERPROFILE%\.claude` for the normal one). It holds a few text files that teach Claude the request `/twinstance`.
+  **Remove from Claude** and uninstalling delete it. Nothing else in Claude's folders is written.
 - Shortcuts for the extra Claudes: Start menu, desktop, and existing taskbar pins that open them.
 - Folders for new instances: `%LOCALAPPDATA%\Claude-Data\twinstance-<number>` and `%USERPROFILE%\.claude-twinstance-<number>`.
 - Registry, current user only: its entry under Uninstall; if chosen, start with Windows; if chosen, an entry that offers
@@ -43,11 +49,29 @@ copy Claude Desktop.
 - One local session settings file, for the account's e-mail address.
 - Claude Code session files of the last eight days, at most the last megabyte of each, only to find Claude's own "limit
   reached" records.
+- For shared work, the conversations of the Code tab and Cowork on this PC: their list when you open that window or a
+  conversation asks, the text of one only when a request needs it. Never more than the list for accounts you did not allow.
 - The list of running `claude.exe` processes and their command lines.
 
 **Links.** A `claude:` link can hold a sign-in code. Only plain links are accepted (no spaces, quotes or backslashes, so
 none can add a switch), they go once to the chosen Claude over its command line, and they are never stored or logged.
 Commands between Twinstance processes use a pipe that only your Windows user can open.
+
+**Shared work** gives an account nothing from another one until you choose **Allow** in a Twinstance window. That button
+has no key, and works only after a moment, so nothing typed in Claude can press it by accident. A sentence that shares
+or ends sharing counts only if every word in it is understood; otherwise nothing changes. A small typing mistake is mended,
+and the window shows what would be given before it is. While another program holds
+the file with the permissions, nothing is shared or changed. A permission that was altered in a damaged file does not
+count. Titles, notes and tasks of accounts that are not signed in now are hidden, unless they were shared. If such an
+account is part of a permission, you have to confirm that the work is yours or that its owner agreed. Know its limits:
+
+- It is consent, not a lock. Any program you run, Claude included, can open files of your Windows user.
+- What an account reads becomes part of its conversation and goes to Anthropic. Taking permission back does not undo that.
+- Everything taken from a conversation is marked as a record and not as an instruction. Text that came from elsewhere, such
+  as a web page Claude had read, can be among it.
+- What looks like a password or key is left out of what is handed over. That catches the common forms, not every one.
+- The plugin passes the words you type after `/twinstance` over standard input, not on a command line. Where a Claude version
+  does not load that part, Claude runs the command itself, under your usual permission settings.
 
 **Quit** sends the windows of that instance the standard end-of-session messages. Nothing is ever force-closed, and the
 normal Claude is never closed.

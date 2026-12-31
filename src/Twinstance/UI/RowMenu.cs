@@ -29,6 +29,7 @@ internal static class RowMenu
             if (!state.SignedIn) Item("Sign _in", () => app.Open(i));
             Item("Add a _desktop shortcut", () => { if (app.Try(() => hub.Shortcuts.Create(i, true))) window.Say($"Shortcut for {i.Title} is on your desktop. To pin it, right-click its taskbar button."); });
         }
+        if (state.SignedIn) Item("Its _conversations...", () => app.ShowWork(state.Email.Length > 0 ? state.Email : i.Title));
         Item("Open the data _folder", () => app.Try(() => Process.Start(Launcher.Explorer, $"\"{state.Folder}\"")?.Dispose()), Directory.Exists(state.Folder));
         if (!i.IsMain)
         {

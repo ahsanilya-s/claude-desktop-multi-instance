@@ -34,6 +34,39 @@ restarts itself after an update. Close it and open Claude 2 from Twinstance.
 
 **Two Claudes show the same figure.** They are signed in to the same account and share one limit.
 
+## Shared work
+
+**Claude does not know `/twinstance`.** Open **Shared work** in Twinstance; the button on the right should say "In Claude:
+on". A conversation that was already open learns the request when you open it again. It works in the Code tab, not in
+Cowork or Chat.
+
+**"No other conversation was found".** Both conversations must be about the same folder or git repository. Start the new one
+in that folder, or name the other one: `/twinstance continue from Claude 1 login page`. Chats of the Chat tab are stored at
+Anthropic, not on your PC.
+
+**Nothing happens after `/twinstance continue`.** Look for a Twinstance window that asks for permission. It can be behind
+another window. The request waits a few minutes; if you allow it later, run the request again.
+
+**"Nothing was changed: …".** Twinstance did not understand every word of a request to share or stop. A permission is for one
+account at a time and has no exceptions, conditions or time limits. Say `share with Claude 2`, `share conversation with Claude
+2` or `stop with Claude 2`, or use the **Shared work** window.
+
+**"Twinstance cannot read its settings", or its permissions.** Another program holds the file, often a virus scanner or a
+backup. Nothing is lost. Try again in a moment.
+
+**The panel in Claude says "Twinstance is closed".** What it shows can be old. Choose **Open it** there.
+
+**"Its text is no longer on this PC".** Claude deletes old conversation files after a while. The entry in the list stays.
+
+**A conversation shows "(title not shown)", a note or task "(text not shown)".** It belongs to an account that is not signed in
+to any Claude here now.
+
+**"Note 2 belongs to Claude 1".** In Claude, an account can remove only its own notes. You can remove any of them in **Shared
+work**.
+
+**Two Claudes changed the same file.** Permission does not lock files. Let each one take its own task (`/twinstance tasks`),
+or let one work in a separate copy (a git worktree).
+
 ## Upgrading from version 0.1
 
 Install Twinstance and open it. Instances made by the PowerShell version appear with their names. Their data stays
@@ -52,6 +85,8 @@ Claude in Chrome connection, and the name on Claude's notifications.
 | --- | --- |
 | The program | `%LOCALAPPDATA%\Programs\Twinstance` |
 | Settings, icons, log | `%LOCALAPPDATA%\Twinstance` |
+| Permissions, notes, tasks and what was read | `%LOCALAPPDATA%\Twinstance\work\shared.json` |
+| The request `/twinstance`, if added | `%USERPROFILE%\.claude\skills\twinstance`, and the same in the separate folders below |
 | Data of a new Claude 2 | `%LOCALAPPDATA%\Claude-Data\twinstance-2` |
 | Its Claude Code settings, if separate | `%USERPROFILE%\.claude-twinstance-2` |
 | Data of one made by version 0.1 | `%APPDATA%\Claude-Instance2`, or the same name inside Claude's package folder |
@@ -68,6 +103,7 @@ data of your extra Claudes.
 | `Twinstance.exe` | Opens the dashboard |
 | `Twinstance.exe open 2` | Opens Claude 2, or brings it forward |
 | `Twinstance.exe quit 2` | Quits Claude 2 |
+| `Twinstance.exe work list` | What `/twinstance list` does; run it from the Code tab. `work help` shows the rest |
 | `Twinstance.exe --tray` | Starts in the notification area |
 | `Twinstance.exe exit` | Closes Twinstance. Open Claudes stay open |
 | `Twinstance.exe install --quiet` | Installs or updates without questions |
