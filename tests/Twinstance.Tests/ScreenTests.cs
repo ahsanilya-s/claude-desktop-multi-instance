@@ -105,7 +105,17 @@ public static class ScreenTests
     }
     private static void Until(Func<bool> done, string what) { var end = DateTime.UtcNow.AddSeconds(10); while (!done()) { if (DateTime.UtcNow > end) throw new Exception("Waited too long for: " + what); Settle(); System.Threading.Thread.Sleep(15); } Settle(); }
     private static ListBox Lines(Window w) => All<ListBox>((DependencyObject)w.Content).Single();
-    private static Button Press(Window w, string text) { var b = All<Button>((DependencyObject)w.Content).First(x => x.IsVisible && x.Content as string == text); Check.True(b.IsEnabled, text + " can be pressed"); b.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent)); Settle(); return b; }
+    private static Button Press(Window w, string text)
+    {
+        // The window follows a change a moment later; on a slow machine the button may not be there yet.
+        Button? Find() => All<Button>((DependencyObject)w.Content).FirstOrDefault(x => x.IsVisible && x.Content as string == text);
+        Until(() => Find() != null, $"the button \"{text}\"");
+        var b = Find()!;
+        Check.True(b.IsEnabled, text + " can be pressed");
+        b.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+        Settle();
+        return b;
+    }
     private static void Tab(Window w, string starts) { All<RadioButton>((DependencyObject)w.Content).First(r => ((string)r.Content).StartsWith(starts)).IsChecked = true; Settle(); }
 
     public static void Shared_work_shows_the_list_first()

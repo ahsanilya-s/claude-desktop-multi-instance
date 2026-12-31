@@ -75,3 +75,6 @@ Short record of the work and why things went the way they did. Newest last.
   They also led to a real fault: rules beyond the eighth, search results beyond the twelfth and tasks beyond the thirtieth
   were left out without a word. Every shortened list says so now. The made-up conversations, permissions and sentences became
   part of the tests.
+- **Two tests knew only a fast PC.** They passed here and failed on GitHub's small machines: one kept the threads busy that had
+  to answer it, the other pressed a button before the window had drawn it. All tests now also pass with seven copies on two
+  processors.
