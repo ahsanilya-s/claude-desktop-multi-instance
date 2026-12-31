@@ -896,10 +896,25 @@ public static class WorkTests
 
     public static void Questions_get_long_answers_and_do_not_wait_for_each_other()
     {
-        var name = "TwinstanceTest-" + Guid.NewGuid().ToString("N"); using var stop = new CancellationTokenSource(); var gate = new TaskCompletionSource<bool>(); var orders = new List<string>(); var big = new string('é', 300000);
-        Check.True(Pipe.Request(name, "work\tx", 50) == null, "nobody there"); _ = Pipe.ListenAsync(name, orders.Add, stop.Token, async m => { if (m == "slow") await gate.Task; return m == "big" ? big : "got " + m; });
+        var name = "TwinstanceTest-" + Guid.NewGuid().ToString("N");
+        var gate = new TaskCompletionSource<bool>();
+        var orders = new List<string>();
+        var big = new string('é', 300000);
+        using var stop = new CancellationTokenSource();
+        Check.True(Pipe.Request(name, "work\tx", 50) == null, "nobody there");
+        _ = Pipe.ListenAsync(name, orders.Add, stop.Token, async m => { if (m == "slow") await gate.Task; return m == "big" ? big : "got " + m; });
+
         // The callers are other programs, so they must not hold threads of the pool that answers them.
-        var slow = Enumerable.Range(0, 6).Select(_ => Task.Factory.StartNew(() => Pipe.Request(name, "work\tslow", 3000), TaskCreationOptions.LongRunning)).ToArray(); Thread.Sleep(200); var watch = Stopwatch.StartNew(); Check.Equal("got 日本 \"x\"", Pipe.Request(name, "work\t日本 \"x\"", 3000)); Check.True(watch.ElapsedMilliseconds < 1500, "a waiting question holds nobody up"); Check.Equal(big, Pipe.Request(name, "work\tbig", 3000)); Check.True(Pipe.Send(name, "show") && SpinWait.SpinUntil(() => orders.Contains("show"), 2000), "commands still arrive"); gate.SetResult(true); Check.True(Task.WaitAll(slow, 5000) && slow.All(t => t.Result == "got slow"), "all get theirs"); stop.Cancel();
+        const int Patience = 20000; // for a slow machine: this checks the order of the answers, not their time
+        var slow = Enumerable.Range(0, 6).Select(_ => Task.Factory.StartNew(() => Pipe.Request(name, "work\tslow", Patience), TaskCreationOptions.LongRunning)).ToArray();
+        Thread.Sleep(200);
+        Check.Equal("got 日本 \"x\"", Pipe.Request(name, "work\t日本 \"x\"", Patience), "answered although six others wait");
+        Check.Equal(big, Pipe.Request(name, "work\tbig", Patience));
+        Check.True(Pipe.Send(name, "show", Patience) && SpinWait.SpinUntil(() => orders.Contains("show"), Patience), "commands still arrive");
+        Check.True(slow.All(t => !t.IsCompleted), "the six still wait");
+        gate.SetResult(true);
+        Check.True(Task.WaitAll(slow, Patience) && slow.All(t => t.Result == "got slow"), "all get theirs");
+        stop.Cancel();
     }
     public static void The_program_passes_a_conversations_words_on()
     {
