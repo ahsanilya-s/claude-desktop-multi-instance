@@ -21,6 +21,7 @@ public static class Texts
         foreach (var t in All<TextBlock>(root).Where(t => t.IsVisible && t.Text.Trim().Length > 0))
         {
             if (IsCut(t) && !HasTip(t)) yield return $"\"{t.Text}\" is cut off, and no tooltip shows the whole text";
+            if (IsOutside(t)) yield return $"\"{t.Text}\" is partly outside of what is shown";
 
             // WCAG asks nothing of what cannot be used at the moment.
             if (!t.IsEnabled) continue;
@@ -56,6 +57,26 @@ public static class Texts
         var wraps = t.TextWrapping != TextWrapping.NoWrap;
         free.Measure(new Size(wraps ? t.ActualWidth : double.PositiveInfinity, double.PositiveInfinity));
         return free.DesiredSize.Width > t.ActualWidth + 1 || free.DesiredSize.Height > t.ActualHeight + 1;
+    }
+
+    /// <summary>A text that has its room, but in a row or a column of which only a part is shown.</summary>
+    private static bool IsOutside(TextBlock t)
+    {
+        for (var up = VisualTreeHelper.GetParent(t);
+            up is not (null or Window or ScrollContentPresenter);
+            up = VisualTreeHelper.GetParent(up))
+        {
+            if (up is not FrameworkElement e) continue;
+            var shown = VisualTreeHelper.GetParent(e) is Window
+                ? new Rect(e.RenderSize)
+                : LayoutInformation.GetLayoutClip(e)?.Bounds ?? Rect.Empty;
+            if (shown.IsEmpty) continue;
+            shown.Inflate(1, 1);
+            var text = new Size(Math.Min(t.RenderSize.Width, t.DesiredSize.Width), t.RenderSize.Height);
+            if (t.TextAlignment != TextAlignment.Left) text = t.RenderSize;
+            if (!shown.Contains(t.TransformToAncestor(e).TransformBounds(new Rect(text)))) return true;
+        }
+        return false;
     }
 
     private static bool HasTip(DependencyObject at)
@@ -99,10 +120,10 @@ public static class Texts
     private static Color Behind(DependencyObject at, Window window)
     {
         var layers = new List<Color>();
-        for (var up = VisualTreeHelper.GetParent(at); up != null; up = VisualTreeHelper.GetParent(up))
+        for (var up = at; up != null; up = VisualTreeHelper.GetParent(up))
         {
             // The background of a control says nothing: its template decides where it goes, in a check box only into the box.
-            var brush = up switch { Border b => b.Background, Panel p => p.Background, _ => null };
+            var brush = up switch { TextBlock t => t.Background, Border b => b.Background, Panel p => p.Background, _ => null };
             if (brush is not SolidColorBrush solid || solid.Color.A == 0) continue;
             layers.Add(solid.Color);
             if (solid.Color.A == 255) break;

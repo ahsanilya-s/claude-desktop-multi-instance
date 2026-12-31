@@ -13,7 +13,9 @@ namespace Samples;
 public static class SecondModel
 {
     private const string Everyone = "everyone";
-    private static readonly string[] People = { "Ada", "Ben", "Cem" }, Projects = { "plans", "bills" };
+
+    // One name begins like the other, because real names do.
+    private static readonly string[] People = { "Ada", "Ben", "Cem" }, Projects = { "plans", "plans/2026" };
 
     /// <summary>One step: a project is shared with somebody, or no longer.</summary>
     public sealed class Step
@@ -26,21 +28,22 @@ public static class SecondModel
     /// <summary>What is tested. It keeps the answer for everyone, and the people for whom it is the other way round.</summary>
     public class Shares
     {
-        protected readonly HashSet<string> ForAll = new(), Others = new();
+        protected readonly HashSet<string> ForAll = new();
+        protected readonly HashSet<(string Project, string Who)> Others = new();
 
         public virtual void Do(Step s)
         {
             if (s.Who == Everyone)
             {
                 if (s.Share) ForAll.Add(s.Project); else ForAll.Remove(s.Project);
-                Others.RemoveWhere(o => o.StartsWith(s.Project + "/"));
+                Others.RemoveWhere(o => o.Project == s.Project);
             }
-            else if (s.Share == ForAll.Contains(s.Project)) Others.Remove(s.Project + "/" + s.Who);
-            else Others.Add(s.Project + "/" + s.Who);
+            else if (s.Share == ForAll.Contains(s.Project)) Others.Remove((s.Project, s.Who));
+            else Others.Add((s.Project, s.Who));
         }
 
         public virtual bool May(string who, string project) =>
-            ForAll.Contains(project) != Others.Contains(project + "/" + who);
+            ForAll.Contains(project) != Others.Contains((project, who));
     }
 
     /// <summary>The model: it writes down every step and reads all of them again for each answer. Slow, and plainly right.</summary>
@@ -106,12 +109,13 @@ public static class SecondModel
         public override bool May(string who, string project) => ForAll.Contains(project) || base.May(who, project);
     }
 
-    private sealed class ClearsTooMuch : Shares
+    /// <summary>A fault that this sample itself had once: "plans/2026" begins like "plans" and is another project.</summary>
+    private sealed class LooksAtTheBeginning : Shares
     {
         public override void Do(Step s)
         {
             base.Do(s);
-            if (s.Who == Everyone) Others.Clear();
+            if (s.Who == Everyone) Others.RemoveWhere(o => o.Project.StartsWith(s.Project, StringComparison.Ordinal));
         }
     }
 
@@ -119,7 +123,7 @@ public static class SecondModel
     {
         var difference = Difference(() => new Shares(), 1);
         Program.Expect(difference == null, "no difference, not: " + string.Join("; ", difference ?? new List<Step>()));
-        foreach (var make in new Func<Shares>[] { () => new ForgetsToClear(), () => new NoExceptions(), () => new ClearsTooMuch() })
+        foreach (var make in new Func<Shares>[] { () => new ForgetsToClear(), () => new NoExceptions(), () => new LooksAtTheBeginning() })
         {
             var name = make().GetType().Name;
             var found = Difference(make, 1);

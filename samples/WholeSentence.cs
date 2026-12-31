@@ -24,6 +24,7 @@ public sealed class WholeSentence
     private static readonly string[] Fillers = { "please", "now", "the", "my", "project", "account" };
     private readonly string[] projects, people;
 
+    /// <summary>The names as people write them, such as "Claude 2". Two names must not have the same words.</summary>
     public WholeSentence(string[] projects, string[] people)
     {
         this.projects = projects;
@@ -33,17 +34,20 @@ public sealed class WholeSentence
     /// <summary>The wish, or a question for the person. Never a guess.</summary>
     public (Wish? Wish, string Question) Read(string sentence)
     {
-        var words = Regex.Matches(sentence.ToLowerInvariant(), @"[\w']+").Cast<Match>().Select(m => m.Value).ToList();
-        words.RemoveAll(w => Fillers.Contains(w));
+        if (sentence.Contains("?")) return (null, "Is that a question, or do you want it done?");
+        var words = Words(sentence);
 
         // Every part takes its own words away. What is left at the end was not understood.
         bool Take(params string[] all)
         {
-            if (!words.Take(all.Length).SequenceEqual(all)) return false;
+            if (all.Length == 0 || !words.Take(all.Length).SequenceEqual(all)) return false;
             words.RemoveRange(0, all.Length);
             return true;
         }
-        string? One(IEnumerable<string> known) => known.FirstOrDefault(k => Take(k));
+
+        // "Claude 2" before "Claude", or the 2 would be left over.
+        string? One(IEnumerable<string> known) =>
+            known.OrderByDescending(k => Words(k).Count).FirstOrDefault(k => Take(Words(k).ToArray()));
 
         var wish = new Wish { Share = Take("share") || Take("show") };
         if (!wish.Share && !Take("stop", "sharing") && !Take("stop", "showing"))
@@ -56,31 +60,41 @@ public sealed class WholeSentence
         return (wish, "");
     }
 
+    private static List<string> Words(string text) => Regex.Matches(text.ToLowerInvariant(), @"[\w']+")
+        .Cast<Match>()
+        .Select(m => m.Value)
+        .Where(w => !Fillers.Contains(w))
+        .ToList();
+
     /// <summary>The way that looks safe and is not: it finds known words and does not see the others.</summary>
     public Wish? Guess(string sentence)
     {
         var text = sentence.ToLowerInvariant();
-        var what = projects.Append("everything").FirstOrDefault(text.Contains);
-        var who = people.Append("everyone").OrderBy(p => (uint)text.IndexOf(p, StringComparison.Ordinal)).First();
-        return what == null || !text.Contains(who)
+        int At(string name) => text.IndexOf(name, StringComparison.OrdinalIgnoreCase);
+        var what = projects.Append("everything").FirstOrDefault(p => At(p) >= 0);
+        var who = people.Append("everyone").OrderBy(p => (uint)At(p)).First();
+        return what == null || At(who) < 0
             ? null
             : new Wish { Share = !text.Contains("stop"), What = what, Who = who };
     }
 
     public static void Check()
     {
-        var reader = new WholeSentence(new[] { "invoices", "website" }, new[] { "ada", "ben" });
+        var reader = new WholeSentence(new[] { "Invoices", "Website" }, new[] { "Ada", "Ben", "Claude", "Claude 2" });
         void Means(string sentence, string? wish) => Program.Expect(
             reader.Read(sentence).Wish?.ToString() == wish,
             $"\"{sentence}\" to mean {wish ?? "nothing"}, not {reader.Read(sentence).Wish}");
-        Means("Please share the invoices with Ada", "share invoices / ada");
-        Means("Stop sharing my website with everyone.", "stop website / everyone");
+        Means("Please share the invoices with Ada", "share Invoices / Ada");
+        Means("Share the invoices with claude 2", "share Invoices / Claude 2");
+        Means("Stop sharing my website with everyone.", "stop Website / everyone");
         Means("Share everything with everyone except Ben", null);
         Means("Share the invoices with Ada until Friday", null);
         Means("Do not share the invoices with Ada", null);
+        Means("Share the invoices with Claude 21", null);
         Means("Share the invoices with", null);
+        Means("Share the invoices with Ada?", null);
 
-        // The other way gives Ben, or everyone, what the person wanted to keep from them.
+        // The other way gives Ben, and then Ada, what the person wanted to keep from them.
         Program.Expect(reader.Guess("Share everything with everyone except Ben") is { Share: true, Who: "everyone" }, "a wrong guess");
         Program.Expect(reader.Guess("Do not share the invoices with Ada") is { Share: true }, "another wrong guess");
     }

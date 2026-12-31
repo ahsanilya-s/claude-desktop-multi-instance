@@ -27,11 +27,18 @@ public static class OutsidePackage
     /// Starts a program as a child of the Windows Management service, which is in no package. A program started with
     /// Process.Start would be in the same package as this one.
     /// </summary>
-    public static bool Start(string exe, string arguments)
+    /// <param name="hidden">For a program without a window of its own, whose console nobody needs to see.</param>
+    public static bool Start(string exe, string arguments, bool hidden = false)
     {
         using var type = new ManagementClass("Win32_Process");
         using var input = type.GetMethodParameters("Create");
         input["CommandLine"] = $"\"{exe}\" {arguments}";
+        using var look = new ManagementClass("Win32_ProcessStartup").CreateInstance();
+        if (hidden)
+        {
+            look["ShowWindow"] = (ushort)0;
+            input["ProcessStartupInformation"] = look;
+        }
         using var result = type.InvokeMethod("Create", input, null);
         return Convert.ToInt32(result["ReturnValue"]) == 0;
     }
@@ -56,7 +63,7 @@ public static class OutsidePackage
     public static void Check()
     {
         var answer = Path.Combine(Program.Folder, "where.txt");
-        Program.Expect(Start(Program.Exe, $"--where \"{answer}\""), "the start to work");
+        Program.Expect(Start(Program.Exe, $"--where \"{answer}\"", true), "the start to work");
         for (var n = 0; n < 100 && !File.Exists(answer); n++) Thread.Sleep(100);
         Program.Expect(File.ReadAllText(answer) == "no package", "the new process to be in no package");
 

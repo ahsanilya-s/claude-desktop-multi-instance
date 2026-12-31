@@ -21,10 +21,12 @@ public static class OffscreenWindow
     /// <summary>Shows the window where nobody sees it, waits until it is laid out, looks, and closes it.</summary>
     public static void Look(Window window, Action look)
     {
+        void Away() => window.Left = window.Top = -9000;
         window.WindowStartupLocation = WindowStartupLocation.Manual;
         window.ShowActivated = false;
         window.ShowInTaskbar = false;
-        window.Left = window.Top = -9000;
+        window.Loaded += (_, _) => Away(); // some windows move when they are loaded
+        Away();
         window.Show();
         try
         {
@@ -38,14 +40,20 @@ public static class OffscreenWindow
         }
     }
 
-    /// <summary>Texts that do not fit into the room they got.</summary>
+    /// <summary>Texts that do not fit into the room they got, or stand in a row that is wider than what is shown.</summary>
     public static List<string> CutOff(DependencyObject root) =>
         All<TextBlock>(root).Where(t => t.IsVisible && t.Text.Length > 0 && IsCut(t)).Select(t => t.Text).ToList();
 
-    /// <summary>Texts with less contrast than 4.5 to 1, the least that WCAG asks for at normal size.</summary>
-    public static List<string> Faint(DependencyObject root, Color behind) => All<TextBlock>(root)
+    /// <summary>
+    /// Texts with less contrast than 4.5 to 1, the least that WCAG asks for at normal size. It knows plain colours, not
+    /// pictures and gradients.
+    /// </summary>
+    /// <param name="paper">The colour of the window.</param>
+    public static List<string> Faint(DependencyObject root, Color paper) => All<TextBlock>(root)
         .Where(t => t.IsVisible && t.Text.Length > 0)
-        .Where(t => t.Foreground is SolidColorBrush ink && Contrast(ink.Color, Behind(t) ?? behind) < 4.5)
+        .Where(t => t.Foreground is SolidColorBrush ink
+            && Behind(t, paper) is var below
+            && Contrast(Over(ink.Color, Opacity(t), below), below) < 4.5)
         .Select(t => t.Text)
         .ToList();
 
@@ -111,17 +119,53 @@ public static class OffscreenWindow
         };
         var wraps = t.TextWrapping != TextWrapping.NoWrap;
         free.Measure(new Size(wraps ? t.ActualWidth : double.PositiveInfinity, double.PositiveInfinity));
-        return free.DesiredSize.Width > t.ActualWidth + 1 || free.DesiredSize.Height > t.ActualHeight + 1;
+        var needs = free.DesiredSize;
+        if (needs.Width > t.ActualWidth + 1 || needs.Height > t.ActualHeight + 1) return true;
+
+        // It has its room, but in a row or a column of which only a part is shown. Where people can scroll, that is fine.
+        if (t.TextAlignment != TextAlignment.Left) needs = t.RenderSize;
+        for (var up = VisualTreeHelper.GetParent(t); up is not (null or Window or ScrollContentPresenter); up = VisualTreeHelper.GetParent(up))
+        {
+            if (up is not FrameworkElement e) continue;
+            var shown = VisualTreeHelper.GetParent(e) is Window
+                ? new Rect(e.RenderSize)
+                : LayoutInformation.GetLayoutClip(e)?.Bounds ?? Rect.Empty;
+            if (shown.IsEmpty) continue;
+            shown.Inflate(1, 1);
+            if (!shown.Contains(t.TransformToAncestor(e).TransformBounds(new Rect(needs)))) return true;
+        }
+        return false;
     }
 
-    private static Color? Behind(DependencyObject at)
+    /// <summary>What a text stands on: every layer below it, down to the first that lets nothing through.</summary>
+    private static Color Behind(TextBlock t, Color paper)
     {
-        for (var up = VisualTreeHelper.GetParent(at); up != null; up = VisualTreeHelper.GetParent(up))
+        var layers = new List<Color>();
+        for (DependencyObject up = t; up != null; up = VisualTreeHelper.GetParent(up))
         {
-            var brush = up switch { Border b => b.Background, Panel p => p.Background, _ => null };
-            if (brush is SolidColorBrush { Color.A: 255 } solid) return solid.Color;
+            // Not the background of a control: its template decides where that goes, in a check box only into the box.
+            var brush = up switch { TextBlock own => own.Background, Border b => b.Background, Panel p => p.Background, _ => null };
+            if (brush is not SolidColorBrush solid || solid.Color.A == 0) continue;
+            layers.Add(solid.Color);
+            if (solid.Color.A == 255) break;
         }
-        return null;
+        for (var i = layers.Count - 1; i >= 0; i--) paper = Over(layers[i], 1, paper);
+        return paper;
+    }
+
+    /// <summary>Of a text and of everything it is in.</summary>
+    private static double Opacity(DependencyObject at)
+    {
+        var all = 1.0;
+        for (var up = at; up != null; up = VisualTreeHelper.GetParent(up)) if (up is UIElement e) all *= e.Opacity;
+        return all;
+    }
+
+    private static Color Over(Color top, double opacity, Color below)
+    {
+        var a = top.A / 255.0 * opacity;
+        byte Mix(byte x, byte y) => (byte)Math.Round(x * a + y * (1 - a));
+        return Color.FromRgb(Mix(top.R, below.R), Mix(top.G, below.G), Mix(top.B, below.B));
     }
 
     public static void Check()
@@ -143,6 +187,13 @@ public static class OffscreenWindow
                     new TextBlock { Text = "a text for a wide column", Foreground = ink, Width = 40 },
                     new TextBlock { Text = "shortened with dots", Foreground = ink, Width = 60, TextTrimming = TextTrimming.CharacterEllipsis },
                     new TextBlock { Text = "goes on in the next line", Foreground = ink, Width = 60, TextWrapping = TextWrapping.Wrap },
+                    new StackPanel
+                    {
+                        Orientation = Orientation.Horizontal,
+                        Children = { new TextBlock { Text = "a row that is wider than the window, so nobody sees its end", Foreground = ink } }
+                    },
+                    new TextBlock { Text = "almost gone", Foreground = ink, Opacity = 0.15 },
+                    new TextBlock { Text = "on its own colour", Foreground = window.Background, Background = ink },
                     button
                 }
             };
@@ -151,10 +202,12 @@ public static class OffscreenWindow
             {
                 var cut = CutOff(window);
                 Program.Expect(
-                    cut.SequenceEqual(new[] { "a text for a wide column", "shortened with dots" }),
-                    "two texts to be cut off, not: " + string.Join(", ", cut));
+                    cut.Count == 3 && cut[0] == "a text for a wide column" && cut[1] == "shortened with dots" && cut[2].StartsWith("a row"),
+                    "three texts to be cut off, not: " + string.Join(", ", cut));
                 var faint = Faint(window, paper);
-                Program.Expect(faint.SequenceEqual(new[] { "on a button" }), "one faint text, not: " + string.Join(", ", faint));
+                Program.Expect(
+                    faint.SequenceEqual(new[] { "almost gone", "on a button" }),
+                    "two faint texts, not: " + string.Join(", ", faint));
                 Save(window, picture);
             });
             Program.Expect(new FileInfo(picture).Length > 500, "a picture");

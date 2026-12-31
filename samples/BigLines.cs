@@ -8,8 +8,8 @@ using System.Text;
 namespace Samples;
 
 /// <summary>
-/// Reads a log of JSON lines that another program is still writing, however long its lines are, and picks single fields
-/// out of a line without building the rest. The note: notes/very-long-json-lines.md
+/// Reads a log of JSON lines that another program is still writing, also with lines of many megabytes, and picks single
+/// fields out of a line without building the rest. The note: notes/very-long-json-lines.md
 /// </summary>
 public static class BigLines
 {
@@ -17,19 +17,26 @@ public static class BigLines
 
     /// <summary>
     /// Goes through the whole lines from a place in the file on, and returns the place after the last one: start there
-    /// next time. A line that is still being written has no line break yet, so it waits for the next time.
+    /// next time. A line that is still being written has no line break yet, so it waits for the next time. If the file is
+    /// shorter than that place, the other program has started it again, and this reads it from its beginning.
     /// </summary>
-    public static long Read(string path, long from, Taker take)
+    /// <param name="longest">The longest line in bytes. The whole line has to be in memory, so there has to be an end.</param>
+    public static long Read(string path, long from, Taker take, int longest = 1 << 29)
     {
         // The other program must be able to write, rename and delete while this reads.
         using var file = new FileStream(
             path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, 1, FileOptions.SequentialScan);
+        if (from > file.Length) from = 0;
         file.Seek(from, SeekOrigin.Begin);
-        var data = new byte[1 << 20];
+        var data = new byte[Math.Min(1 << 20, longest)];
         int used = 0, searched = 0;
         while (true)
         {
-            if (used == data.Length) Array.Resize(ref data, data.Length * 2);
+            if (used == data.Length)
+            {
+                if (used >= longest) throw new InvalidDataException($"The line at {from} in {path} has more than {longest} bytes.");
+                Array.Resize(ref data, (int)Math.Min(data.Length * 2L, longest));
+            }
             var n = file.Read(data, used, data.Length - used);
             if (n == 0) return from;
             used += n;
@@ -46,7 +53,7 @@ public static class BigLines
 
     /// <summary>
     /// The place of a field of the object that starts at <paramref name="start"/>, or null. Only the outer level counts.
-    /// The value is still JSON: a text has its quotes.
+    /// The value is still JSON: a text has its quotes. The name has to be in plain ASCII letters.
     /// </summary>
     public static (int Start, int End)? Find(byte[] data, int start, int end, string name)
     {
@@ -158,5 +165,14 @@ public static class BigLines
         place = Read(file, place, Take);
         Program.Expect(types.SequenceEqual(new[] { "\"half written\"" }), "the last line, now that it is whole");
         Program.Expect(place == new FileInfo(file).Length, "the place to be the end of the file");
+        var refused = false;
+        try { Read(file, 0, Take, 1 << 20); } catch (InvalidDataException) { refused = true; }
+        Program.Expect(refused, "a line that is longer than allowed to be refused, and not to fill the memory");
+
+        // The other program starts its log again. It is shorter now than the place that was kept.
+        File.WriteAllText(file, "{\"type\":\"new start\"}\n");
+        types.Clear();
+        Read(file, place, Take);
+        Program.Expect(types.SequenceEqual(new[] { "\"new start\"" }), "the line of the log that was started again");
     }
 }
