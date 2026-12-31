@@ -242,6 +242,12 @@ public static partial class WorkTests
         Check.True(
             pc.Say("forget 1", A).Contains("removed") && pc.Say("notes", A).Contains("No notes"),
             "notes can go");
+        var file = Path.Combine(pc.Env.OwnDir, "work", "shared.json");
+        string Files() => File.ReadAllText(file) + File.ReadAllText(file + ".bak");
+        Check.True(!Files().Contains("always in rupees"), "and are gone from the version before as well");
+        Check.True(Files().Contains("Test on a phone"), "the others stay");
+        pc.Desk.Sharing.Remove(pc.Desk.Sharing.Jobs.First(j => j.Number == 2));
+        Check.True(!Files().Contains("Test on a phone"), "tasks too");
         var other = pc.Folder("Elsewhere");
         pc.Desk.Sharing.AddNote(A, other, "Zebra note");
         pc.Desk.Sharing.AddJob(A, other, "Zebra task");

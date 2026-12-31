@@ -17,6 +17,8 @@ All notable changes to this project are listed here. The format follows
 - Settings, permissions, notes and tasks are on the disk before they take the place of the old file. A power cut at the wrong
   moment could have left an empty one.
 - A damaged settings file is moved aside. Before, the next save put it in the place of the last good version.
+- Settings are saved also when another program reads the file at that moment.
+- The text of a deleted note or task is gone at once from the backup of the file as well, as it was for permissions.
 
 ## [1.1.0] - 2026-12-31
 

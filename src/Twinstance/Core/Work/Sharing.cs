@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
-using System.Threading;
 
 namespace Twinstance.Core;
 
@@ -172,17 +171,11 @@ internal sealed class Sharing
     public int Stop(Func<Grant, bool> which)
     {
         int n;
-
-        // twice, so the previous version of the file has no trace of it either
         lock (gate)
         {
             Ready();
             n = grants.RemoveAll(g => which(g));
-            if (n > 0)
-            {
-                Save();
-                Save();
-            }
+            if (n > 0) SaveWithoutTrace();
         }
         if (n > 0)
         {
@@ -221,7 +214,7 @@ internal sealed class Sharing
         {
             Ready();
             notes.Remove(note);
-            Save();
+            SaveWithoutTrace();
         }
         Changed?.Invoke();
     }
@@ -295,7 +288,7 @@ internal sealed class Sharing
         {
             Ready();
             jobs.Remove(job);
-            Save();
+            SaveWithoutTrace();
         }
         Changed?.Invoke();
     }
@@ -353,11 +346,7 @@ internal sealed class Sharing
         jobs.RemoveAll(j => Of(j.Owner));
         readings.RemoveAll(r => Of(r.Owner) || Of(r.Reader));
         gone.Clear();
-        if (File.Exists(file))
-        {
-            Save();
-            Save();
-        }
+        if (File.Exists(file)) SaveWithoutTrace();
         foreach (var f in new[] { file, file + ".bak" })
         {
             try
@@ -485,6 +474,13 @@ internal sealed class Sharing
         Drop();
     }
 
+    /// <summary>Twice, so that the version before, which is kept as .bak, does not hold what was taken out either.</summary>
+    private void SaveWithoutTrace()
+    {
+        Save();
+        Save();
+    }
+
     private void Save()
     {
         static object? T(DateTime at) => at == default ? null : Json.ToUnix(at);
@@ -543,27 +539,15 @@ internal sealed class Sharing
                 })
                     .ToList(),
         };
-
-        // A virus scanner or a backup can hold the file for a moment.
-        for (var n = 1; ; n++)
+        try
         {
-            try
-            {
-                Json.WriteFile(file, all);
-                Unsaved = "";
-                return;
-            }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
-            {
-                if (n < 4)
-                {
-                    Thread.Sleep(30 * n);
-                    continue;
-                }
-                Unsaved = e.Message;
-                Log.Write("Shared work not saved: " + e.Message);
-                return;
-            }
+            Json.WriteFile(file, all);
+            Unsaved = "";
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            Unsaved = e.Message;
+            Log.Write("Shared work not saved: " + e.Message);
         }
     }
 }

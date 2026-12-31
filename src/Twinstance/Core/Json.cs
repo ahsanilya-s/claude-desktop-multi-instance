@@ -192,23 +192,37 @@ internal static class Json
         }
     }
 
-    /// <summary>Writes a whole file or nothing, keeping the previous version as .bak.</summary>
-    internal static void WriteFile(string path, object value)
+    /// <summary>
+    /// Writes a whole file or nothing, keeping the previous version as .bak. A virus scanner or a backup can hold the
+    /// file for a moment, so this tries again before it gives up.
+    /// </summary>
+    internal static void WriteFile(string path, object value, int tries = 4)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         var temp = path + ".new";
-        using (var stream = new FileStream(temp, FileMode.Create, FileAccess.Write, FileShare.None))
+        var bytes = new UTF8Encoding(false).GetBytes(Write(value));
+        for (var n = 1; ; n++)
         {
-            var bytes = new UTF8Encoding(false).GetBytes(Write(value));
-            stream.Write(bytes, 0, bytes.Length);
+            try
+            {
+                using (var stream = new FileStream(temp, FileMode.Create, FileAccess.Write, FileShare.None))
+                {
+                    stream.Write(bytes, 0, bytes.Length);
 
-            // The text has to be on the disk before the old file goes: Windows can write the new name first, and a power
-            // cut in between would leave a file of the right length without its text.
-            stream.Flush(true);
+                    // The text has to be on the disk before the old file goes: Windows can write the new name first, and
+                    // a power cut in between would leave a file of the right length without its text.
+                    stream.Flush(true);
+                }
+                if (File.Exists(path))
+                    File.Replace(temp, path, path + ".bak", true);
+                else
+                    File.Move(temp, path);
+                return;
+            }
+            catch (Exception e) when (n < tries && e is IOException or UnauthorizedAccessException)
+            {
+                System.Threading.Thread.Sleep(30 * n);
+            }
         }
-        if (File.Exists(path))
-            File.Replace(temp, path, path + ".bak", true);
-        else
-            File.Move(temp, path);
     }
 }

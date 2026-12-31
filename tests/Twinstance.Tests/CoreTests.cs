@@ -107,6 +107,19 @@ public static class CoreTests
         var hold = new FileStream(Env.SettingsFile, FileMode.Open, FileAccess.Read, FileShare.None);
         System.Threading.Tasks.Task.Delay(300).ContinueWith(_ => hold.Dispose());
         Check.Equal(3, Loaded().Instances.Count, "after a moment");
+
+        // Many programs read in a way that lets nobody replace the file. A save waits for that.
+        var reads = new FileStream(Env.SettingsFile, FileMode.Open, FileAccess.Read, FileShare.Read);
+        System.Threading.Tasks.Task.Delay(100).ContinueWith(_ => reads.Dispose());
+        Json.WriteFile(Env.SettingsFile, new System.Collections.Generic.Dictionary<string, object?> { ["a"] = 1 }, 40);
+        Check.True(File.ReadAllText(Env.SettingsFile).Contains("\"a\": 1"), "a save waits for a program that reads");
+        using (new FileStream(Env.SettingsFile, FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            Check.Throws<IOException>(() => s.Save(), "but it says so when it does not work");
+            Check.True(watch.ElapsedMilliseconds < 5000, "and does not wait for long");
+        }
+        Check.True(File.ReadAllText(Env.SettingsFile).Contains("\"a\": 1"), "and the file is left as it was");
     }
 
     public static void One_damaged_sign_does_not_stop_the_program()
