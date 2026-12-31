@@ -26,7 +26,7 @@ body:
     attributes:
       label: Tool version
       description: "Shown under Help and about. PowerShell version: run the script with -Version."
-      placeholder: Twinstance 1.0.0
+      placeholder: Twinstance 1.1.0
     validations:
       required: true
   - type: input

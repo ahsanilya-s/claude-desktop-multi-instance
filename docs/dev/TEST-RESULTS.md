@@ -1,6 +1,6 @@
 # Test results
 
-## Shared work, not released yet
+# Version 1.1.0
 
 30 and 31 December 2026. Windows 11 Pro build 26300, Claude Desktop 20.3155.1 with Claude Code 2.1.358.
 
@@ -37,6 +37,7 @@ long runs, as described in `CONTRIBUTING.md`.
 | Size and speed on that conversation | Brief about 3,000 tokens in 0.25 s; later look-ups 100 to 700 tokens; list of 273 conversations 0.2 s, 12 s once with a cold disk |
 | Every conversation with a text on the test PC: 131 with 9.8 GB, one of them 1.7 GB (only counts and times were looked at) | Pass: a brief for each without an error; about 2,950 tokens in the middle, 3,000 at most, 338,000 for all of them together instead of 630 million; the slowest took 3 s, with 95 MB of memory. In 6 very long ones a part in the middle is not read, and the brief says so |
 | A project on a network drive that does not answer | Pass: two seconds once, then no delay |
+| The new program put over an older one that was running (`install --quiet`) | Pass: replaced in a few seconds; the settings stayed byte for byte the same, two open Claude windows stayed open, and it answered a conversation |
 
 Token counts are estimates. Not tested: two signed-in Claude windows from start to finish, the opening of a filled-in
 conversation through a link, Cowork, Windows 10.

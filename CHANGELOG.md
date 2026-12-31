@@ -6,6 +6,12 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-31
+
+Work started with one account can now go on in another. This is the first version of shared work: it is well covered by
+automated tests, but has not been used yet from start to finish between two signed-in Claude windows. Please
+[report](https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues) what you see.
+
 ### Added
 
 - **Shared work:** go on in one Claude with what another account did in the Code tab or Cowork on the same PC.
@@ -76,6 +82,7 @@ First public release.
 - `-List`, `-Label`, `-Version`, and built-in help (`Get-Help .\Open-ClaudeInstance.ps1 -Full`).
 - Test suite that needs no modules, no network and no Claude Desktop. PSScriptAnalyzer and CI run on GitHub Actions.
 
-[Unreleased]: https://github.com/ahsanilya-s/claude-desktop-multi-instance/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/ahsanilya-s/claude-desktop-multi-instance/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/ahsanilya-s/claude-desktop-multi-instance/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/ahsanilya-s/claude-desktop-multi-instance/compare/v0.1.0...v1.0.0
 [0.1.0]: https://github.com/ahsanilya-s/claude-desktop-multi-instance/releases/tag/v0.1.0

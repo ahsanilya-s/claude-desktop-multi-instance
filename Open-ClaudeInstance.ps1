@@ -91,7 +91,7 @@ param(
     [string]$Snapshot
 )
 
-$ToolVersion = '1.0.0'
+$ToolVersion = '1.1.0'
 
 if ($PSVersionTable.PSEdition -eq 'Core') {
     # Get-AppxPackage, the picker and the compiled title helper all need Windows PowerShell (.NET Framework).
