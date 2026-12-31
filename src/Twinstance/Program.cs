@@ -62,7 +62,10 @@ public static class Program
             if (!quiet) System.Windows.Forms.MessageBox.Show("Twinstance is running but does not answer. Close it with Task Manager and try again.", "Twinstance");
             return 1;
         }
-        var app = new App(new Hub(env), PipeName(env), message);
+        Hub hub;
+        try { hub = new Hub(env); }
+        catch (IOException e) { Log.Write("Not started: " + e.Message); if (!quiet) System.Windows.Forms.MessageBox.Show(e.Message, "Twinstance"); return 1; }
+        var app = new App(hub, PipeName(env), message);
         var code = app.Run();
         GC.KeepAlive(mutex);
         return code;

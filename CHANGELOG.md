@@ -6,6 +6,12 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- If another program held the settings file while Twinstance started, the list of instances began empty and could be saved
+  that way. Twinstance now waits, and says so if it cannot read the file.
+- One damaged character in the settings could stop the program from starting. It now uses the version before.
+
 ## [1.0.0] - 2026-12-29
 
 The tool is now a small Windows program, **Twinstance**. Instances made with 0.1 are found and kept.

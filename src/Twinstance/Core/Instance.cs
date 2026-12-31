@@ -71,10 +71,11 @@ public sealed class InstanceStore
     public Instance? Find(string? idOrNumber) => Instances.FirstOrDefault(i =>
         string.Equals(i.Id, idOrNumber, StringComparison.OrdinalIgnoreCase) || i.Number.ToString() == idOrNumber);
 
-    public void Load()
+    /// <param name="tries">How often to try if another program holds the file, 20 times a second.</param>
+    public void Load(int tries = 80)
     {
         Instances.Clear(); Accounts.Clear(); Notified.Clear(); WeeklyResets.Clear(); RemovedOld.Clear();
-        var root = ReadSettings();
+        var root = ReadSettings(tries);
         var s = root.Map("settings");
         Settings = new Settings
         {
@@ -106,16 +107,16 @@ public sealed class InstanceStore
         Instances.Sort((a, b) => a.Number.CompareTo(b.Number));
     }
 
-    private Dictionary<string, object?>? ReadSettings()
+    private Dictionary<string, object?>? ReadSettings(int tries)
     {
         foreach (var file in new[] { env.SettingsFile, env.SettingsFile + ".bak" })
         {
-            var text = Json.ReadShared(file);
+            string? text;
+            try { text = Json.ReadOwn(file, tries); }
+            catch (IOException e) { throw new IOException($"Twinstance cannot read its settings, because another program holds the file. Try again in a moment.\n\n{file}", e); } // starting without them would lose the list of Claudes
             if (text == null) continue;
-            var root = Json.ParseObject(text);
-            if (root != null) return root;
-            Log.Write($"Settings file {Path.GetFileName(file)} is damaged; trying the previous version");
-            try { File.Copy(file, env.SettingsFile + ".damaged", true); } catch (IOException) { }
+            if (Json.ParseObject(text) is { } root) return root;
+            Json.KeepDamaged(file);
         }
         return null;
     }
