@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permission in plain words, with a read-back that people check</title>
+<meta name="description" content="&quot;Let my accountant see the invoices until April.&quot; People can say what they want to allow, but settings pages ask for switches. Turn the sentence into a rule, say the rule back in plain words, and measure whether people notice when it is wrong.">
+<link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/permission-sentences.html">
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/permission-sentences.md">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Twinstance">
+<meta property="og:title" content="Permission in plain words, with a read-back that people check">
+<meta property="og:description" content="&quot;Let my accountant see the invoices until April.&quot; People can say what they want to allow, but settings pages ask for switches. Turn the sentence into a rule, say the rule back in plain words, and measure whether people notice when it is wrong.">
+<meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/permission-sentences.html">
+<meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-ideas.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Project ideas: the list of all titles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131a21" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/permission-sentences.html",
+      "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/permission-sentences.html",
+      "headline": "Permission in plain words, with a read-back that people check",
+      "description": "\"Let my accountant see the invoices until April.\" People can say what they want to allow, but settings pages ask for switches. Turn the sentence into a rule, say the rule back in plain words, and measure whether people notice when it is wrong.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-31",
+      "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
+      "author": { "@type": "Person", "name": "Ahsan Ilyas", "url": "https://github.com/ahsanilya-s" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Twinstance", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/" },
+        { "@type": "ListItem", "position": 2, "name": "Project ideas", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/" },
+        { "@type": "ListItem", "position": 3, "name": "Permission in plain words, with a read-back that people check", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/permission-sentences.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="name" href="../">Twinstance</a>
+  <nav aria-label="Site">
+    <a href="../">Home</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../usage-limits.html">Usage limits</a>
+    <a href="../compare.html">Compare</a>
+    <a href="../notes/">Notes</a>
+    <a href="./" aria-current="true">Ideas</a>
+    <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page">
+<div class="head">
+<p class="crumb"><a href="./">Project ideas</a></p>
+<h1>Permission in plain words, with a read-back that people check</h1>
+<p>&quot;Let my accountant see the invoices until April.&quot; People can say what they want to allow, but settings pages ask for switches. Turn the sentence into a rule, say the rule back in plain words, and measure whether people notice when it is wrong.</p>
+</div>
+<aside class="facts">
+<dl>
+<dt>What you build</dt><dd>A reader for sentences about access, and a test of which read-back people check</dd>
+<dt>Kind</dt><dd>Research with a prototype</dd>
+<dt>Level</dt><dd>Master's thesis, final-year project</dd>
+<dt>Size</dt><dd>4 to 6 months (a guess)</dd>
+<dt>You need</dt><dd>Any language, 20 to 30 people for a study; a language model is optional</dd>
+<dt>Field</dt><dd>Security, human-computer interaction, language</dd>
+<dt>Sources read</dt><dd>5 papers, 1 standard</dd>
+</dl>
+<nav aria-label="On this page">
+<ul>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#is-it-real">Is it real?</a></li>
+<li><a href="#what-exists">What exists</a></li>
+<li><a href="#first-version">First version</a></li>
+<li><a href="#questions-worth-answering">Questions worth answering</a></li>
+<li><a href="#hard-parts">Hard parts</a></li>
+<li><a href="#start-from-here">Start from here</a></li>
+<li><a href="#what-could-go-wrong">What could go wrong</a></li>
+</ul></nav>
+<p><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/ideas/permission-sentences.md">Read or correct it on GitHub</a></p>
+</aside>
+<div class="text">
+<h2 id="the-problem">The problem</h2>
+<p>A settings page for sharing can have ten switches, and you have to know what each one means. A chat window that takes free words is easy, and it can be sure of something you did not say. Both can end with the wrong person reading something.</p>
+<h2 id="is-it-real">Is it real?</h2>
+<ul>
+<li>In a well-known study <a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2012/EECS-2012-26.html">17% of people looked at the permissions</a> when they installed an Android app, and 3% could answer all three questions about them (2012).</li>
+<li>Large models still make mistakes with rules about access: in <a href="https://aclanthology.org/2026.emnlp-main.1700/">OrgAccess</a> the best of 16 models reached an F1 of 0.27 on the hardest cases (2026).</li>
+<li>For AI agents, <a href="https://arxiv.org/abs/2511.17959">one study</a> predicted people's decisions about access with 85% accuracy, and with 94% where the model was sure. The rest is still somebody's data.</li>
+</ul>
+<h2 id="what-exists">What exists</h2>
+<p>Policy languages for experts, assistants that guess, and research on predicting what people would say. The step in between is hardly measured: <b>the sentence that says back what was understood.</b> Do people read it? Which wording makes a mistake visible?</p>
+<h2 id="first-version">First version</h2>
+<ol>
+<li>A small world: three people, five folders, read or change, a time limit.</li>
+<li>A reader that understands a sentence to its last word, or asks. Rules are enough for the start.</li>
+<li>Three ways to say it back: a sentence, a list of who can see what now, and the difference to before.</li>
+<li>A test page: people type a sentence, and in one of five cases the read-back is wrong on purpose. Do they press &quot;Allow&quot;?</li>
+</ol>
+<h2 id="questions-worth-answering">Questions worth answering</h2>
+<ul>
+<li>Which read-back lets people catch most of the wrong ones, and how long does each take?</li>
+<li>Is a wrong rule found more often if the page also says what will <b>not</b> be possible?</li>
+<li>A model or rules: which one makes fewer wrong rules, and which one asks more often? Count both, since one can be bought with the other.</li>
+</ul>
+<h2 id="hard-parts">Hard parts</h2>
+<ul>
+<li>&quot;Until April&quot;, &quot;only the first half&quot;, &quot;everyone except Ben&quot;: exceptions and times are where meaning breaks.</li>
+<li>People who take part in a study are more careful than at home. Give them something else to do at the same time.</li>
+<li>A study with people needs the consent of your university's ethics board. Start early.</li>
+</ul>
+<h2 id="start-from-here">Start from here</h2>
+<ul>
+<li><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/samples/WholeSentence.cs">WholeSentence.cs</a>, a small reader with this rule, and <a href="../notes/sentences-that-give-permission.html">the note about it</a></li>
+<li><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/tests/Twinstance.Tests/Random/RandomSentences.cs">RandomSentences.cs</a> makes sentences whose meaning is known: test data for any reader, also for a model</li>
+<li><a href="https://arxiv.org/abs/2405.04528">How to write down a consent</a>: what was agreed, when, to whom, after the standard ISO/IEC TS 27560 (2023)</li>
+</ul>
+<h2 id="what-could-go-wrong">What could go wrong</h2>
+<p>It turns into another chat window. The result of this project is a number: how many wrong permissions people let through.</p>
+</div>
+</main>
+
+<footer>
+  <p>By <a rel="author" href="https://github.com/ahsanilya-s">Ahsan Ilyas</a>, software engineer, open to remote work: <a rel="me" href="https://ahsanilyas.me">ahsanilyas.me</a> &middot; <a rel="me" href="https://www.linkedin.com/in/sheikhahsanilyas">LinkedIn</a></p>
+  <p>MIT licence: use, change and publish it, also in your own project &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a mistake</a> &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> &middot; Page updated 31 December 2026</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

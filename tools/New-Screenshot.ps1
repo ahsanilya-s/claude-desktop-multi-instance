@@ -56,46 +56,6 @@ try {
     New-Item -ItemType Directory -Force -Path (Split-Path $outFile) | Out-Null
     Show-Picker $outFile
     Write-Host "Saved $outFile"
-
-    # Social card for link previews: text and simple shapes only, no logos.
-    $cardFile = Join-Path $repoRoot 'docs\assets\social-card.png'
-    $card = New-Object System.Drawing.Bitmap(1200, 630)
-    $g = [System.Drawing.Graphics]::FromImage($card)
-    $g.SmoothingMode = 'AntiAlias'
-    $g.TextRenderingHint = 'AntiAliasGridFit'
-    $g.Clear([System.Drawing.ColorTranslator]::FromHtml('#0F172A'))
-    $px = [System.Drawing.GraphicsUnit]::Pixel
-    $regular = [System.Drawing.FontStyle]::Regular
-    $fTitle = New-Object System.Drawing.Font('Segoe UI Semibold', 50, $regular, $px)
-    $fSub = New-Object System.Drawing.Font('Segoe UI', 36, $regular, $px)
-    $fSmall = New-Object System.Drawing.Font('Segoe UI', 26, $regular, $px)
-    $fWin = New-Object System.Drawing.Font('Segoe UI Semibold', 24, $regular, $px)
-    $white = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::White)
-    $soft = New-Object System.Drawing.SolidBrush([System.Drawing.ColorTranslator]::FromHtml('#CBD5E1'))
-    $dim = New-Object System.Drawing.SolidBrush([System.Drawing.ColorTranslator]::FromHtml('#94A3B8'))
-    $winFill = New-Object System.Drawing.SolidBrush([System.Drawing.ColorTranslator]::FromHtml('#1E293B'))
-    $lineFill = New-Object System.Drawing.SolidBrush([System.Drawing.ColorTranslator]::FromHtml('#334155'))
-    $dot = [string][char]0x00B7
-    $g.DrawString('claude-desktop-multi-instance', $fTitle, $white, 64, 70)
-    $g.DrawString("Run several Claude Desktop`naccounts side by side`non Windows", $fSub, $soft, 64, 165)
-    $g.DrawString("Free $dot MIT licence $dot one PowerShell script $dot unofficial", $fSmall, $dim, 64, 530)
-    $sampleWindows = @(@('Claude 1 - Personal', '#64748B'), @('Claude 2 - Work', '#2563EB'), @('Claude 3 - Client A', '#16A34A'))
-    for ($i = 0; $i -lt $sampleWindows.Count; $i++) {
-        $x = 700 + $i * 50; $y = 190 + $i * 85
-        $accent = [System.Drawing.ColorTranslator]::FromHtml($sampleWindows[$i][1])
-        $barFill = New-Object System.Drawing.SolidBrush($accent)
-        $pen = New-Object System.Drawing.Pen($accent, 2)
-        $g.FillRectangle($winFill, $x, $y, 400, 230)
-        $g.FillRectangle($barFill, $x, $y, 400, 44)
-        $g.DrawRectangle($pen, $x, $y, 400, 230)
-        $g.DrawString($sampleWindows[$i][0], $fWin, $white, ($x + 14), ($y + 7))
-        foreach ($row in 0..3) { $g.FillRectangle($lineFill, ($x + 18), ($y + 66 + $row * 34), (300 - $row * 40), 14) }
-        $barFill.Dispose(); $pen.Dispose()
-    }
-    foreach ($d in $fTitle, $fSub, $fSmall, $fWin, $white, $soft, $dim, $winFill, $lineFill, $g) { $d.Dispose() }
-    $card.Save($cardFile, [System.Drawing.Imaging.ImageFormat]::Png)
-    $card.Dispose()
-    Write-Host "Saved $cardFile"
 } finally {
     $env:APPDATA = $savedEnv.APPDATA
     $env:LOCALAPPDATA = $savedEnv.LOCALAPPDATA

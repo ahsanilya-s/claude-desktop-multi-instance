@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reformat a whole code base and show that the program did not change</title>
+<meta name="description" content="A large reformatting is hard to review: thousands of lines, and one of them could be a real change. If a build gives the same file for the same program, compare the program before and after, byte for byte. Then nobody has to read the diff.">
+<link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/reformat-without-changing.html">
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/notes/reformat-without-changing.md">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Twinstance">
+<meta property="og:title" content="Reformat a whole code base and show that the program did not change">
+<meta property="og:description" content="A large reformatting is hard to review: thousands of lines, and one of them could be a real change. If a build gives the same file for the same program, compare the program before and after, byte for byte. Then nobody has to read the diff.">
+<meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/reformat-without-changing.html">
+<meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-notes.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Engineering notes: the list of all titles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131a21" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/reformat-without-changing.html",
+      "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/reformat-without-changing.html",
+      "headline": "Reformat a whole code base and show that the program did not change",
+      "description": "A large reformatting is hard to review: thousands of lines, and one of them could be a real change. If a build gives the same file for the same program, compare the program before and after, byte for byte. Then nobody has to read the diff.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-31",
+      "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
+      "author": { "@type": "Person", "name": "Ahsan Ilyas", "url": "https://github.com/ahsanilya-s" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Twinstance", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/" },
+        { "@type": "ListItem", "position": 2, "name": "Engineering notes", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/" },
+        { "@type": "ListItem", "position": 3, "name": "Reformat a whole code base and show that the program did not change", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/reformat-without-changing.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="name" href="../">Twinstance</a>
+  <nav aria-label="Site">
+    <a href="../">Home</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../usage-limits.html">Usage limits</a>
+    <a href="../compare.html">Compare</a>
+    <a href="./" aria-current="true">Notes</a>
+    <a href="../ideas/">Ideas</a>
+    <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page">
+<div class="head">
+<p class="crumb"><a href="./">Engineering notes</a></p>
+<h1>Reformat a whole code base and show that the program did not change</h1>
+<p>A large reformatting is hard to review: thousands of lines, and one of them could be a real change. If a build gives the same file for the same program, compare the program before and after, byte for byte. Then nobody has to read the diff.</p>
+</div>
+<aside class="facts">
+<dl>
+<dt>What it solves</dt><dd>&quot;Can we clean up the layout without risk?&quot;, also for changes by a tool or an AI assistant</dd>
+<dt>Works with</dt><dd>Languages with repeatable builds, such as C# and Go</dd>
+<dt>Code</dt><dd><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/samples/Test-SameProgram.ps1">Test-SameProgram.ps1</a></dd>
+<dt>Tested</dt><dd>Here: 56 files, 3,175 lines became 17,509, and both programs stayed the same to the last byte</dd>
+</dl>
+<nav aria-label="On this page">
+<ul>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#what-works">What works</a></li>
+<li><a href="#when-parts-are-moved">When parts are moved</a></li>
+<li><a href="#what-it-found">What it found</a></li>
+<li><a href="#limits">Limits</a></li>
+<li><a href="#take-along">Take along</a></li>
+</ul></nav>
+<p><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/notes/reformat-without-changing.md">Read or correct it on GitHub</a></p>
+</aside>
+<div class="text">
+<h2 id="the-problem">The problem</h2>
+<p>Code that was written fast had several steps on one line. It worked, all tests passed, and it was hard to read. Changing the layout of everything makes one commit that nobody can check by eye. Researchers looked at seven long-lived open-source systems: up to <a href="https://2011.icse-conferences.org/content/non-essential-changes-version-histories.html">15.5% of a system's method updates</a> were only such non-essential differences, mixed with the real ones.</p>
+<h2 id="what-works">What works</h2>
+<p><b>1. A commit of its own.</b> Nothing else goes in: no better name, no small repair. Only then can the proof be simple.</p>
+<p><b>2. Build both sides so that they can be the same.</b> A build must not say when, where or from which commit it was made:</p>
+<pre><code>dotnet build App.csproj -c Release `
+    -p:Deterministic=true `
+    &quot;-p:PathMap=$source=/source&quot; `
+    -p:DebugType=none `
+    -p:IncludeSourceRevisionInInformationalVersion=false</code></pre>
+<p><b>3. Compare the files.</b> The script does all of this for two commits:</p>
+<pre><code>powershell -File samples\Test-SameProgram.ps1 -Project src\Twinstance\Twinstance.csproj -Before 7164aab -After c808807</code></pre>
+<pre><code>The same: 2 files, byte for byte</code></pre>
+<p><b>4. Try it with a commit that does change something.</b> It has to say &quot;different&quot;, or it proves nothing.</p>
+<p><b>5. Keep it that way.</b> An <code>.editorconfig</code> holds the rules, and CI runs <code>dotnet format whitespace --verify-no-changes</code>. The commit's number goes into <code>.git-blame-ignore-revs</code>, so that &quot;who wrote this line?&quot; still finds the real author.</p>
+<h2 id="when-parts-are-moved">When parts are moved</h2>
+<p>Splitting a file or a class changes the order inside the program, so the bytes differ. Go one level down: read both versions with the compiler's own parser, take every member with its text without spaces, sort, and compare the two lists. Here that was 1,208 members of the program and 295 of the tests, all the same.</p>
+<p>Long texts that are cut into pieces (<code>&quot;one &quot; + &quot;two&quot;</code>) are put together again before comparing. What is then still different was changed by hand, and that short list is what a person reads.</p>
+<h2 id="what-it-found">What it found</h2>
+<p>The first run of the layout tool put a few comments one field too far down. The program was the same to the last byte, because a compiler does not read comments. <b>The proof is about the program, not about what people read.</b> So look at the comments separately, for example at every one whose neighbour changed.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Line numbers in the program make a difference: <code>[CallerLineNumber]</code>, debug information, some logs. Compare a build without them.</li>
+<li>Both sides need the same compiler. Another version can give other bytes for the same text.</li>
+<li>In languages without a compile step, compare the syntax tree. <a href="https://github.com/psf/black">Black</a> does this for Python with each file it formats.</li>
+</ul>
+<h2 id="take-along">Take along</h2>
+<p>Do not ask people to trust that a big change is harmless. Find something that is equal on both sides, and compare that.</p>
+<p>The tool this needs does not exist yet in one piece: <a href="../ideas/layout-only-check.html">a check that says &quot;layout only&quot;</a>.</p>
+</div>
+</main>
+
+<footer>
+  <p>By <a rel="author" href="https://github.com/ahsanilya-s">Ahsan Ilyas</a>, software engineer, open to remote work: <a rel="me" href="https://ahsanilyas.me">ahsanilyas.me</a> &middot; <a rel="me" href="https://www.linkedin.com/in/sheikhahsanilyas">LinkedIn</a></p>
+  <p>MIT licence: use, change and publish it, also in your own project &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a mistake</a> &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> &middot; Page updated 31 December 2026</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

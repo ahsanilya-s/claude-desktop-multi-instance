@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One .exe that installs and removes itself, without administrator rights</title>
+<meta name="description" content="A small Windows program can be its own installer: it copies itself into the person's programs folder and adds a Start menu entry and an entry in Settings. There is one file to download, to check and to trust.">
+<link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/one-file-installer.html">
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/notes/one-file-installer.md">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Twinstance">
+<meta property="og:title" content="One .exe that installs and removes itself, without administrator rights">
+<meta property="og:description" content="A small Windows program can be its own installer: it copies itself into the person's programs folder and adds a Start menu entry and an entry in Settings. There is one file to download, to check and to trust.">
+<meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/one-file-installer.html">
+<meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-notes.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Engineering notes: the list of all titles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131a21" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/one-file-installer.html",
+      "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/one-file-installer.html",
+      "headline": "One .exe that installs and removes itself, without administrator rights",
+      "description": "A small Windows program can be its own installer: it copies itself into the person's programs folder and adds a Start menu entry and an entry in Settings. There is one file to download, to check and to trust.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-31",
+      "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
+      "author": { "@type": "Person", "name": "Ahsan Ilyas", "url": "https://github.com/ahsanilya-s" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Twinstance", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/" },
+        { "@type": "ListItem", "position": 2, "name": "Engineering notes", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/" },
+        { "@type": "ListItem", "position": 3, "name": "One .exe that installs and removes itself, without administrator rights", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/one-file-installer.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="name" href="../">Twinstance</a>
+  <nav aria-label="Site">
+    <a href="../">Home</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../usage-limits.html">Usage limits</a>
+    <a href="../compare.html">Compare</a>
+    <a href="./" aria-current="true">Notes</a>
+    <a href="../ideas/">Ideas</a>
+    <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page">
+<div class="head">
+<p class="crumb"><a href="./">Engineering notes</a></p>
+<h1>One .exe that installs and removes itself, without administrator rights</h1>
+<p>A small Windows program can be its own installer: it copies itself into the person's programs folder and adds a Start menu entry and an entry in Settings. There is one file to download, to check and to trust.</p>
+</div>
+<aside class="facts">
+<dl>
+<dt>What it solves</dt><dd>A tool of a few hundred KB that needs a second program, or administrator rights, to be installed</dd>
+<dt>Works with</dt><dd>Windows 10 version 1903 and later, .NET Framework 4.8</dd>
+<dt>Code</dt><dd><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Core/Setup.cs">Setup.cs</a>, <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Program.cs">Program.cs</a></dd>
+<dt>Tested</dt><dd>Windows 11 build 26300: install, install over a running copy, &quot;run without installing&quot;, uninstall</dd>
+</dl>
+<nav aria-label="On this page">
+<ul>
+<li><a href="#what-to-choose">What to choose</a></li>
+<li><a href="#what-works">What works</a></li>
+<li><a href="#details-that-cost-time">Details that cost time</a></li>
+<li><a href="#limits">Limits</a></li>
+<li><a href="#take-along">Take along</a></li>
+</ul></nav>
+<p><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/notes/one-file-installer.md">Read or correct it on GitHub</a></p>
+</aside>
+<div class="text">
+<h2 id="what-to-choose">What to choose</h2>
+<div class="table"><table>
+<thead><tr><th scope="col">Way</th><th scope="col">Good</th><th scope="col">Not so good</th></tr></thead>
+<tbody>
+<tr><td>The program installs itself</td><td>One file. No build tool, no rights</td><td>You write install, update and removal yourself, about 100 lines</td></tr>
+<tr><td>Inno Setup, NSIS, WiX</td><td>Everything is there</td><td>A second program without a signature that people have to trust</td></tr>
+<tr><td>MSIX</td><td>Clean removal, updates</td><td>A double click installs it only with a certificate that Windows trusts</td></tr>
+<tr><td>A zip file</td><td>Nothing to build</td><td>No Start menu entry, no removal, ten copies in ten folders</td></tr>
+</tbody></table></div>
+<p>The runtime decides the size. .NET Framework 4.8 is part of Windows 10 version 1903 and later, so the program is below 1 MB. With a runtime of its own it would be 60 MB and more.</p>
+<h2 id="what-works">What works</h2>
+<p><b>Install.</b> Copy the running file to <code>%LOCALAPPDATA%\Programs\&lt;name&gt;\&lt;name&gt;.exe</code>, write the shortcut, and add this key:</p>
+<pre><code>HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\&lt;name&gt;
+    DisplayName, DisplayVersion, Publisher, DisplayIcon, InstallLocation, EstimatedSize
+    UninstallString       &quot;C:\...\&lt;name&gt;.exe&quot; uninstall
+    QuietUninstallString  &quot;C:\...\&lt;name&gt;.exe&quot; uninstall --quiet
+    NoModify = 1, NoRepair = 1</code></pre>
+<p>Now it stands in Settings &gt; Apps like every other program.</p>
+<p><b>Update.</b> The new file is opened, asks, tells the running copy to end, and takes its place. The old one may hold its file for a moment longer, so try again for a few seconds.</p>
+<p><b>Remove.</b> A running program cannot delete its own file. Copy it to a new temporary folder and let that copy delete the rest.</p>
+<h2 id="details-that-cost-time">Details that cost time</h2>
+<ul>
+<li><b>Everything the person switched on has to move along.</b> Somebody opens the program in Downloads, turns on &quot;start with Windows&quot;, and installs it later. The switch still points to Downloads.</li>
+<li><b>Ask before you install,</b> and offer to run without it. The answer needs a window, and WPF allows only one <code>Application</code> in a process: start yourself again after the question. This crashed in the release build and not in the debug build, because debug builds did not ask.</li>
+<li><b>Test with a folder of your own.</b> In debug builds one variable moves settings, Start menu and data into a test folder. Only so can you try &quot;uninstall&quot; on the PC you work on.</li>
+<li><b>Never start the finished file as a check</b> on the PC where you use the program: it does what it was made for and offers to install itself.</li>
+<li><b>Unsigned files get a warning.</b> Windows says &quot;Windows protected your PC&quot;. Publish the SHA-256, say what people will see, and build the file in public. See <a href="release-by-one-person.html">a release that one person can stand behind</a>.</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Installed for one user only. For a whole company use a tool that is made for it.</li>
+<li>Some companies allow no programs from the user's folder.</li>
+</ul>
+<h2 id="take-along">Take along</h2>
+<p>Count what a person has to trust: each file, each question, each right. One less is worth more than a nicer installer.</p>
+</div>
+</main>
+
+<footer>
+  <p>By <a rel="author" href="https://github.com/ahsanilya-s">Ahsan Ilyas</a>, software engineer, open to remote work: <a rel="me" href="https://ahsanilyas.me">ahsanilyas.me</a> &middot; <a rel="me" href="https://www.linkedin.com/in/sheikhahsanilyas">LinkedIn</a></p>
+  <p>MIT licence: use, change and publish it, also in your own project &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a mistake</a> &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> &middot; Page updated 31 December 2026</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

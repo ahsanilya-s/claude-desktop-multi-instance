@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering notes: Windows, testing and AI tools | Twinstance</title>
+<meta name="description" content="What was learned while building Twinstance, written for people who have the same problem in their own program. Each note says what does not work, what does, how it was tested and where the limits are, with code you may copy.">
+<link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/">
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/notes/README.md">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Twinstance">
+<meta property="og:title" content="Engineering notes: Windows, testing and AI tools">
+<meta property="og:description" content="What was learned while building Twinstance, written for people who have the same problem in their own program. Each note says what does not work, what does, how it was tested and where the limits are, with code you may copy.">
+<meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/">
+<meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-notes.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Engineering notes: the list of all titles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131a21" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/",
+      "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/",
+      "name": "Engineering notes: Windows, testing and AI tools",
+      "description": "What was learned while building Twinstance, written for people who have the same problem in their own program. Each note says what does not work, what does, how it was tested and where the limits are, with code you may copy.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-31",
+      "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
+      "author": { "@type": "Person", "name": "Ahsan Ilyas", "url": "https://github.com/ahsanilya-s" },
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": 14,
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/case-study.html", "name": "From one wrong sign-in window to a product: what happened, step by step" },
+          { "@type": "ListItem", "position": 2, "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/second-copy-of-an-app.html", "name": "Run a second copy of an Electron app with its own sign-in" },
+          { "@type": "ListItem", "position": 3, "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/taskbar-button.html", "name": "Give another program's window its own taskbar button" },
+          { "@type": "ListItem", "position": 4, "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/packaged-app-files.html", "name": "Where a packaged (MSIX) app really puts its AppData files" },
+          { "@type": "ListItem", "position": 5, "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/links-to-the-right-window.html", "name": "Send a sign-in link to the right window when an app runs twice" },
+          { "@type": "ListItem", "position": 6, "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/one-file-installer.html", "name": "One .exe that installs and removes itself, without administrator rights" },
+          { "@type": "ListItem", "position": 7, "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/settings-file.html", "name": "A settings file that survives a crash, a power cut and a second program" },
+          { "@type": "ListItem", "position": 8, "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/very-long-json-lines.html", "name": "Read JSON Lines files of gigabytes while they are still being written" },
+          { "@type": "ListItem", "position": 9, "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/offscreen-window-tests.html", "name": "Test WPF windows off-screen, in light and dark, without touching the desktop" },
+          { "@type": "ListItem", "position": 10, "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/second-simple-model.html", "name": "Test against a second, simpler model with random steps" },
+          { "@type": "ListItem", "position": 11, "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/sentences-that-give-permission.html", "name": "Understand a sentence that gives permission to its last word, or not at all" },
+          { "@type": "ListItem", "position": 12, "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/brief-without-a-model.html", "name": "Fit a long AI conversation into 3,000 tokens without asking a model" },
+          { "@type": "ListItem", "position": 13, "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/reformat-without-changing.html", "name": "Reformat a whole code base and show that the program did not change" },
+          { "@type": "ListItem", "position": 14, "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/release-by-one-person.html", "name": "A release that one person can stand behind" }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Twinstance", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/" },
+        { "@type": "ListItem", "position": 2, "name": "Engineering notes", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="name" href="../">Twinstance</a>
+  <nav aria-label="Site">
+    <a href="../">Home</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../usage-limits.html">Usage limits</a>
+    <a href="../compare.html">Compare</a>
+    <a href="./" aria-current="page">Notes</a>
+    <a href="../ideas/">Ideas</a>
+    <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main" data-list>
+<div class="head">
+<h1>Engineering notes: Windows, testing and AI tools</h1>
+<p>What was learned while building Twinstance, written for people who have the same problem in their own program. Each note says what does not work, what does, how it was tested and where the limits are, with code you may copy.</p>
+</div>
+<div class="text">
+<div class="table"><table>
+<thead><tr><th scope="col">Note</th><th scope="col">What it solves</th><th scope="col">Works with</th><th scope="col">Code</th></tr></thead>
+<tbody>
+<tr><td><a href="case-study.html">From one wrong sign-in window to a product: what happened, step by step</a></td><td>How to get from an annoyance to a finished small product, with real dates and numbers</td><td>Any project of one person</td><td><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/README.md">The whole repository</a>, <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/docs/dev/ARCHITECTURE.md">decisions</a>, <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/docs/dev/DEVLOG.md">log</a></td></tr>
+<tr><td><a href="second-copy-of-an-app.html">Run a second copy of an Electron app with its own sign-in</a></td><td>One app, two accounts at the same time, without a second Windows user or a copied program</td><td>Apps made with Electron or Chromium that accept <code>--user-data-dir</code></td><td><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Core/Launcher.cs">Launcher.cs</a>, <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Core/ProcessMonitor.cs">ProcessMonitor.cs</a></td></tr>
+<tr><td><a href="taskbar-button.html">Give another program's window its own taskbar button</a></td><td>Two copies of an app share one taskbar button, and the pin of the second never lights up</td><td>Windows 7 and later, any language that can call COM</td><td><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/samples/TaskbarButton.cs">TaskbarButton.cs</a></td></tr>
+<tr><td><a href="packaged-app-files.html">Where a packaged (MSIX) app really puts its AppData files</a></td><td>&quot;The file is there for the app but not for me&quot;, and a tool that loses its settings when an app starts it</td><td>Windows 10 version 1903 and later, apps installed from the Store or as <code>.msix</code></td><td><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/samples/OutsidePackage.cs">OutsidePackage.cs</a></td></tr>
+<tr><td><a href="links-to-the-right-window.html">Send a sign-in link to the right window when an app runs twice</a></td><td>You sign in to the second copy, and the first one gets the account</td><td>Windows 10 and 11, every link type that an app registers</td><td><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Core/LinkRouter.cs">LinkRouter.cs</a></td></tr>
+<tr><td><a href="one-file-installer.html">One .exe that installs and removes itself, without administrator rights</a></td><td>A tool of a few hundred KB that needs a second program, or administrator rights, to be installed</td><td>Windows 10 version 1903 and later, .NET Framework 4.8</td><td><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Core/Setup.cs">Setup.cs</a>, <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Program.cs">Program.cs</a></td></tr>
+<tr><td><a href="settings-file.html">A settings file that survives a crash, a power cut and a second program</a></td><td>&quot;All my settings are gone&quot; after a crash, a power cut, or for no visible reason</td><td>Windows with .NET; the ideas hold everywhere</td><td><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/samples/SafeFile.cs">SafeFile.cs</a></td></tr>
+<tr><td><a href="very-long-json-lines.html">Read JSON Lines files of gigabytes while they are still being written</a></td><td>A log viewer or tool that needs minutes and gigabytes of memory for one file</td><td>Any language with a fast search in bytes; the sample is C# without packages</td><td><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/samples/BigLines.cs">BigLines.cs</a></td></tr>
+<tr><td><a href="offscreen-window-tests.html">Test WPF windows off-screen, in light and dark, without touching the desktop</a></td><td>Cut-off texts, unreadable colours and shifted columns that no ordinary test sees</td><td>WPF on .NET Framework or .NET, on a PC and in CI</td><td><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/samples/OffscreenWindow.cs">OffscreenWindow.cs</a></td></tr>
+<tr><td><a href="second-simple-model.html">Test against a second, simpler model with random steps</a></td><td>Rules with many cases that depend on each other: permissions, prices, calendars, undo, sync</td><td>Any language</td><td><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/samples/SecondModel.cs">SecondModel.cs</a></td></tr>
+<tr><td><a href="sentences-that-give-permission.html">Understand a sentence that gives permission to its last word, or not at all</a></td><td>Commands in plain language that change who may see, pay, delete or send something</td><td>Any language, no model needed; also as a check behind a model</td><td><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/samples/WholeSentence.cs">WholeSentence.cs</a></td></tr>
+<tr><td><a href="brief-without-a-model.html">Fit a long AI conversation into 3,000 tokens without asking a model</a></td><td>Going on with work in a new conversation, another account or another tool, without telling it all again</td><td>Any log of a conversation that marks who said what</td><td><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Core/Work/Brief.cs">Brief.cs</a> and the files beside it</td></tr>
+<tr><td><a href="reformat-without-changing.html">Reformat a whole code base and show that the program did not change</a></td><td>&quot;Can we clean up the layout without risk?&quot;, also for changes by a tool or an AI assistant</td><td>Languages with repeatable builds, such as C# and Go</td><td><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/samples/Test-SameProgram.ps1">Test-SameProgram.ps1</a></td></tr>
+<tr><td><a href="release-by-one-person.html">A release that one person can stand behind</a></td><td>&quot;It works on my machine&quot; as the only test before a download</td><td>Any project on GitHub with a program to download</td><td><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/.github/workflows/release.yml">release.yml</a>, <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/tools/Build-Release.ps1">Build-Release.ps1</a>, <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/.github/workflows/ci.yml">ci.yml</a></td></tr>
+</tbody></table></div>
+<h2 id="the-code">The code</h2>
+<p>The files in <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/tree/main/samples">samples</a> work on their own: one file each, no packages, and a check at the end that shows it at work.</p>
+<pre><code>git clone https://github.com/ahsanilya-s/claude-desktop-multi-instance.git
+cd claude-desktop-multi-instance
+dotnet run --project samples
+dotnet run --project samples -- TaskbarButton</code></pre>
+<p>You need Windows and the <a href="https://dotnet.microsoft.com/download">.NET SDK</a>. Take what you need; the licence is <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE">MIT</a>. A link back is nice and not required.</p>
+<h2 id="a-mistake-or-a-better-way">A mistake, or a better way?</h2>
+<p><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Open an issue</a> or change the file and send a pull request. &quot;It does not work on my PC&quot; with the Windows version is a good report. A note is corrected with a date, not quietly.</p>
+</div>
+</main>
+
+<footer>
+  <p>By <a rel="author" href="https://github.com/ahsanilya-s">Ahsan Ilyas</a>, software engineer, open to remote work: <a rel="me" href="https://ahsanilyas.me">ahsanilyas.me</a> &middot; <a rel="me" href="https://www.linkedin.com/in/sheikhahsanilyas">LinkedIn</a></p>
+  <p>MIT licence: use, change and publish it, also in your own project &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a mistake</a> &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> &middot; Page updated 31 December 2026</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

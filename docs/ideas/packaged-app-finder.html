@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&quot;Where did this app put my files?&quot; for packaged Windows apps</title>
+<meta name="description" content="Apps from the Store write their settings and data to a private folder with a name such as Claude_pzs8sxrjxfjjc. People look in AppData, find nothing and lose data when they uninstall. A small tool could show the real place of everything one app has written.">
+<link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/packaged-app-finder.html">
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/packaged-app-finder.md">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Twinstance">
+<meta property="og:title" content="&quot;Where did this app put my files?&quot; for packaged Windows apps">
+<meta property="og:description" content="Apps from the Store write their settings and data to a private folder with a name such as Claude_pzs8sxrjxfjjc. People look in AppData, find nothing and lose data when they uninstall. A small tool could show the real place of everything one app has written.">
+<meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/packaged-app-finder.html">
+<meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-ideas.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Project ideas: the list of all titles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131a21" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/packaged-app-finder.html",
+      "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/packaged-app-finder.html",
+      "headline": "\"Where did this app put my files?\" for packaged Windows apps",
+      "description": "Apps from the Store write their settings and data to a private folder with a name such as Claude_pzs8sxrjxfjjc. People look in AppData, find nothing and lose data when they uninstall. A small tool could show the real place of everything one app has written.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-31",
+      "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
+      "author": { "@type": "Person", "name": "Ahsan Ilyas", "url": "https://github.com/ahsanilya-s" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Twinstance", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/" },
+        { "@type": "ListItem", "position": 2, "name": "Project ideas", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/" },
+        { "@type": "ListItem", "position": 3, "name": "\"Where did this app put my files?\" for packaged Windows apps", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/packaged-app-finder.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="name" href="../">Twinstance</a>
+  <nav aria-label="Site">
+    <a href="../">Home</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../usage-limits.html">Usage limits</a>
+    <a href="../compare.html">Compare</a>
+    <a href="../notes/">Notes</a>
+    <a href="./" aria-current="true">Ideas</a>
+    <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page">
+<div class="head">
+<p class="crumb"><a href="./">Project ideas</a></p>
+<h1>&quot;Where did this app put my files?&quot; for packaged Windows apps</h1>
+<p>Apps from the Store write their settings and data to a private folder with a name such as <code>Claude_pzs8sxrjxfjjc</code>. People look in AppData, find nothing and lose data when they uninstall. A small tool could show the real place of everything one app has written.</p>
+</div>
+<aside class="facts">
+<dl>
+<dt>What you build</dt><dd>A window that shows where a Store app keeps its files, and saves a copy of them</dd>
+<dt>Kind</dt><dd>Tool for people</dd>
+<dt>Level</dt><dd>Own product, final-year project</dd>
+<dt>Size</dt><dd>1 person, 4 to 8 weeks (a guess)</dd>
+<dt>You need</dt><dd>C#, C++ or Rust, Windows</dd>
+<dt>Field</dt><dd>Windows, storage</dd>
+<dt>Sources read</dt><dd>2 pages of Microsoft, 1 report, 2 existing tools</dd>
+</dl>
+<nav aria-label="On this page">
+<ul>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#is-it-real">Is it real?</a></li>
+<li><a href="#what-exists">What exists</a></li>
+<li><a href="#first-version">First version</a></li>
+<li><a href="#questions-worth-answering">Questions worth answering</a></li>
+<li><a href="#hard-parts">Hard parts</a></li>
+<li><a href="#start-from-here">Start from here</a></li>
+<li><a href="#what-could-go-wrong">What could go wrong</a></li>
+</ul></nav>
+<p><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/ideas/packaged-app-finder.md">Read or correct it on GitHub</a></p>
+</aside>
+<div class="text">
+<h2 id="the-problem">The problem</h2>
+<p>A guide says &quot;delete the folder <code>%APPDATA%\App</code>&quot;. It is empty. Another one says &quot;copy your settings before you uninstall&quot;. You copy an empty folder. Windows has sent the files somewhere else, and only the app sees them where it wrote them.</p>
+<h2 id="is-it-real">Is it real?</h2>
+<ul>
+<li>Microsoft describes it: new files below AppData go to <a href="https://learn.microsoft.com/en-us/windows/msix/desktop/desktop-to-uwp-behind-the-scenes">a private place for this user and this package</a>, and they are removed with the app.</li>
+<li>People stumble over it: <a href="https://github.com/anthropics/claude-code/issues/47977">#47977</a> (April 2026) is a report about a setting that is read from another place than the documents say.</li>
+<li>The first version of the program in this repository <a href="../notes/packaged-app-files.html">had this very fault</a>.</li>
+</ul>
+<h2 id="what-exists">What exists</h2>
+<p><a href="https://github.com/marcinotorowski/MSIX-Hero">MSIX Hero</a> shows packages and what is in them, for people who build packages. <a href="https://github.com/microsoft/winappCli">winapp</a> is for developers. Neither answers the simple question of a person with one app and lost files.</p>
+<h2 id="first-version">First version</h2>
+<ol>
+<li>A list of installed packaged apps with name and icon.</li>
+<li>For one app: a tree with everything it has written, each folder with both names, &quot;what the app sees&quot; and &quot;where it really is&quot;.</li>
+<li>How large, how old, and <b>what is lost when you uninstall</b>.</li>
+<li>One button: save a copy of it all. Another one: open the real folder.</li>
+<li>A field for a path from a guide: paste <code>%APPDATA%\App\config.json</code>, get the real one.</li>
+</ol>
+<h2 id="questions-worth-answering">Questions worth answering</h2>
+<ul>
+<li>Of the 50 most used packaged apps, how many keep things people would miss (documents, chats, saved games) in the private folder?</li>
+<li>Do makers tell people? Read the help pages of the same 50.</li>
+<li>Which exceptions do the packages declare, and do people get what they expect from them?</li>
+</ul>
+<h2 id="hard-parts">Hard parts</h2>
+<ul>
+<li>The same file can exist twice, in the real folder and in the private one, with different content. Show both.</li>
+<li>Registry keys are redirected too and are harder to read from outside.</li>
+<li>Do not change anything. A tool that looks and copies can be trusted; one that repairs cannot, at first.</li>
+</ul>
+<h2 id="start-from-here">Start from here</h2>
+<ul>
+<li><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/samples/OutsidePackage.cs">OutsidePackage.cs</a> turns a path into its private place and finds out in which package a program runs</li>
+<li><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Core/Native.cs">Native.cs</a> lists the packages of a family and their folders without administrator rights</li>
+<li><a href="../notes/one-file-installer.html">One .exe that installs itself</a></li>
+</ul>
+<h2 id="what-could-go-wrong">What could go wrong</h2>
+<p>Microsoft may add this to Windows Settings. Until then you have learned how packages work, and people had their files back.</p>
+</div>
+</main>
+
+<footer>
+  <p>By <a rel="author" href="https://github.com/ahsanilya-s">Ahsan Ilyas</a>, software engineer, open to remote work: <a rel="me" href="https://ahsanilyas.me">ahsanilyas.me</a> &middot; <a rel="me" href="https://www.linkedin.com/in/sheikhahsanilyas">LinkedIn</a></p>
+  <p>MIT licence: use, change and publish it, also in your own project &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a mistake</a> &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> &middot; Page updated 31 December 2026</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

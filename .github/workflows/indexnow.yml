@@ -1,0 +1,38 @@
+# Tells search engines that take part in IndexNow (Bing and others) which pages changed, once they are online.
+# Google does not take part; it reads docs/sitemap.xml. The key is public: it only shows that the sender owns the site.
+# https://www.indexnow.org/documentation
+name: Tell search engines
+
+on:
+  workflow_run:
+    workflows: [pages build and deployment]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  tell:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE: https://ahsanilya-s.github.io/claude-desktop-multi-instance/
+      KEY: c54ab430e9072303ebcfe465edaf0e15
+    steps:
+      - name: Send the pages that changed since yesterday
+        run: |
+          since=$(date -u -d yesterday +%F)
+          curl -fsS --retry 3 "${SITE}sitemap.xml" |
+            sed -n 's:.*<loc>\(.*\)</loc><lastmod>\(.*\)</lastmod>.*:\2 \1:p' |
+            awk -v since="$since" '$1 >= since { print $2 }' |
+            jq -Rn --arg key "$KEY" --arg at "$SITE$KEY.txt" \
+              '{ host: "ahsanilya-s.github.io", key: $key, keyLocation: $at, urlList: [inputs] }' > body.json
+          count=$(jq '.urlList | length' body.json)
+          echo "$count pages changed since $since"
+          if [ "$count" -gt 0 ]; then
+            curl -sS -o answer.txt -w 'Answer: %{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' \
+              --data @body.json https://api.indexnow.org/indexnow
+            cat answer.txt
+          fi

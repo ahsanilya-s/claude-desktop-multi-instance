@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What does this installer leave behind? A public list for each release</title>
+<meta name="description" content="You install a program, try it and remove it. Services, tasks, keys and folders can stay behind, and no public list was found that says which programs clean up. Install and remove popular programs on a fresh Windows, compare, and publish what each version leaves.">
+<link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/install-footprint.html">
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/install-footprint.md">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Twinstance">
+<meta property="og:title" content="What does this installer leave behind? A public list for each release">
+<meta property="og:description" content="You install a program, try it and remove it. Services, tasks, keys and folders can stay behind, and no public list was found that says which programs clean up. Install and remove popular programs on a fresh Windows, compare, and publish what each version leaves.">
+<meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/install-footprint.html">
+<meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-ideas.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Project ideas: the list of all titles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131a21" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/install-footprint.html",
+      "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/install-footprint.html",
+      "headline": "What does this installer leave behind? A public list for each release",
+      "description": "You install a program, try it and remove it. Services, tasks, keys and folders can stay behind, and no public list was found that says which programs clean up. Install and remove popular programs on a fresh Windows, compare, and publish what each version leaves.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-31",
+      "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
+      "author": { "@type": "Person", "name": "Ahsan Ilyas", "url": "https://github.com/ahsanilya-s" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Twinstance", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/" },
+        { "@type": "ListItem", "position": 2, "name": "Project ideas", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/" },
+        { "@type": "ListItem", "position": 3, "name": "What does this installer leave behind? A public list for each release", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/install-footprint.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="name" href="../">Twinstance</a>
+  <nav aria-label="Site">
+    <a href="../">Home</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../usage-limits.html">Usage limits</a>
+    <a href="../compare.html">Compare</a>
+    <a href="../notes/">Notes</a>
+    <a href="./" aria-current="true">Ideas</a>
+    <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page">
+<div class="head">
+<p class="crumb"><a href="./">Project ideas</a></p>
+<h1>What does this installer leave behind? A public list for each release</h1>
+<p>You install a program, try it and remove it. Services, tasks, keys and folders can stay behind, and no public list was found that says which programs clean up. Install and remove popular programs on a fresh Windows, compare, and publish what each version leaves.</p>
+</div>
+<aside class="facts">
+<dl>
+<dt>What you build</dt><dd>A public list of what popular programs leave on a PC after removal</dd>
+<dt>Kind</dt><dd>Data, developer tool</dd>
+<dt>Level</dt><dd>Final-year project</dd>
+<dt>Size</dt><dd>1 person, 2 to 3 months (a guess)</dd>
+<dt>You need</dt><dd>PowerShell or C#, a virtual machine or GitHub Actions</dd>
+<dt>Field</dt><dd>Windows, software quality</dd>
+<dt>Sources read</dt><dd>2 existing tools</dd>
+</dl>
+<nav aria-label="On this page">
+<ul>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#is-it-real">Is it real?</a></li>
+<li><a href="#what-exists">What exists</a></li>
+<li><a href="#first-version">First version</a></li>
+<li><a href="#questions-worth-answering">Questions worth answering</a></li>
+<li><a href="#hard-parts">Hard parts</a></li>
+<li><a href="#start-from-here">Start from here</a></li>
+<li><a href="#what-could-go-wrong">What could go wrong</a></li>
+</ul></nav>
+<p><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/ideas/install-footprint.md">Read or correct it on GitHub</a></p>
+</aside>
+<div class="text">
+<h2 id="the-problem">The problem</h2>
+<p>A program that does not install brings complaints on the first day. One that does not go away completely brings none, so its maker may never know. After five years and 80 programs a PC is full of things nobody can name.</p>
+<h2 id="is-it-real">Is it real?</h2>
+<p>No numbers were found, only stories. That is the reason to do it, and also the risk. Before you build anything, take three programs you know, install and remove each in a virtual machine, and compare. If nothing is left, this is not your project.</p>
+<h2 id="what-exists">What exists</h2>
+<p><a href="https://github.com/microsoft/AttackSurfaceAnalyzer">Attack Surface Analyzer</a> by Microsoft compares a PC before and after an installation. The engine is there. Missing is the public list over many programs and versions, and one number people understand. Uninstall tools for private use guess what belongs to a program; here it is measured.</p>
+<h2 id="first-version">First version</h2>
+<ol>
+<li>A list of 20 programs from the winget catalogue. Each is installed and removed without questions, on a fresh machine.</li>
+<li>Four pictures of the PC: before, after the installation, after the first start, after removal.</li>
+<li>Compare files, registry, services, scheduled tasks, firewall rules, programs that start with Windows.</li>
+<li>Take out the noise: what changes on a PC where nothing is installed. Run that ten times first.</li>
+<li>A page for each program: added, left behind, version, date. And how to repeat it.</li>
+</ol>
+<h2 id="questions-worth-answering">Questions worth answering</h2>
+<ul>
+<li>How many of 100 popular programs leave something that runs: a service, a task, an entry at start?</li>
+<li>Which kind of installer cleans up best?</li>
+<li>Does it get better or worse from version to version?</li>
+</ul>
+<h2 id="hard-parts">Hard parts</h2>
+<ul>
+<li>Windows itself changes all the time. Most of the work is in the noise.</li>
+<li>Some things stay on purpose: your documents, a shared library. Give the maker a place to explain.</li>
+<li>Be fair. Publish the method, let makers check it, correct mistakes with a date. Read the licence of each program before you automate it.</li>
+</ul>
+<h2 id="start-from-here">Start from here</h2>
+<ul>
+<li><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Core/Setup.cs">Setup.cs</a> installs and removes itself in about 100 lines. Use it as the first test, since you can see everything it does. <a href="../notes/one-file-installer.html">The note</a></li>
+<li><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/.github/workflows/ci.yml">ci.yml</a> runs on a fresh Windows for each change</li>
+</ul>
+<h2 id="what-could-go-wrong">What could go wrong</h2>
+<p>It becomes a list of shame. Write to the makers first, and let &quot;repaired in version 3.2&quot; be the best line on the page.</p>
+</div>
+</main>
+
+<footer>
+  <p>By <a rel="author" href="https://github.com/ahsanilya-s">Ahsan Ilyas</a>, software engineer, open to remote work: <a rel="me" href="https://ahsanilyas.me">ahsanilyas.me</a> &middot; <a rel="me" href="https://www.linkedin.com/in/sheikhahsanilyas">LinkedIn</a></p>
+  <p>MIT licence: use, change and publish it, also in your own project &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a mistake</a> &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> &middot; Page updated 31 December 2026</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

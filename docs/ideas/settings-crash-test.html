@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A crash test for settings files | Project idea</title>
+<meta name="description" content="Cars are driven into walls before they are sold. Programs keep your settings in a file, and what happens if the power goes while it is written? Build a bench that breaks the file on purpose, at every point, and says which programs lose data.">
+<link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/settings-crash-test.html">
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/settings-crash-test.md">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Twinstance">
+<meta property="og:title" content="A crash test for settings files">
+<meta property="og:description" content="Cars are driven into walls before they are sold. Programs keep your settings in a file, and what happens if the power goes while it is written? Build a bench that breaks the file on purpose, at every point, and says which programs lose data.">
+<meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/settings-crash-test.html">
+<meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-ideas.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Project ideas: the list of all titles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131a21" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/settings-crash-test.html",
+      "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/settings-crash-test.html",
+      "headline": "A crash test for settings files",
+      "description": "Cars are driven into walls before they are sold. Programs keep your settings in a file, and what happens if the power goes while it is written? Build a bench that breaks the file on purpose, at every point, and says which programs lose data.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-31",
+      "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
+      "author": { "@type": "Person", "name": "Ahsan Ilyas", "url": "https://github.com/ahsanilya-s" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Twinstance", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/" },
+        { "@type": "ListItem", "position": 2, "name": "Project ideas", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/" },
+        { "@type": "ListItem", "position": 3, "name": "A crash test for settings files", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/settings-crash-test.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="name" href="../">Twinstance</a>
+  <nav aria-label="Site">
+    <a href="../">Home</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../usage-limits.html">Usage limits</a>
+    <a href="../compare.html">Compare</a>
+    <a href="../notes/">Notes</a>
+    <a href="./" aria-current="true">Ideas</a>
+    <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page">
+<div class="head">
+<p class="crumb"><a href="./">Project ideas</a></p>
+<h1>A crash test for settings files</h1>
+<p>Cars are driven into walls before they are sold. Programs keep your settings in a file, and what happens if the power goes while it is written? Build a bench that breaks the file on purpose, at every point, and says which programs lose data.</p>
+</div>
+<aside class="facts">
+<dl>
+<dt>What you build</dt><dd>A bench that breaks settings files at every point, and a table of who loses data</dd>
+<dt>Kind</dt><dd>Developer tool, measurement</dd>
+<dt>Level</dt><dd>Final-year project</dd>
+<dt>Size</dt><dd>1 or 2 people, 3 to 4 months (a guess)</dd>
+<dt>You need</dt><dd>C#, C++, Rust or Python, Windows</dd>
+<dt>Field</dt><dd>Software quality, file systems</dd>
+<dt>Sources read</dt><dd>1 study, 3 reports</dd>
+</dl>
+<nav aria-label="On this page">
+<ul>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#is-it-real">Is it real?</a></li>
+<li><a href="#what-exists">What exists</a></li>
+<li><a href="#first-version">First version</a></li>
+<li><a href="#questions-worth-answering">Questions worth answering</a></li>
+<li><a href="#hard-parts">Hard parts</a></li>
+<li><a href="#start-from-here">Start from here</a></li>
+<li><a href="#what-could-go-wrong">What could go wrong</a></li>
+</ul></nav>
+<p><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/ideas/settings-crash-test.md">Read or correct it on GitHub</a></p>
+</aside>
+<div class="text">
+<h2 id="the-problem">The problem</h2>
+<p>A settings file is written with one line of code. In between, there is a moment in which the old text is gone and the new one is not there. It is short, but with enough users somebody meets it.</p>
+<h2 id="is-it-real">Is it real?</h2>
+<ul>
+<li><a href="https://bugs.launchpad.net/calibre/+bug/1964123">calibre</a> lost its settings when the power went (2022, repaired the next day).</li>
+<li><a href="https://community.notepad-plus-plus.org/topic/25011">Notepad++</a> lost settings and shortcuts in the same way (2023).</li>
+<li>A <a href="https://mustafa.net/2026/12/01/unexpected-end-of-json-input-empty-file-power-cut/">home server</a> found an empty file and restarted 43,522 times (2026).</li>
+<li>Researchers tested <a href="https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai">11 well-known programs</a> on Linux in 2014 and found 60 such faults.</li>
+</ul>
+<h2 id="what-exists">What exists</h2>
+<p>The researchers' tools, ALICE and BOB, are for Linux and for people who know file systems. No tool was found for Windows desktop programs that a maintainer can run in an hour.</p>
+<h2 id="first-version">First version</h2>
+<ol>
+<li>Watch a program save its settings, and write down the steps: open, empty, write, rename. Process Monitor shows them; the first version may use its export.</li>
+<li>Make every state in which a crash could leave the folder: after each step, with half of the text, with the right length but zeros.</li>
+<li>For each state: start the program and look. Does it start? Are the settings there, or the ones before, or none? Does it say anything?</li>
+<li>Two more states that are not crashes: the file is <b>held</b> by another program for three seconds, and it is <b>read-only</b>.</li>
+<li>A table for each program: state, what happened, how bad.</li>
+</ol>
+<h2 id="questions-worth-answering">Questions worth answering</h2>
+<ul>
+<li>Of 20 well-known open-source desktop programs, how many lose settings in at least one state? How many say so?</li>
+<li>Which of the three habits is missing most: write beside and swap, onto the disk first, &quot;cannot read&quot; is not &quot;empty&quot;?</li>
+<li>Do the makers repair it when they get a report with a way to repeat it? Send them, and count.</li>
+</ul>
+<h2 id="hard-parts">Hard parts</h2>
+<ul>
+<li>Not every state that you can imagine can happen on NTFS. Read what Windows promises and mark what is only your guess.</li>
+<li>Programs that start with a window need a sign that they are ready.</li>
+<li>Tell the makers first, publish later. A list of names without a report to them helps nobody.</li>
+</ul>
+<h2 id="start-from-here">Start from here</h2>
+<ul>
+<li><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/samples/SafeFile.cs">SafeFile.cs</a> does it right and has checks for half-written, damaged and held files. <a href="../notes/settings-file.html">The reasons</a></li>
+<li>This repository had two of these faults itself: a held file counted as empty, and the text was not on the disk before the swap. Both are in its history, with the repair</li>
+</ul>
+<h2 id="what-could-go-wrong">What could go wrong</h2>
+<p>You only test programs you can start by script. That is fine: say how you chose them.</p>
+</div>
+</main>
+
+<footer>
+  <p>By <a rel="author" href="https://github.com/ahsanilya-s">Ahsan Ilyas</a>, software engineer, open to remote work: <a rel="me" href="https://ahsanilyas.me">ahsanilyas.me</a> &middot; <a rel="me" href="https://www.linkedin.com/in/sheikhahsanilyas">LinkedIn</a></p>
+  <p>MIT licence: use, change and publish it, also in your own project &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a mistake</a> &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> &middot; Page updated 31 December 2026</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

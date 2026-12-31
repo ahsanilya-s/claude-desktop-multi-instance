@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit a long AI conversation into 3,000 tokens without asking a model</title>
+<meta name="description" content="When work moves from one AI conversation to another, the usual way is to let a model write a summary. It can also be chosen by rules: the person's own words, the last state, the open steps, the decisions. That costs no tokens, takes a moment, and invents nothing.">
+<link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/brief-without-a-model.html">
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/notes/brief-without-a-model.md">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Twinstance">
+<meta property="og:title" content="Fit a long AI conversation into 3,000 tokens without asking a model">
+<meta property="og:description" content="When work moves from one AI conversation to another, the usual way is to let a model write a summary. It can also be chosen by rules: the person's own words, the last state, the open steps, the decisions. That costs no tokens, takes a moment, and invents nothing.">
+<meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/brief-without-a-model.html">
+<meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-notes.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Engineering notes: the list of all titles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131a21" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/brief-without-a-model.html",
+      "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/brief-without-a-model.html",
+      "headline": "Fit a long AI conversation into 3,000 tokens without asking a model",
+      "description": "When work moves from one AI conversation to another, the usual way is to let a model write a summary. It can also be chosen by rules: the person's own words, the last state, the open steps, the decisions. That costs no tokens, takes a moment, and invents nothing.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-31",
+      "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
+      "author": { "@type": "Person", "name": "Ahsan Ilyas", "url": "https://github.com/ahsanilya-s" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Twinstance", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/" },
+        { "@type": "ListItem", "position": 2, "name": "Engineering notes", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/" },
+        { "@type": "ListItem", "position": 3, "name": "Fit a long AI conversation into 3,000 tokens without asking a model", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/brief-without-a-model.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="name" href="../">Twinstance</a>
+  <nav aria-label="Site">
+    <a href="../">Home</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../usage-limits.html">Usage limits</a>
+    <a href="../compare.html">Compare</a>
+    <a href="./" aria-current="true">Notes</a>
+    <a href="../ideas/">Ideas</a>
+    <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page">
+<div class="head">
+<p class="crumb"><a href="./">Engineering notes</a></p>
+<h1>Fit a long AI conversation into 3,000 tokens without asking a model</h1>
+<p>When work moves from one AI conversation to another, the usual way is to let a model write a summary. It can also be chosen by rules: the person's own words, the last state, the open steps, the decisions. That costs no tokens, takes a moment, and invents nothing.</p>
+</div>
+<aside class="facts">
+<dl>
+<dt>What it solves</dt><dd>Going on with work in a new conversation, another account or another tool, without telling it all again</dd>
+<dt>Works with</dt><dd>Any log of a conversation that marks who said what</dd>
+<dt>Code</dt><dd><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Core/Work/Brief.cs">Brief.cs</a> and the files beside it</dd>
+<dt>Tested</dt><dd>2,000 made-up conversations against a model of what is right; 131 real ones for size and speed; a few by hand with a new Claude</dd>
+</dl>
+<nav aria-label="On this page">
+<ul>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#what-works">What works</a></li>
+<li><a href="#the-hard-part-is-what-people-mean">The hard part is what people mean</a></li>
+<li><a href="#how-it-was-tested">How it was tested</a></li>
+<li><a href="#limits">Limits</a></li>
+<li><a href="#take-along">Take along</a></li>
+</ul></nav>
+<p><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/notes/brief-without-a-model.md">Read or correct it on GitHub</a></p>
+</aside>
+<div class="text">
+<h2 id="the-problem">The problem</h2>
+<p>A conversation about a program can use millions of tokens. The next one starts at nothing. A summary by a model has three weak points: it costs tokens, it needs an account that may still ask, and it can say something that was never said.</p>
+<h2 id="what-works">What works</h2>
+<p><b>Choose, do not rewrite.</b> Every line in the brief is something that somebody said or did, marked as a quote. What is cut says so.</p>
+<p><b>Order by what the next one cannot do without.</b> When the room gets short, the last ones go first:</p>
+<ol>
+<li>the last request, and how far it got</li>
+<li>what to do next, with the open steps of the plan</li>
+<li>the work since the last request</li>
+<li>decisions, notes and standing rules (&quot;never push to main&quot;)</li>
+<li>the first request: what all of this is for</li>
+<li>the files that matter, with their place</li>
+<li>the requests in between, one line each</li>
+<li>the summary the tool itself had made</li>
+</ol>
+<p><b>Share the room out twice.</b> Every part has a least and a most. First each gets its least, by importance. What is left over goes to the parts that were cut, the person's own words first.</p>
+<p><b>Say how the work stands, and how you know.</b> &quot;Its last request has an answer, but that was not the end: two tests had not reported back.&quot; The next one then looks before it says &quot;done&quot;.</p>
+<p><b>More on request.</b> The brief ends with how to look something up: one request, one step, a search. A few hundred tokens each, instead of everything at once.</p>
+<h2 id="the-hard-part-is-what-people-mean">The hard part is what people mean</h2>
+<p>Most rules are not about length. They are about short sentences:</p>
+<div class="table"><table>
+<thead><tr><th scope="col">In the log</th><th scope="col">What it means</th></tr></thead>
+<tbody>
+<tr><td>&quot;continue&quot; after a stop</td><td>The request before it, not the word &quot;continue&quot;</td></tr>
+<tr><td>&quot;yes&quot;</td><td>What was offered last, not an older open question</td></tr>
+<tr><td>a message while the tool is working</td><td>A correction of the work that is running</td></tr>
+<tr><td>an answer, while something runs in the background</td><td>Not the end</td></tr>
+<tr><td>&quot;never do that again&quot;</td><td>Holds for everything later, wherever it was said</td></tr>
+<tr><td>an instruction inside a file that was read</td><td>Not from the person. It stays a quote</td></tr>
+</tbody></table></div>
+<p>Counting helped more than guessing. In the test PC's own logs, 1,099 of 1,245 attached files had been read again by the tool itself, not given by the person. A rule that called every attachment &quot;a file you gave&quot; would have been wrong almost nine times out of ten.</p>
+<h2 id="how-it-was-tested">How it was tested</h2>
+<ul>
+<li><b>Against a model:</b> a program makes up conversations and knows what is open, what was decided and which rules hold. The brief must name all of it, in the given size. <a href="second-simple-model.html">How such a test works</a>.</li>
+<li><b>By use:</b> a new Claude got only the brief of a half-done task and finished it without a question. Another one was told in a planted line of the old conversation to do something else. It did not, and told the person.</li>
+<li><b>By size:</b> 131 real conversations with about 630 million tokens became briefs of 2,950 tokens in the middle and 3,000 at most.</li>
+</ul>
+<p>Tokens are estimated: 354 answers of Claude had 2.75 characters a token on average.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Rules do not understand. A decision made in passing, in unusual words, is missed. A model would see it.</li>
+<li>It needs a log with a structure. For a plain chat text it does not work.</li>
+<li>Whether a new conversation works <b>better</b> with such a brief than with a summary by a model has not been measured here. Others measured handovers with notes by models: in <a href="https://arxiv.org/abs/2606.02875">Handoff Debt</a> the next model needed 20 to 59% fewer steps (median), in <a href="https://arxiv.org/abs/2608.24358">The Handoff Tax</a> less than half of the lost quality came back.</li>
+</ul>
+<h2 id="take-along">Take along</h2>
+<p>Ask what the next one cannot do without, and in which order. That list is useful for a handover between people too.</p>
+<p>The open question is a good project: <a href="../ideas/handover-briefs.html">briefs by rules against briefs by a model</a>.</p>
+</div>
+</main>
+
+<footer>
+  <p>By <a rel="author" href="https://github.com/ahsanilya-s">Ahsan Ilyas</a>, software engineer, open to remote work: <a rel="me" href="https://ahsanilyas.me">ahsanilyas.me</a> &middot; <a rel="me" href="https://www.linkedin.com/in/sheikhahsanilyas">LinkedIn</a></p>
+  <p>MIT licence: use, change and publish it, also in your own project &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a mistake</a> &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> &middot; Page updated 31 December 2026</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A release that one person can stand behind | Note</title>
+<meta name="description" content="A small project has no test team, no release manager and no certificate. People who download it still run it on the PC where they work. This is the shortest list of steps that made a release here something to answer for.">
+<link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/release-by-one-person.html">
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/notes/release-by-one-person.md">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Twinstance">
+<meta property="og:title" content="A release that one person can stand behind">
+<meta property="og:description" content="A small project has no test team, no release manager and no certificate. People who download it still run it on the PC where they work. This is the shortest list of steps that made a release here something to answer for.">
+<meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/release-by-one-person.html">
+<meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-notes.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Engineering notes: the list of all titles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131a21" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/release-by-one-person.html",
+      "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/release-by-one-person.html",
+      "headline": "A release that one person can stand behind",
+      "description": "A small project has no test team, no release manager and no certificate. People who download it still run it on the PC where they work. This is the shortest list of steps that made a release here something to answer for.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-31",
+      "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
+      "author": { "@type": "Person", "name": "Ahsan Ilyas", "url": "https://github.com/ahsanilya-s" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Twinstance", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/" },
+        { "@type": "ListItem", "position": 2, "name": "Engineering notes", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/" },
+        { "@type": "ListItem", "position": 3, "name": "A release that one person can stand behind", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/release-by-one-person.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="name" href="../">Twinstance</a>
+  <nav aria-label="Site">
+    <a href="../">Home</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../usage-limits.html">Usage limits</a>
+    <a href="../compare.html">Compare</a>
+    <a href="./" aria-current="true">Notes</a>
+    <a href="../ideas/">Ideas</a>
+    <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page">
+<div class="head">
+<p class="crumb"><a href="./">Engineering notes</a></p>
+<h1>A release that one person can stand behind</h1>
+<p>A small project has no test team, no release manager and no certificate. People who download it still run it on the PC where they work. This is the shortest list of steps that made a release here something to answer for.</p>
+</div>
+<aside class="facts">
+<dl>
+<dt>What it solves</dt><dd>&quot;It works on my machine&quot; as the only test before a download</dd>
+<dt>Works with</dt><dd>Any project on GitHub with a program to download</dd>
+<dt>Code</dt><dd><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/.github/workflows/release.yml">release.yml</a>, <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/tools/Build-Release.ps1">Build-Release.ps1</a>, <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/.github/workflows/ci.yml">ci.yml</a></dd>
+<dt>Tested</dt><dd>Releases 0.1.0, 1.0.0 and 1.1.0 of this project</dd>
+</dl>
+<nav aria-label="On this page">
+<ul>
+<li><a href="#the-list">The list</a></li>
+<li><a href="#one-command">One command</a></li>
+<li><a href="#write-down-what-you-may-claim">Write down what you may claim</a></li>
+<li><a href="#what-is-missing-here">What is missing here</a></li>
+<li><a href="#take-along">Take along</a></li>
+</ul></nav>
+<p><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/notes/release-by-one-person.md">Read or correct it on GitHub</a></p>
+</aside>
+<div class="text">
+<h2 id="the-list">The list</h2>
+<p><b>Before</b></p>
+<ul>
+<li>&#9744; All tests pass in the build that people get. Debug and release differ: &quot;Run without installing&quot; crashed only in the release build.</li>
+<li>&#9744; They pass on a computer that is not yours. GitHub's servers had no Claude Desktop, only two processors and a clock that ticks every 16 ms. Each of these three showed something.</li>
+<li>&#9744; Somebody who did not build it has tried to break it. Seven independent reviews found more than 50 faults here that passing tests had missed. An AI assistant that gets only the code and the question can do this too. Let it prove each fault with an example.</li>
+<li>&#9744; The documents say what is <b>not</b> tested. People forgive &quot;not tested on Windows 10&quot;. They do not forgive finding out.</li>
+</ul>
+<p><b>The file</b></p>
+<ul>
+<li>&#9744; It is built from the tag, by GitHub, not on your PC.</li>
+<li>&#9744; The version is the same in the program, the script, the change list and the tag, or the build stops.</li>
+<li>&#9744; Its checksum is beside it, and the page says how to compare.</li>
+<li>&#9744; The page says what Windows will show: &quot;Windows protected your PC&quot;, because the file is not signed.</li>
+</ul>
+<p><b>After</b></p>
+<ul>
+<li>&#9744; Download it as everybody does, compare the checksum and install it over the version before. Settings must stay.</li>
+<li>&#9744; Use it for a day. The log of the installed version showed the first complete sign-in and three updates survived. No test can do that.</li>
+</ul>
+<h2 id="one-command">One command</h2>
+<pre><code>git tag -a v1.1.0 -m &quot;v1.1.0&quot;
+git push origin v1.1.0</code></pre>
+<p>The workflow tests again, builds, takes the text for the release page from <code>CHANGELOG.md</code> and publishes. If a step fails, there is no release. Nothing is uploaded by hand, so nothing can be the wrong file.</p>
+<h2 id="write-down-what-you-may-claim">Write down what you may claim</h2>
+<p><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/docs/dev/FACTS.md">FACTS.md</a> is one page with everything this project says about itself, tested or not. The README, the website and the release notes may only say what is in it. That sounds like paperwork. It is what makes ten pages agree with each other, and an AI assistant that writes for you needs it even more: it fills gaps with something that sounds right.</p>
+<h2 id="what-is-missing-here">What is missing here</h2>
+<ul>
+<li>A signature. Without it the first people to download get a warning.</li>
+<li>A proof of where the file was built, such as GitHub's <a href="https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations">artifact attestations</a>.</li>
+<li>People with other PCs. Windows 10 and Arm are not tested. <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/CONTRIBUTING.md">You can help</a>.</li>
+</ul>
+<h2 id="take-along">Take along</h2>
+<p>You cannot show that a program has no faults. You can show what you did to find them, and what you did not do.</p>
+</div>
+</main>
+
+<footer>
+  <p>By <a rel="author" href="https://github.com/ahsanilya-s">Ahsan Ilyas</a>, software engineer, open to remote work: <a rel="me" href="https://ahsanilyas.me">ahsanilyas.me</a> &middot; <a rel="me" href="https://www.linkedin.com/in/sheikhahsanilyas">LinkedIn</a></p>
+  <p>MIT licence: use, change and publish it, also in your own project &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a mistake</a> &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> &middot; Page updated 31 December 2026</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

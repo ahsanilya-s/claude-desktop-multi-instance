@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Give another program's window its own taskbar button | Note</title>
+<meta name="description" content="Windows groups taskbar buttons by an ID, and a program can set that ID on the windows of another program. A second copy of an app then has its own button, icon and pin, without any change to the app.">
+<link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/taskbar-button.html">
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/notes/taskbar-button.md">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Twinstance">
+<meta property="og:title" content="Give another program's window its own taskbar button">
+<meta property="og:description" content="Windows groups taskbar buttons by an ID, and a program can set that ID on the windows of another program. A second copy of an app then has its own button, icon and pin, without any change to the app.">
+<meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/taskbar-button.html">
+<meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-notes.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Engineering notes: the list of all titles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131a21" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/taskbar-button.html",
+      "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/taskbar-button.html",
+      "headline": "Give another program's window its own taskbar button",
+      "description": "Windows groups taskbar buttons by an ID, and a program can set that ID on the windows of another program. A second copy of an app then has its own button, icon and pin, without any change to the app.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-31",
+      "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
+      "author": { "@type": "Person", "name": "Ahsan Ilyas", "url": "https://github.com/ahsanilya-s" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Twinstance", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/" },
+        { "@type": "ListItem", "position": 2, "name": "Engineering notes", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/" },
+        { "@type": "ListItem", "position": 3, "name": "Give another program's window its own taskbar button", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/taskbar-button.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="name" href="../">Twinstance</a>
+  <nav aria-label="Site">
+    <a href="../">Home</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../usage-limits.html">Usage limits</a>
+    <a href="../compare.html">Compare</a>
+    <a href="./" aria-current="true">Notes</a>
+    <a href="../ideas/">Ideas</a>
+    <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page">
+<div class="head">
+<p class="crumb"><a href="./">Engineering notes</a></p>
+<h1>Give another program's window its own taskbar button</h1>
+<p>Windows groups taskbar buttons by an ID, and a program can set that ID on the windows of another program. A second copy of an app then has its own button, icon and pin, without any change to the app.</p>
+</div>
+<aside class="facts">
+<dl>
+<dt>What it solves</dt><dd>Two copies of an app share one taskbar button, and the pin of the second never lights up</dd>
+<dt>Works with</dt><dd>Windows 7 and later, any language that can call COM</dd>
+<dt>Code</dt><dd><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/samples/TaskbarButton.cs">TaskbarButton.cs</a></dd>
+<dt>Tested</dt><dd>Windows 11 build 26300: between two processes of the same user, and with Claude Desktop (Electron, packaged)</dd>
+</dl>
+<nav aria-label="On this page">
+<ul>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#what-does-not-work">What does not work</a></li>
+<li><a href="#what-works">What works</a></li>
+<li><a href="#details-that-cost-time">Details that cost time</a></li>
+<li><a href="#limits">Limits</a></li>
+<li><a href="#take-along">Take along</a></li>
+</ul></nav>
+<p><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/notes/taskbar-button.md">Read or correct it on GitHub</a></p>
+</aside>
+<div class="text">
+<h2 id="the-problem">The problem</h2>
+<p>You start an app twice, each time with its own data. Both windows sit under one taskbar button. You pin a shortcut for the second one, but its window opens under the first icon again and the pin stays dark.</p>
+<p>Windows does not look at the shortcut, the icon or the title. It looks at the <b>application ID</b> (AppUserModelID) of the window. A packaged app has one ID for all its windows. If an app sets none, Windows makes one up, and <a href="https://learn.microsoft.com/en-us/windows/win32/shell/appids">programs cannot read it</a>.</p>
+<h2 id="what-does-not-work">What does not work</h2>
+<ul>
+<li><b>Another name or icon for the shortcut.</b> That changes the pin, not the window.</li>
+<li><b><code>SetCurrentProcessExplicitAppUserModelID</code>.</b> It sets the ID of the process that calls it, not of another one.</li>
+<li><b>Changing the app's files.</b> The next update undoes it, and the app is no longer the one its maker signed.</li>
+</ul>
+<h2 id="what-works">What works</h2>
+<p>An ID on a window <a href="https://learn.microsoft.com/en-us/windows/win32/shell/appids">counts more than the ID of its process</a>. <code>SHGetPropertyStoreForWindow</code> gives access to it, also for windows of other processes of the same user. The documentation does not say so; it was measured.</p>
+<pre><code>var iid = typeof(IPropertyStore).GUID;
+SHGetPropertyStoreForWindow(window, ref iid, out var store);
+Set(store, 2, &quot;\&quot;C:\\Tools\\my.exe\&quot; open second&quot;);  // RelaunchCommand: what a pin starts
+Set(store, 4, &quot;App - Work&quot;);                          // RelaunchDisplayNameResource
+Set(store, 3, @&quot;C:\Tools\second.ico,0&quot;);              // RelaunchIconResource
+Set(store, 5, &quot;Company.App.Second&quot;);                  // ID</code></pre>
+<p>The numbers are property IDs of the format <code>9F4C2855-9F79-4B39-A8D0-E1D42DE1D5F3</code>. The sample has the whole code, about 100 lines.</p>
+<p><b>The shortcut needs the same ID.</b> Set property 5 on the <code>.lnk</code> file too, through the same <code>IPropertyStore</code>, then <code>Commit</code> and save. Now the pin and the window belong together.</p>
+<h2 id="details-that-cost-time">Details that cost time</h2>
+<ul>
+<li><b>Command and name count only together.</b> If one of them is missing, <a href="https://learn.microsoft.com/en-us/windows/win32/properties/props-system-appusermodel-relaunchcommand">neither is used</a>, and a pin starts the first copy.</li>
+<li><b>Set the ID last.</b> Then everything else is there when the button changes.</li>
+<li><b>Windows come late.</b> An app may open its window seconds after it starts, and more later. Listen with <code>SetWinEventHook</code> for <code>EVENT_OBJECT_SHOW</code> and <code>EVENT_OBJECT_NAMECHANGE</code> of that process. The hook needs a thread with a message loop, and its delegate has to be kept in a field, or it is collected while Windows still calls it.</li>
+<li><b>Not every window is one.</b> Electron makes hidden helper windows. Take the visible ones with a title and the class <code>Chrome_WidgetWin_1</code>.</li>
+<li><b>The picture on the button is the window's own icon.</b> Send it <code>WM_SETICON</code>. The icon belongs to your process and is gone when that ends, so send an empty one before you leave: the app's own icon comes back.</li>
+<li><b>Use <code>SendMessageTimeout</code>.</b> A plain <code>SendMessage</code> waits for ever if the other app hangs.</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Something has to set the ID on every new window, so a small program must keep running.</li>
+<li>The documentation wants the properties removed before a window closes, or their memory is not given back. For a window of another program you do not know when that is.</li>
+<li>Not tested: windows of a program that runs as administrator.</li>
+</ul>
+<h2 id="take-along">Take along</h2>
+<p>Find out what the system looks at before you change what the person sees. A shortcut with its own name and icon did not help, because neither is what Windows compares.</p>
+<p>In Twinstance: <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Core/WindowIdentity.cs">WindowIdentity.cs</a>, <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Core/Shortcuts.cs">Shortcuts.cs</a>.</p>
+</div>
+</main>
+
+<footer>
+  <p>By <a rel="author" href="https://github.com/ahsanilya-s">Ahsan Ilyas</a>, software engineer, open to remote work: <a rel="me" href="https://ahsanilyas.me">ahsanilyas.me</a> &middot; <a rel="me" href="https://www.linkedin.com/in/sheikhahsanilyas">LinkedIn</a></p>
+  <p>MIT licence: use, change and publish it, also in your own project &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a mistake</a> &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> &middot; Page updated 31 December 2026</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

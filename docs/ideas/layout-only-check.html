@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A check that says &quot;this change is layout only&quot; | Project idea</title>
+<meta name="description" content="Large changes that only move or wrap code hide the one line that matters. A check in the pull request could say: these 40 files are the same program as before, and here are the three places that are not.">
+<link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/layout-only-check.html">
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/layout-only-check.md">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Twinstance">
+<meta property="og:title" content="A check that says &quot;this change is layout only&quot;">
+<meta property="og:description" content="Large changes that only move or wrap code hide the one line that matters. A check in the pull request could say: these 40 files are the same program as before, and here are the three places that are not.">
+<meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/layout-only-check.html">
+<meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-ideas.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Project ideas: the list of all titles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131a21" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/layout-only-check.html",
+      "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/layout-only-check.html",
+      "headline": "A check that says \"this change is layout only\"",
+      "description": "Large changes that only move or wrap code hide the one line that matters. A check in the pull request could say: these 40 files are the same program as before, and here are the three places that are not.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-31",
+      "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
+      "author": { "@type": "Person", "name": "Ahsan Ilyas", "url": "https://github.com/ahsanilya-s" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Twinstance", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/" },
+        { "@type": "ListItem", "position": 2, "name": "Project ideas", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/" },
+        { "@type": "ListItem", "position": 3, "name": "A check that says \"this change is layout only\"", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/layout-only-check.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="name" href="../">Twinstance</a>
+  <nav aria-label="Site">
+    <a href="../">Home</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../usage-limits.html">Usage limits</a>
+    <a href="../compare.html">Compare</a>
+    <a href="../notes/">Notes</a>
+    <a href="./" aria-current="true">Ideas</a>
+    <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page">
+<div class="head">
+<p class="crumb"><a href="./">Project ideas</a></p>
+<h1>A check that says &quot;this change is layout only&quot;</h1>
+<p>Large changes that only move or wrap code hide the one line that matters. A check in the pull request could say: these 40 files are the same program as before, and here are the three places that are not.</p>
+</div>
+<aside class="facts">
+<dl>
+<dt>What you build</dt><dd>A pull request check that says what is only moved or wrapped, and shows the rest</dd>
+<dt>Kind</dt><dd>Developer tool</dd>
+<dt>Level</dt><dd>Final-year project</dd>
+<dt>Size</dt><dd>1 person, 3 months for one language (a guess)</dd>
+<dt>You need</dt><dd>The parser of one language: Roslyn, TypeScript or tree-sitter</dd>
+<dt>Field</dt><dd>Code review, compilers</dd>
+<dt>Sources read</dt><dd>1 study, 3 existing tools</dd>
+</dl>
+<nav aria-label="On this page">
+<ul>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#is-it-real">Is it real?</a></li>
+<li><a href="#what-exists">What exists</a></li>
+<li><a href="#first-version">First version</a></li>
+<li><a href="#questions-worth-answering">Questions worth answering</a></li>
+<li><a href="#hard-parts">Hard parts</a></li>
+<li><a href="#start-from-here">Start from here</a></li>
+<li><a href="#what-could-go-wrong">What could go wrong</a></li>
+</ul></nav>
+<p><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/ideas/layout-only-check.md">Read or correct it on GitHub</a></p>
+</aside>
+<div class="text">
+<h2 id="the-problem">The problem</h2>
+<p>An assistant or a formatter changes 3,000 lines. The reviewer sees red and green everywhere, scrolls, and approves. Whether a condition was turned round in line 2,117 is not found out.</p>
+<h2 id="is-it-real">Is it real?</h2>
+<p>Kawrykow and Robillard looked at more than 24,000 change sets of seven long-lived open-source systems: up to <a href="https://2011.icse-conferences.org/content/non-essential-changes-version-histories.html">15.5% of a system's method updates</a> were only non-essential differences. That was in 2011, before assistants could rewrite a file in seconds. A count from today is missing.</p>
+<h2 id="what-exists">What exists</h2>
+<ul>
+<li><a href="https://github.com/psf/black">Black</a> compares the syntax tree of the files it formats itself. It does not judge other changes.</li>
+<li><a href="https://github.com/Wilfred/difftastic">difftastic</a> shows a diff by syntax. It leaves the judgement to you.</li>
+<li><a href="https://github.com/diffkemp/diffkemp">diffkemp</a> looks for differences in meaning between two versions of the Linux kernel.</li>
+</ul>
+<p>In between there is room for something modest: no proof about behaviour, only &quot;the same program text, differently written&quot;.</p>
+<h2 id="first-version">First version</h2>
+<ol>
+<li>Take both versions of a file and read them with the language's own parser. Leave out spaces.</li>
+<li>Take every member (function, method, class) as one item. Match them by name and content, also across files, so that moving is seen as moving.</li>
+<li>Say for each: the same, moved, changed. Texts that were cut into pieces are joined before comparing.</li>
+<li>Handle comments on their own: the same text at another member is worth a line, since people read them and compilers do not.</li>
+<li>Write the result into the pull request: &quot;1,208 of 1,211 members are the same. Look at these three.&quot;</li>
+</ol>
+<h2 id="questions-worth-answering">Questions worth answering</h2>
+<ul>
+<li>In the last 1,000 merged pull requests of a well-known project, how many lines are layout only? How many mix layout with a real change?</li>
+<li>Do reviewers find a hidden change more often if the check has removed the rest? Hide one in ten large changes and measure with students.</li>
+<li>Which harmless differences come up most: order of imports, a new pair of brackets, a local name? Each is a decision: safe or not?</li>
+</ul>
+<h2 id="hard-parts">Hard parts</h2>
+<ul>
+<li>&quot;The same&quot; needs a definition for each language. In Python the space at the start of a line is part of the program.</li>
+<li>Order matters sometimes: the order of static fields in C# decides when they are set.</li>
+<li>A tool like this must never be wrong to the safe side. One &quot;the same&quot; that is not true, and nobody uses it again.</li>
+</ul>
+<h2 id="start-from-here">Start from here</h2>
+<ul>
+<li><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/samples/Test-SameProgram.ps1">Test-SameProgram.ps1</a> compares two builds byte for byte, <a href="../notes/reformat-without-changing.html">with the reasons</a></li>
+<li>The history of this repository is a test case with a known answer: <code>c808807</code> is layout only, <code>7b658d2</code> moves members and changes none</li>
+</ul>
+<h2 id="what-could-go-wrong">What could go wrong</h2>
+<p>Large languages have large grammars. One language done well is a result; five done halfway are not.</p>
+</div>
+</main>
+
+<footer>
+  <p>By <a rel="author" href="https://github.com/ahsanilya-s">Ahsan Ilyas</a>, software engineer, open to remote work: <a rel="me" href="https://ahsanilyas.me">ahsanilyas.me</a> &middot; <a rel="me" href="https://www.linkedin.com/in/sheikhahsanilyas">LinkedIn</a></p>
+  <p>MIT licence: use, change and publish it, also in your own project &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a mistake</a> &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> &middot; Page updated 31 December 2026</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A statement on AI use, made from your own logs | Project idea</title>
+<meta name="description" content="Universities such as Warwick and Limerick ask students to say how they used AI tools. A statement from memory leaves things out. A small program could make a first draft from the logs that these tools already keep on the PC, with the dates, the prompts and the files, for the student to correct.">
+<link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/ai-use-statement.html">
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/ai-use-statement.md">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Twinstance">
+<meta property="og:title" content="A statement on AI use, made from your own logs">
+<meta property="og:description" content="Universities such as Warwick and Limerick ask students to say how they used AI tools. A statement from memory leaves things out. A small program could make a first draft from the logs that these tools already keep on the PC, with the dates, the prompts and the files, for the student to correct.">
+<meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/ai-use-statement.html">
+<meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-ideas.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Project ideas: the list of all titles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131a21" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/ai-use-statement.html",
+      "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/ai-use-statement.html",
+      "headline": "A statement on AI use, made from your own logs",
+      "description": "Universities such as Warwick and Limerick ask students to say how they used AI tools. A statement from memory leaves things out. A small program could make a first draft from the logs that these tools already keep on the PC, with the dates, the prompts and the files, for the student to correct.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-31",
+      "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
+      "author": { "@type": "Person", "name": "Ahsan Ilyas", "url": "https://github.com/ahsanilya-s" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Twinstance", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/" },
+        { "@type": "ListItem", "position": 2, "name": "Project ideas", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/" },
+        { "@type": "ListItem", "position": 3, "name": "A statement on AI use, made from your own logs", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/ai-use-statement.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="name" href="../">Twinstance</a>
+  <nav aria-label="Site">
+    <a href="../">Home</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../usage-limits.html">Usage limits</a>
+    <a href="../compare.html">Compare</a>
+    <a href="../notes/">Notes</a>
+    <a href="./" aria-current="true">Ideas</a>
+    <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page">
+<div class="head">
+<p class="crumb"><a href="./">Project ideas</a></p>
+<h1>A statement on AI use, made from your own logs</h1>
+<p>Universities such as Warwick and Limerick ask students to say how they used AI tools. A statement from memory leaves things out. A small program could make a first draft from the logs that these tools already keep on the PC, with the dates, the prompts and the files, for the student to correct.</p>
+</div>
+<aside class="facts">
+<dl>
+<dt>What you build</dt><dd>A first draft of the statement, made from the logs on the PC, for the student to correct</dd>
+<dt>Kind</dt><dd>Tool for people</dd>
+<dt>Level</dt><dd>Final-year project</dd>
+<dt>Size</dt><dd>1 or 2 people, about 3 months (a guess)</dd>
+<dt>You need</dt><dd>Any language that reads JSON and text files</dd>
+<dt>Field</dt><dd>Education, AI tools</dd>
+<dt>Sources read</dt><dd>3 universities, 4 existing tools</dd>
+</dl>
+<nav aria-label="On this page">
+<ul>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#is-it-real">Is it real?</a></li>
+<li><a href="#what-exists">What exists</a></li>
+<li><a href="#first-version">First version</a></li>
+<li><a href="#questions-worth-answering">Questions worth answering</a></li>
+<li><a href="#hard-parts">Hard parts</a></li>
+<li><a href="#start-from-here">Start from here</a></li>
+<li><a href="#what-could-go-wrong">What could go wrong</a></li>
+</ul></nav>
+<p><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/ideas/ai-use-statement.md">Read or correct it on GitHub</a></p>
+</aside>
+<div class="text">
+<h2 id="the-problem">The problem</h2>
+<p>A student works for six months with one or several AI tools. At the end a form asks: which tool, which version, what for, which prompts? After six months few people remember.</p>
+<h2 id="is-it-real">Is it real?</h2>
+<ul>
+<li>Warwick, revised on 29 November 2026: &quot;Every submission carries a declaration.&quot; It also tells students to <a href="https://warwick.ac.uk/fac/cross_fac/education-academy/teaching-practice/assessment/declarations/">keep records of their use</a>.</li>
+<li>A Cambridge school's form asks for the tool with name and version, and for <a href="https://www.cshss.cam.ac.uk/education/generative-artificial-intelligence-ai-and-scholarship/template-declaration-use-generative">the prompts</a>.</li>
+<li>Limerick's form has a line that says the student <a href="https://www.ul.ie/provost/functions-processes/academic-integrity-unit/toolkit/self-declaration-template">has kept records</a>.</li>
+</ul>
+<p>Not checked: how many universities ask for this, and how teachers use the statements. Ask three teachers and three students first.</p>
+<h2 id="what-exists">What exists</h2>
+<p>Tools that mark which lines of code came from an AI, such as <a href="https://github.com/git-ai-project/git-ai">git-ai</a>. They answer &quot;which line&quot;, for a team. No tool was found that answers the form of a university: what was asked, for which part of the work, and what the student did with the answer.</p>
+<h2 id="first-version">First version</h2>
+<ol>
+<li>Read the logs of <b>one</b> tool. Claude Code, for example, keeps one text file for each conversation under <code>~/.claude/projects</code>.</li>
+<li>Let the student choose which folders and dates belong to the project. Nothing else is opened.</li>
+<li>Make a table: date, tool and version, what was asked in one line, files that changed.</li>
+<li>The student marks each line: idea, code, text, explanation, not used.</li>
+<li>Write the statement in the words of one real form, with the table as an appendix.</li>
+</ol>
+<p>Everything stays on the PC. That is a feature people will ask about first.</p>
+<h2 id="questions-worth-answering">Questions worth answering</h2>
+<ul>
+<li>How far is a statement from memory from one made from logs? Let ten people write both for the same week, and count what is missing.</li>
+<li>Can rules find out &quot;what for&quot; from the first sentence of a request? Compare with what the student says.</li>
+<li>Do students want to hand in such a table? What do they take out, and why?</li>
+</ul>
+<h2 id="hard-parts">Hard parts</h2>
+<ul>
+<li>The logs are not documented and change. See <a href="format-watcher.html">a watcher for that</a>.</li>
+<li>Chats in a browser are not on the PC. The program has to say what it could not see.</li>
+<li>Private things are in the same logs. Show them to the student only, and let them take out every line.</li>
+<li><b>It must not become a tool to spy on students.</b> It works for the one who signs, on their PC, on their word.</li>
+</ul>
+<h2 id="start-from-here">Start from here</h2>
+<ul>
+<li><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Core/Work/JsonLines.cs">JsonLines.cs</a> reads such logs at any size, <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Core/Work/StoryReader.cs">StoryReader.cs</a> tells what the person said from what the tool added. <a href="../notes/very-long-json-lines.html">Both explained</a></li>
+<li><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Core/Work/Slips.cs">Slips.cs</a> and the key filter in <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Core/Work/Words.cs">Words.cs</a> for texts that should not leave the PC</li>
+</ul>
+<h2 id="what-could-go-wrong">What could go wrong</h2>
+<p>The rules of universities change every year. Keep the forms outside the program, as text files that a teacher can write.</p>
+</div>
+</main>
+
+<footer>
+  <p>By <a rel="author" href="https://github.com/ahsanilya-s">Ahsan Ilyas</a>, software engineer, open to remote work: <a rel="me" href="https://ahsanilyas.me">ahsanilyas.me</a> &middot; <a rel="me" href="https://www.linkedin.com/in/sheikhahsanilyas">LinkedIn</a></p>
+  <p>MIT licence: use, change and publish it, also in your own project &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a mistake</a> &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> &middot; Page updated 31 December 2026</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

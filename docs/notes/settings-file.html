@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A settings file that survives a crash, a power cut and a second program</title>
+<meta name="description" content="Writing a settings file takes one line, and that line can lose everything in it. Three habits prevent that: write a new file and swap it in, get it onto the disk first, and never take a file you could not read for an empty one.">
+<link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/settings-file.html">
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/notes/settings-file.md">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Twinstance">
+<meta property="og:title" content="A settings file that survives a crash, a power cut and a second program">
+<meta property="og:description" content="Writing a settings file takes one line, and that line can lose everything in it. Three habits prevent that: write a new file and swap it in, get it onto the disk first, and never take a file you could not read for an empty one.">
+<meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/settings-file.html">
+<meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-notes.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Engineering notes: the list of all titles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131a21" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/settings-file.html",
+      "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/settings-file.html",
+      "headline": "A settings file that survives a crash, a power cut and a second program",
+      "description": "Writing a settings file takes one line, and that line can lose everything in it. Three habits prevent that: write a new file and swap it in, get it onto the disk first, and never take a file you could not read for an empty one.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-31",
+      "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
+      "author": { "@type": "Person", "name": "Ahsan Ilyas", "url": "https://github.com/ahsanilya-s" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Twinstance", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/" },
+        { "@type": "ListItem", "position": 2, "name": "Engineering notes", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/" },
+        { "@type": "ListItem", "position": 3, "name": "A settings file that survives a crash, a power cut and a second program", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/settings-file.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="name" href="../">Twinstance</a>
+  <nav aria-label="Site">
+    <a href="../">Home</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../usage-limits.html">Usage limits</a>
+    <a href="../compare.html">Compare</a>
+    <a href="./" aria-current="true">Notes</a>
+    <a href="../ideas/">Ideas</a>
+    <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page">
+<div class="head">
+<p class="crumb"><a href="./">Engineering notes</a></p>
+<h1>A settings file that survives a crash, a power cut and a second program</h1>
+<p>Writing a settings file takes one line, and that line can lose everything in it. Three habits prevent that: write a new file and swap it in, get it onto the disk first, and never take a file you could not read for an empty one.</p>
+</div>
+<aside class="facts">
+<dl>
+<dt>What it solves</dt><dd>&quot;All my settings are gone&quot; after a crash, a power cut, or for no visible reason</dd>
+<dt>Works with</dt><dd>Windows with .NET; the ideas hold everywhere</dd>
+<dt>Code</dt><dd><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/samples/SafeFile.cs">SafeFile.cs</a></dd>
+<dt>Tested</dt><dd>Automated tests with half-written, damaged and held files. Not tested: a real power cut</dd>
+</dl>
+<nav aria-label="On this page">
+<ul>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#what-works">What works</a></li>
+<li><a href="#how-it-was-found">How it was found</a></li>
+<li><a href="#details-that-cost-time">Details that cost time</a></li>
+<li><a href="#limits">Limits</a></li>
+<li><a href="#take-along">Take along</a></li>
+</ul></nav>
+<p><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/notes/settings-file.md">Read or correct it on GitHub</a></p>
+</aside>
+<div class="text">
+<h2 id="the-problem">The problem</h2>
+<p><code>File.WriteAllText(path, text)</code> empties the file first and then writes. If the program or the PC stops in between, the file is empty or cut. This keeps happening to good programs: <a href="https://bugs.launchpad.net/calibre/+bug/1964123">calibre</a>, <a href="https://community.notepad-plus-plus.org/topic/25011">Notepad++</a>, and a home server that found <a href="https://mustafa.net/2026/12/01/unexpected-end-of-json-input-empty-file-power-cut/">an empty file after a power cut and restarted 43,522 times</a>. Researchers found <a href="https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai">60 such faults in 11 well-known programs</a> on Linux.</p>
+<h2 id="what-works">What works</h2>
+<p><b>1. Write beside it, then swap.</b> Microsoft names this way for <a href="https://learn.microsoft.com/en-us/windows/win32/fileio/deprecation-of-txf">files that are like a document</a>:</p>
+<pre><code>using (var stream = new FileStream(path + &quot;.new&quot;, FileMode.Create, FileAccess.Write, FileShare.None))
+{
+    stream.Write(bytes, 0, bytes.Length);
+    stream.Flush(true);
+}
+File.Replace(path + &quot;.new&quot;, path, path + &quot;.bak&quot;, true);</code></pre>
+<p>Whoever reads the file sees the old text or the new one, never a half. The version before stays as <code>.bak</code>.</p>
+<p><b>2. Get it onto the disk before the swap.</b> <code>Flush(true)</code> waits <a href="https://learn.microsoft.com/en-us/dotnet/api/system.io.filestream.flush">until all buffers are written</a>. Without it, Windows may note the new name first. After a power cut you then have a file with the right name and length, full of zeros.</p>
+<p><b>3. &quot;Could not read&quot; is not &quot;empty&quot;.</b> This one is easy to miss, and it is the one that was found here. A virus scanner or a backup holds the file for a moment. The program gets an error, takes the list for empty, goes on, and with the next change it writes the empty list over the full one. No crash, no message. So:</p>
+<ul>
+<li>no file: this is the first start</li>
+<li>the file is held: try again for two seconds, then stop with a message. Do not go on.</li>
+<li>the text is damaged: move it to <code>.damaged</code>, use the version before, and say so</li>
+</ul>
+<h2 id="how-it-was-found">How it was found</h2>
+<p>An independent review of the shared work asked what happens to the list of permissions if another program holds it for a moment. The answer was: it counts as empty and is written over. The same fault was in the settings of the release before, where it would have cost the list of all windows. Both have a test now that holds the file and looks at it afterwards.</p>
+<p>Two more were noticed while writing this page: the missing <code>Flush(true)</code>, and a damaged file that was copied and not moved. With the next save it took the place of the last good version, and one more damage would have lost the list.</p>
+<h2 id="details-that-cost-time">Details that cost time</h2>
+<ul>
+<li><code>File.Replace</code> needs an old file. For the first save use <code>File.Move</code>.</li>
+<li>Move a damaged file aside. If it stays where it is, the next save puts it in the place of the last good version.</li>
+<li>After some failures of a swap the old file <a href="https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-replacefilew">has only its backup name</a>. So look for <code>.bak</code> also when the file itself is missing.</li>
+<li>When something has to be gone, it has to be gone from the <code>.bak</code> too. After a person takes back a permission or deletes a note, Twinstance writes twice.</li>
+<li>Two copies of the program can overwrite each other. Let one copy own the file and the others ask it.</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<ul>
+<li><code>Flush(true)</code> costs a few milliseconds. For settings that does not matter, for a log it does.</li>
+<li>Not for large files that change in small places. Use a database such as SQLite.</li>
+</ul>
+<h2 id="take-along">Take along</h2>
+<p>Write down the three answers of every read: there is nothing, I cannot see it now, it is broken. Most programs know only one of them.</p>
+<p>An open project on this: <a href="../ideas/settings-crash-test.html">a test bench that breaks settings files on purpose</a>.</p>
+<p>In Twinstance: <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Core/Json.cs">Json.cs</a>.</p>
+</div>
+</main>
+
+<footer>
+  <p>By <a rel="author" href="https://github.com/ahsanilya-s">Ahsan Ilyas</a>, software engineer, open to remote work: <a rel="me" href="https://ahsanilyas.me">ahsanilyas.me</a> &middot; <a rel="me" href="https://www.linkedin.com/in/sheikhahsanilyas">LinkedIn</a></p>
+  <p>MIT licence: use, change and publish it, also in your own project &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a mistake</a> &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> &middot; Page updated 31 December 2026</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

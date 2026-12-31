@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test against a second, simpler model with random steps | Note</title>
+<meta name="description" content="Write the thing twice: once as it has to be, and once so simply that it is plainly right. Give both the same random steps. Where they differ, one is wrong. It takes about 100 lines and no package, and finds what lists of examples do not.">
+<link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/second-simple-model.html">
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/notes/second-simple-model.md">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Twinstance">
+<meta property="og:title" content="Test against a second, simpler model with random steps">
+<meta property="og:description" content="Write the thing twice: once as it has to be, and once so simply that it is plainly right. Give both the same random steps. Where they differ, one is wrong. It takes about 100 lines and no package, and finds what lists of examples do not.">
+<meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/second-simple-model.html">
+<meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-notes.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Engineering notes: the list of all titles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131a21" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/second-simple-model.html",
+      "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/second-simple-model.html",
+      "headline": "Test against a second, simpler model with random steps",
+      "description": "Write the thing twice: once as it has to be, and once so simply that it is plainly right. Give both the same random steps. Where they differ, one is wrong. It takes about 100 lines and no package, and finds what lists of examples do not.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-31",
+      "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
+      "author": { "@type": "Person", "name": "Ahsan Ilyas", "url": "https://github.com/ahsanilya-s" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Twinstance", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/" },
+        { "@type": "ListItem", "position": 2, "name": "Engineering notes", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/" },
+        { "@type": "ListItem", "position": 3, "name": "Test against a second, simpler model with random steps", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/second-simple-model.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="name" href="../">Twinstance</a>
+  <nav aria-label="Site">
+    <a href="../">Home</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../usage-limits.html">Usage limits</a>
+    <a href="../compare.html">Compare</a>
+    <a href="./" aria-current="true">Notes</a>
+    <a href="../ideas/">Ideas</a>
+    <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page">
+<div class="head">
+<p class="crumb"><a href="./">Engineering notes</a></p>
+<h1>Test against a second, simpler model with random steps</h1>
+<p>Write the thing twice: once as it has to be, and once so simply that it is plainly right. Give both the same random steps. Where they differ, one is wrong. It takes about 100 lines and no package, and finds what lists of examples do not.</p>
+</div>
+<aside class="facts">
+<dl>
+<dt>What it solves</dt><dd>Rules with many cases that depend on each other: permissions, prices, calendars, undo, sync</dd>
+<dt>Works with</dt><dd>Any language</dd>
+<dt>Code</dt><dd><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/samples/SecondModel.cs">SecondModel.cs</a></dd>
+<dt>Tested</dt><dd>Used here for permissions, sentences and briefs; the sample finds all three faults that were put into it</dd>
+</dl>
+<nav aria-label="On this page">
+<ul>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#what-works">What works</a></li>
+<li><a href="#what-it-found-here">What it found here</a></li>
+<li><a href="#details-that-cost-time">Details that cost time</a></li>
+<li><a href="#limits">Limits</a></li>
+<li><a href="#take-along">Take along</a></li>
+</ul></nav>
+<p><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/notes/second-simple-model.md">Read or correct it on GitHub</a></p>
+</aside>
+<div class="text">
+<h2 id="the-problem">The problem</h2>
+<p>84 tests passed. An independent review then found 12 faults, and the next review 12 more. The tests were not bad. They held the cases somebody had thought of, and the faults were in the others: a conversation without a folder was shared as &quot;everything&quot;, an everyday word was taken for a name, an answer counted as the end while something still ran in the background.</p>
+<h2 id="what-works">What works</h2>
+<p><b>1. A model that is too simple to be wrong.</b> The real code keeps a compact state and is fast. The model writes down every step and reads all of them again for each answer:</p>
+<pre><code>static bool Model(IEnumerable&lt;Step&gt; steps, string who, string project)
+{
+    var may = false;
+    foreach (var s in steps)
+        if (s.Project == project &amp;&amp; (s.Who == who || s.Who == &quot;everyone&quot;)) may = s.Share;
+    return may;
+}</code></pre>
+<p>It is slow and nobody would ship it. You can read it once and believe it.</p>
+<p><b>2. Random steps with a seed.</b> The same number gives the same steps, so every fault can be shown again. Print the number.</p>
+<p><b>3. Make it short.</b> A list of 12 steps that fails tells you little. Leave out one step after the other as long as it still fails. What is left explains the fault by itself:</p>
+<pre><code>share plans with Ada; stop bills with everyone      (Ada lost &quot;plans&quot; as well)</code></pre>
+<p><b>4. Break the code on purpose.</b> A test that has never failed has not shown that it can. Put in one fault at a time and see whether something notices. Here about 50 were tried: 13 were noticed by no test. Each of those was a missing test, and one led to a real fault.</p>
+<h2 id="what-it-found-here">What it found here</h2>
+<div class="table"><table>
+<thead><tr><th scope="col">Checked against a model</th><th scope="col">Found</th></tr></thead>
+<tbody>
+<tr><td>3,000 sentences about sharing</td><td>&quot;Revoke the salaries for the second Claude&quot; ended the sharing of everything</td></tr>
+<tr><td>2,000 conversations, with limits, stops and closed apps</td><td>&quot;Continue&quot; typed twice counted as one line that was written twice. The last rule of a list was always left out</td></tr>
+<tr><td>Three accounts that share, stop and read, 1,875 steps</td><td>Nothing. That is a result too</td></tr>
+</tbody></table></div>
+<h2 id="details-that-cost-time">Details that cost time</h2>
+<ul>
+<li><b>Random is not hard enough by itself.</b> The first made-up conversations were short and had no standing rules. With long texts and rules they found three more faults. Ask what your cases never have.</li>
+<li><b>The model must not share code with the real thing,</b> or both are wrong in the same way.</li>
+<li><b>A difference can be a fault of the model.</b> Decide which one is right before you change something. Sometimes the answer is that nobody had decided it yet.</li>
+<li><b>Run a few with every change and thousands before a release.</b> The few are part of the tests here and take seconds.</li>
+<li><b>Two things at the same time:</b> clocks on small machines tick every 16 ms. Equal times belong to the cases.</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>It needs an answer that can be computed simply. For &quot;is this text good?&quot; there is none.</li>
+<li>Libraries do more of this for you: <a href="https://github.com/fscheck/FsCheck">FsCheck</a>, <a href="https://github.com/HypothesisWorks/hypothesis">Hypothesis</a>, <a href="https://github.com/dubzzz/fast-check">fast-check</a>. The idea is worth knowing before the library.</li>
+</ul>
+<h2 id="take-along">Take along</h2>
+<p>If you can say what is right in ten slow lines, you have a judge for a thousand fast ones.</p>
+<p>In Twinstance: <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/tests/Twinstance.Tests/Random/RandomSharing.cs">RandomSharing.cs</a>, <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/tests/Twinstance.Tests/Random/RandomSentences.cs">RandomSentences.cs</a>, <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/tests/Twinstance.Tests/Random/RandomBriefs.cs">RandomBriefs.cs</a>.</p>
+</div>
+</main>
+
+<footer>
+  <p>By <a rel="author" href="https://github.com/ahsanilya-s">Ahsan Ilyas</a>, software engineer, open to remote work: <a rel="me" href="https://ahsanilyas.me">ahsanilyas.me</a> &middot; <a rel="me" href="https://www.linkedin.com/in/sheikhahsanilyas">LinkedIn</a></p>
+  <p>MIT licence: use, change and publish it, also in your own project &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a mistake</a> &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> &middot; Page updated 31 December 2026</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

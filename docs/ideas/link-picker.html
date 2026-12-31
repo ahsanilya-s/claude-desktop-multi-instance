@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The right window for a link, for every app | Project idea</title>
+<meta name="description" content="Links such as slack:, vscode: and claude: go to one program, even if you have two accounts, two profiles or two projects open. For web links there are pickers. For the links of apps no such tool was found. Build the general one.">
+<link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/link-picker.html">
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/link-picker.md">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Twinstance">
+<meta property="og:title" content="The right window for a link, for every app">
+<meta property="og:description" content="Links such as slack:, vscode: and claude: go to one program, even if you have two accounts, two profiles or two projects open. For web links there are pickers. For the links of apps no such tool was found. Build the general one.">
+<meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/link-picker.html">
+<meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-ideas.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Project ideas: the list of all titles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131a21" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/link-picker.html",
+      "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/link-picker.html",
+      "headline": "The right window for a link, for every app",
+      "description": "Links such as slack:, vscode: and claude: go to one program, even if you have two accounts, two profiles or two projects open. For web links there are pickers. For the links of apps no such tool was found. Build the general one.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-31",
+      "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
+      "author": { "@type": "Person", "name": "Ahsan Ilyas", "url": "https://github.com/ahsanilya-s" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Twinstance", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/" },
+        { "@type": "ListItem", "position": 2, "name": "Project ideas", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/" },
+        { "@type": "ListItem", "position": 3, "name": "The right window for a link, for every app", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/link-picker.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="name" href="../">Twinstance</a>
+  <nav aria-label="Site">
+    <a href="../">Home</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../usage-limits.html">Usage limits</a>
+    <a href="../compare.html">Compare</a>
+    <a href="../notes/">Notes</a>
+    <a href="./" aria-current="true">Ideas</a>
+    <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page">
+<div class="head">
+<p class="crumb"><a href="./">Project ideas</a></p>
+<h1>The right window for a link, for every app</h1>
+<p>Links such as <code>slack:</code>, <code>vscode:</code> and <code>claude:</code> go to one program, even if you have two accounts, two profiles or two projects open. For web links there are pickers. For the links of apps no such tool was found. Build the general one.</p>
+</div>
+<aside class="facts">
+<dl>
+<dt>What you build</dt><dd>A small program that sends each link to the right one of several windows or accounts</dd>
+<dt>Kind</dt><dd>Tool for people</dd>
+<dt>Level</dt><dd>Final-year project, own product</dd>
+<dt>Size</dt><dd>1 or 2 people, 3 months (a guess)</dd>
+<dt>You need</dt><dd>C#, C++ or Rust, Windows</dd>
+<dt>Field</dt><dd>Windows, desktop</dd>
+<dt>Sources read</dt><dd>3 reports, a search for tools</dd>
+</dl>
+<nav aria-label="On this page">
+<ul>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#is-it-real">Is it real?</a></li>
+<li><a href="#what-exists">What exists</a></li>
+<li><a href="#first-version">First version</a></li>
+<li><a href="#questions-worth-answering">Questions worth answering</a></li>
+<li><a href="#hard-parts">Hard parts</a></li>
+<li><a href="#start-from-here">Start from here</a></li>
+<li><a href="#what-could-go-wrong">What could go wrong</a></li>
+</ul></nav>
+<p><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/ideas/link-picker.md">Read or correct it on GitHub</a></p>
+</aside>
+<div class="text">
+<h2 id="the-problem">The problem</h2>
+<p>You have a work profile and a private one of the same app. You click &quot;Open in the app&quot; in the browser. The link ends in the wrong one, with the wrong account, and you copy things by hand.</p>
+<h2 id="is-it-real">Is it real?</h2>
+<ul>
+<li><a href="https://github.com/anthropics/claude-code/issues/30793">#30793</a> (March 2026): a link opens in the first VS Code window instead of the one where the work is.</li>
+<li><a href="https://github.com/microsoft/vscode/issues/108257">microsoft/vscode #108257</a>: the same wish for the editor itself.</li>
+<li>Signing in to a second Claude Desktop <a href="../notes/links-to-the-right-window.html">ended in the first one</a>. It was the most annoying fault of the program in this repository.</li>
+</ul>
+<h2 id="what-exists">What exists</h2>
+<p>Pickers for web links, for example <a href="https://github.com/6078HITHEDAY/Byway">Byway</a>. They ask which browser. No tool was found that does this for the link types of apps.</p>
+<h2 id="first-version">First version</h2>
+<ol>
+<li>The person chooses link types the tool should take. It becomes the default for these in Windows Settings; the person does that, not the tool.</li>
+<li>For each type a list of targets: a program and its arguments, for example the same app with another data folder.</li>
+<li>Rules that a person can read: &quot;from the browser profile Work → Slack Work&quot;, &quot;contains <code>/team-a/</code> → window A&quot;.</li>
+<li>No rule fits: a small window at the mouse with the targets, a key for each. &quot;Remember for links like this.&quot;</li>
+<li>Take the tool away and everything is as before.</li>
+</ol>
+<h2 id="questions-worth-answering">Questions worth answering</h2>
+<ul>
+<li>How often do people have more than one target at all? Count the link types on ten PCs; the registry has them.</li>
+<li>Which signs decide in practice: the program the link comes from, the address, the window used last? How often is each one wrong?</li>
+<li>Is one question at the first link better than a settings page?</li>
+</ul>
+<h2 id="hard-parts">Hard parts</h2>
+<ul>
+<li>A link comes from a stranger. It ends on a command line, so <a href="../notes/links-to-the-right-window.html">check it as you would check a form on the web</a>.</li>
+<li>Links can hold sign-in codes. Do not store them, not even for a &quot;last links&quot; list.</li>
+<li>Some apps hand the link to their first window by themselves. Then the right start is not enough, and every app is a case of its own.</li>
+</ul>
+<h2 id="start-from-here">Start from here</h2>
+<ul>
+<li><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Core/LinkRouter.cs">LinkRouter.cs</a> registers as a candidate, checks a link and decides. It is about 150 lines</li>
+<li><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Core/ProcessMonitor.cs">ProcessMonitor.cs</a> finds out which copy of an app has which data folder</li>
+</ul>
+<h2 id="what-could-go-wrong">What could go wrong</h2>
+<p>Only few people have two of something. Find them before you build: ask in the forum of one app that has profiles.</p>
+</div>
+</main>
+
+<footer>
+  <p>By <a rel="author" href="https://github.com/ahsanilya-s">Ahsan Ilyas</a>, software engineer, open to remote work: <a rel="me" href="https://ahsanilyas.me">ahsanilyas.me</a> &middot; <a rel="me" href="https://www.linkedin.com/in/sheikhahsanilyas">LinkedIn</a></p>
+  <p>MIT licence: use, change and publish it, also in your own project &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a mistake</a> &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> &middot; Page updated 31 December 2026</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
