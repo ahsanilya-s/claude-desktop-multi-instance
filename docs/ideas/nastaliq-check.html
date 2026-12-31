@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A checker for Urdu and other right-to-left text in user interfaces</title>
+<meta name="description" content="Urdu in its usual script, Nastaliq, hangs below the line and needs more height than Latin letters. A field that was made for Latin text can be too small for it. Build a checker that puts real Urdu text into a page, looks at the drawn letters and reports what is cut off.">
+<link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/nastaliq-check.html">
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/nastaliq-check.md">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Twinstance">
+<meta property="og:title" content="A checker for Urdu and other right-to-left text in user interfaces">
+<meta property="og:description" content="Urdu in its usual script, Nastaliq, hangs below the line and needs more height than Latin letters. A field that was made for Latin text can be too small for it. Build a checker that puts real Urdu text into a page, looks at the drawn letters and reports what is cut off.">
+<meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/nastaliq-check.html">
+<meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-ideas.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Project ideas: the list of all titles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131a21" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/nastaliq-check.html",
+      "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/nastaliq-check.html",
+      "headline": "A checker for Urdu and other right-to-left text in user interfaces",
+      "description": "Urdu in its usual script, Nastaliq, hangs below the line and needs more height than Latin letters. A field that was made for Latin text can be too small for it. Build a checker that puts real Urdu text into a page, looks at the drawn letters and reports what is cut off.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-31",
+      "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
+      "author": { "@type": "Person", "name": "Ahsan Ilyas", "url": "https://github.com/ahsanilya-s" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Twinstance", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/" },
+        { "@type": "ListItem", "position": 2, "name": "Project ideas", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/" },
+        { "@type": "ListItem", "position": 3, "name": "A checker for Urdu and other right-to-left text in user interfaces", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/nastaliq-check.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="name" href="../">Twinstance</a>
+  <nav aria-label="Site">
+    <a href="../">Home</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../usage-limits.html">Usage limits</a>
+    <a href="../compare.html">Compare</a>
+    <a href="../notes/">Notes</a>
+    <a href="./" aria-current="true">Ideas</a>
+    <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page">
+<div class="head">
+<p class="crumb"><a href="./">Project ideas</a></p>
+<h1>A checker for Urdu and other right-to-left text in user interfaces</h1>
+<p>Urdu in its usual script, Nastaliq, hangs below the line and needs more height than Latin letters. A field that was made for Latin text can be too small for it. Build a checker that puts real Urdu text into a page, looks at the drawn letters and reports what is cut off.</p>
+</div>
+<aside class="facts">
+<dl>
+<dt>What you build</dt><dd>A tool that puts real Urdu text into a page and reports what is cut off</dd>
+<dt>Kind</dt><dd>Developer tool</dd>
+<dt>Level</dt><dd>Final-year project</dd>
+<dt>Size</dt><dd>1 or 2 people, 3 months (a guess)</dd>
+<dt>You need</dt><dd>JavaScript or C#, and somebody who reads Urdu</dd>
+<dt>Field</dt><dd>Languages, user interfaces, accessibility</dd>
+<dt>Sources read</dt><dd>1 W3C document, 2 reports, 3 existing tools</dd>
+</dl>
+<nav aria-label="On this page">
+<ul>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#is-it-real">Is it real?</a></li>
+<li><a href="#what-exists">What exists</a></li>
+<li><a href="#first-version">First version</a></li>
+<li><a href="#questions-worth-answering">Questions worth answering</a></li>
+<li><a href="#hard-parts">Hard parts</a></li>
+<li><a href="#start-from-here">Start from here</a></li>
+<li><a href="#what-could-go-wrong">What could go wrong</a></li>
+</ul></nav>
+<p><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/ideas/nastaliq-check.md">Read or correct it on GitHub</a></p>
+</aside>
+<div class="text">
+<h2 id="the-problem">The problem</h2>
+<p>A form works in English. In Urdu the lower half of the letters is missing, the numbers stand in the wrong order, the arrow points the wrong way, and &quot;Save&quot; is still at the left. The developer does not read Urdu and does not see it.</p>
+<h2 id="is-it-real">Is it real?</h2>
+<ul>
+<li>The W3C lists what is <a href="https://www.w3.org/TR/alreq-gap/">missing for the Arabic script on the web</a> (September 2026). One gap has a high priority for Urdu and Kashmiri: a page cannot ask for &quot;any Nastaliq font&quot;, and no browser supports the new way to do it.</li>
+<li>In Anki, a program for learning, the input fields were <a href="https://forums.ankiweb.net/t/height-of-input-fields-when-creating-cards-is-too-small-for-nastaliq-fonts/32581">too small for a Nastaliq font</a> and got a scroll bar (2023).</li>
+<li><a href="https://dev.to/abdobostawe97/dirrtl-is-not-enough-five-bugs-in-arabic-uis-2oj">Five faults of Arabic pages</a>, shown on a page of examples (December 2026): gaps on the wrong side, letters pulled apart, numbers in the wrong order, a full stop at the wrong end, arrows that point the wrong way.</li>
+</ul>
+<p>Not checked: how often letters are cut off in finished pages. Look at ten pages with an Urdu version before you build anything.</p>
+<h2 id="what-exists">What exists</h2>
+<ul>
+<li><a href="https://github.com/ijeffreyboyi-dot/rtl-audit">rtl-audit</a> and <a href="https://github.com/essaadarbeh/rtl-ready">rtl-ready</a> (both December 2026, MIT) open a page in a browser and report faults of direction, numbers and fields. rtl-ready also warns about lines lower than 1.2.</li>
+<li><a href="https://github.com/techaurah/nakshgate">NakshGate</a> (31 December 2026, MIT) checks a list of texts and asks for a line height of 1.8 for Nastaliq. It does not look at the page.</li>
+</ul>
+<p><b>Missing:</b> a look at the drawn letters, and a measured answer to how much height each font needs.</p>
+<h2 id="first-version">First version</h2>
+<ol>
+<li>Take a page that is open in the browser. Replace its texts with Urdu ones of the same meaning or length.</li>
+<li>Measure: is a letter cut off at the top or bottom? Does a text run out of its box? Has the box grown over the next one?</li>
+<li>Leave direction, numbers and icons to the tools above, and run one of them with yours.</li>
+<li>A report with pictures: here, this element, this much.</li>
+<li>A set of hard texts: long words, Urdu with English names, prices, dates, a phone number.</li>
+</ol>
+<h2 id="questions-worth-answering">Questions worth answering</h2>
+<ul>
+<li>What line height does Nastaliq really need, with three free fonts and at five sizes? That table alone would help many people.</li>
+<li>Of the 100 most visited pages with an Urdu version, how many have at least one of these faults?</li>
+<li>Which faults can a machine find, and which only a reader?</li>
+</ul>
+<h2 id="hard-parts">Hard parts</h2>
+<ul>
+<li>The browser says how high the line is, not how high the letters are. You have to draw the text and look at the dots.</li>
+<li>&quot;Wrong&quot; is sometimes a matter of taste. Let three readers judge, and use what they agree on.</li>
+<li>Fonts have licences. Use free ones, such as Noto Nastaliq Urdu.</li>
+</ul>
+<h2 id="start-from-here">Start from here</h2>
+<ul>
+<li><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/samples/OffscreenWindow.cs">OffscreenWindow.cs</a> finds cut-off texts in WPF windows; the same idea works with <code>Range.getClientRects</code> and a canvas in a browser</li>
+<li><a href="../notes/offscreen-window-tests.html">The note on tests that look at windows</a></li>
+</ul>
+<h2 id="what-could-go-wrong">What could go wrong</h2>
+<p>Developers do not run it because nobody asks them to. Send the first ten reports to open-source projects, with the repair.</p>
+</div>
+</main>
+
+<footer>
+  <p>By <a rel="author" href="https://github.com/ahsanilya-s">Ahsan Ilyas</a>, software engineer, open to remote work: <a rel="me" href="https://ahsanilyas.me">ahsanilyas.me</a> &middot; <a rel="me" href="https://www.linkedin.com/in/sheikhahsanilyas">LinkedIn</a></p>
+  <p>MIT licence: use, change and publish it, also in your own project &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a mistake</a> &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> &middot; Page updated 31 December 2026</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A watcher for file formats that nobody documents | Project idea</title>
+<meta name="description" content="Useful tools read the files of other programs: chat histories, settings, caches. Nobody promises that these stay the same, and one update can break several tools at once. A watcher could learn how the files look, notice what is new and tell the authors before users do.">
+<link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/format-watcher.html">
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/format-watcher.md">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Twinstance">
+<meta property="og:title" content="A watcher for file formats that nobody documents">
+<meta property="og:description" content="Useful tools read the files of other programs: chat histories, settings, caches. Nobody promises that these stay the same, and one update can break several tools at once. A watcher could learn how the files look, notice what is new and tell the authors before users do.">
+<meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/format-watcher.html">
+<meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-ideas.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Project ideas: the list of all titles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131a21" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/format-watcher.html",
+      "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/format-watcher.html",
+      "headline": "A watcher for file formats that nobody documents",
+      "description": "Useful tools read the files of other programs: chat histories, settings, caches. Nobody promises that these stay the same, and one update can break several tools at once. A watcher could learn how the files look, notice what is new and tell the authors before users do.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-31",
+      "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
+      "author": { "@type": "Person", "name": "Ahsan Ilyas", "url": "https://github.com/ahsanilya-s" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Twinstance", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/" },
+        { "@type": "ListItem", "position": 2, "name": "Project ideas", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/" },
+        { "@type": "ListItem", "position": 3, "name": "A watcher for file formats that nobody documents", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/format-watcher.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="name" href="../">Twinstance</a>
+  <nav aria-label="Site">
+    <a href="../">Home</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../usage-limits.html">Usage limits</a>
+    <a href="../compare.html">Compare</a>
+    <a href="../notes/">Notes</a>
+    <a href="./" aria-current="true">Ideas</a>
+    <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page">
+<div class="head">
+<p class="crumb"><a href="./">Project ideas</a></p>
+<h1>A watcher for file formats that nobody documents</h1>
+<p>Useful tools read the files of other programs: chat histories, settings, caches. Nobody promises that these stay the same, and one update can break several tools at once. A watcher could learn how the files look, notice what is new and tell the authors before users do.</p>
+</div>
+<aside class="facts">
+<dl>
+<dt>What you build</dt><dd>A public history of the shapes of files that other tools depend on</dd>
+<dt>Kind</dt><dd>Developer tool, data</dd>
+<dt>Level</dt><dd>Final-year project, master's thesis</dd>
+<dt>Size</dt><dd>3 to 5 months (a guess); it grows with data</dd>
+<dt>You need</dt><dd>JSON in any language, CI for the runs</dd>
+<dt>Field</dt><dd>Data formats, software maintenance</dd>
+<dt>Sources read</dt><dd>1 request to a maker, 1 count, 4 existing tools</dd>
+</dl>
+<nav aria-label="On this page">
+<ul>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#is-it-real">Is it real?</a></li>
+<li><a href="#what-exists">What exists</a></li>
+<li><a href="#first-version">First version</a></li>
+<li><a href="#questions-worth-answering">Questions worth answering</a></li>
+<li><a href="#hard-parts">Hard parts</a></li>
+<li><a href="#start-from-here">Start from here</a></li>
+<li><a href="#what-could-go-wrong">What could go wrong</a></li>
+</ul></nav>
+<p><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/ideas/format-watcher.md">Read or correct it on GitHub</a></p>
+</aside>
+<div class="text">
+<h2 id="the-problem">The problem</h2>
+<p>A tool reads <code>config.json</code> of an app. After an update a field is a list instead of a text. The tool crashes, or worse, shows a wrong number. Its author learns it from a complaint.</p>
+<h2 id="is-it-real">Is it real?</h2>
+<ul>
+<li>Users asked for a documented schema of the session files of Claude Code (<a href="https://github.com/anthropics/claude-code/issues/53516">#53516</a>, April 2026). The request was closed as not planned. The makers say that <a href="https://code.claude.com/docs/en/sessions">the format is internal and changes between versions</a>.</li>
+<li><a href="https://wal.sh/research/claude-code-version-drift/index.html">One count</a> of these files (June 2026): 320,115 entries from 38 versions, in which fields came, went and came back.</li>
+<li>Twinstance reads these files as well and has to say in its README that any update can break this.</li>
+</ul>
+<p>Not checked: how often the formats of other programs change. That is the first thing the project would find out.</p>
+<h2 id="what-exists">What exists</h2>
+<ul>
+<li><a href="https://github.com/glideapps/quicktype">quicktype</a> and others learn the shape of JSON from examples.</li>
+<li><a href="https://github.com/paper-daemon/data-shape-guard">data-shape-guard</a> (August 2026, MIT) warns when JSON data no longer has the shape it had, for data of your own.</li>
+<li><a href="https://github.com/frederick-douglas-pearce/claude-code-sessions/tree/main/tooling/format-scan">format-scan</a> (2026) reports the shape of the session files of Claude Code without their content and compares it with a documented one.</li>
+</ul>
+<p><b>Missing:</b> a history over several programs, and the list of who reads which field, so that somebody is told.</p>
+<h2 id="first-version">First version</h2>
+<ol>
+<li>Take samples of <b>two</b> formats from different programs and learn their shape: fields, types, which are always there, which values come from a short list.</li>
+<li><b>Keep the shape, never the content.</b> No text of a person leaves the PC. This has to be true in the code, not only in the promise.</li>
+<li>Compare the shape of version B with version A. Three kinds of news: added, gone, changed its type or meaning.</li>
+<li>For each piece of news say who is affected: a tool declares in a small file which fields it reads.</li>
+<li>Publish the shapes as a history that everybody can look at.</li>
+</ol>
+<h2 id="questions-worth-answering">Questions worth answering</h2>
+<ul>
+<li>How stable are undocumented formats? Take five apps and all versions of one year. How many changes would have broken a reader?</li>
+<li>How many samples does it take until a new shape is really new, and not just rare?</li>
+<li>Can a change of <b>meaning</b> be seen? The field <code>used</code> stays a number, but was a share and is now a percentage. Look at the spread of the values.</li>
+</ul>
+<h2 id="hard-parts">Hard parts</h2>
+<ul>
+<li>Rare shapes. After 100 files you have not seen what happens at a limit or after a crash.</li>
+<li>Getting samples in an honest way: your own files, made-up sessions, or people who send shapes on purpose.</li>
+<li>Read what the maker's terms say about such files, and do not take programs apart.</li>
+</ul>
+<h2 id="start-from-here">Start from here</h2>
+<ul>
+<li><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Core/Work/JsonLines.cs">JsonLines.cs</a> goes through gigabytes without building objects, <a href="../notes/very-long-json-lines.html">explained here</a></li>
+<li><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Core/Usage.cs">Usage.cs</a> shows how a reader behaves well when a field is missing: &quot;no figure&quot;, never 0</li>
+</ul>
+<h2 id="what-could-go-wrong">What could go wrong</h2>
+<p>The watcher becomes the thing that breaks. Let it fail loudly and alone.</p>
+</div>
+</main>
+
+<footer>
+  <p>By <a rel="author" href="https://github.com/ahsanilya-s">Ahsan Ilyas</a>, software engineer, open to remote work: <a rel="me" href="https://ahsanilyas.me">ahsanilyas.me</a> &middot; <a rel="me" href="https://www.linkedin.com/in/sheikhahsanilyas">LinkedIn</a></p>
+  <p>MIT licence: use, change and publish it, also in your own project &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a mistake</a> &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> &middot; Page updated 31 December 2026</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

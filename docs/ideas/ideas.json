@@ -1,0 +1,258 @@
+[
+  {
+    "title": "The right window for a link, for every app",
+    "summary": "Links such as slack:, vscode: and claude: go to one program, even if you have two accounts, two profiles or two projects open. Some tools pick a browser, and one sends a link type to another app. None was found that picks between two windows of the same app.",
+    "page": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/link-picker.html",
+    "markdown": "https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/link-picker.md",
+    "facts": {
+      "What you build": "A small program that sends each link to the right one of several windows or accounts",
+      "Kind": "Tool for people",
+      "Level": "Final-year project, own product",
+      "Size": "1 or 2 people, 3 months (a guess)",
+      "You need": "C#, C++ or Rust, Windows",
+      "Field": "Windows, desktop",
+      "Sources read": "4 reports, 2 existing tools",
+      "Updated": "31 December 2026"
+    }
+  },
+  {
+    "title": "A crash test for settings files",
+    "summary": "Cars are driven into walls before they are sold. Programs keep your settings in a file, and what happens if the power goes while it is written? Build a bench that breaks the file on purpose, at every point, and says which programs lose data.",
+    "page": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/settings-crash-test.html",
+    "markdown": "https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/settings-crash-test.md",
+    "facts": {
+      "What you build": "A bench that breaks settings files at every point, and a table of who loses data",
+      "Kind": "Developer tool, measurement",
+      "Level": "Final-year project",
+      "Size": "1 or 2 people, 3 to 4 months (a guess)",
+      "You need": "C#, C++, Rust or Python, Windows",
+      "Field": "Software quality, file systems",
+      "Sources read": "1 study, 3 reports, 1 existing tool",
+      "Updated": "31 December 2026"
+    }
+  },
+  {
+    "title": "A check that says \"this change is layout only\"",
+    "summary": "Large changes that only move or wrap code hide the one line that matters. Tools can show such changes apart from the others. None was found that gives a reviewer one sentence to rely on: 1,208 of 1,211 members are the same as before, look at these three.",
+    "page": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/layout-only-check.html",
+    "markdown": "https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/layout-only-check.md",
+    "facts": {
+      "What you build": "A pull request check that says what is only moved or wrapped, and shows the rest",
+      "Kind": "Developer tool",
+      "Level": "Final-year project",
+      "Size": "1 person, 3 months for one language (a guess)",
+      "You need": "One language and its parser, for example C# and Roslyn",
+      "Field": "Code review, compilers",
+      "Sources read": "1 study, 6 existing tools",
+      "Updated": "31 December 2026"
+    }
+  },
+  {
+    "title": "A statement on AI use, made from your own logs",
+    "summary": "Some universities ask students to say how they used AI tools, and a statement from memory leaves things out. For chats there is a first program that makes a draft from an export. For tools that write code, whose logs already lie on the PC, none was found.",
+    "page": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/ai-use-statement.html",
+    "markdown": "https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/ai-use-statement.md",
+    "facts": {
+      "What you build": "A first draft of the statement, made from the logs on the PC, for the student to correct",
+      "Kind": "Tool for people",
+      "Level": "Final-year project",
+      "Size": "1 or 2 people, about 3 months (a guess)",
+      "You need": "Any language that reads JSON and text files",
+      "Field": "Education, AI tools",
+      "Sources read": "3 universities, 3 existing tools",
+      "Updated": "31 December 2026"
+    }
+  },
+  {
+    "title": "A project logbook that writes its own first draft",
+    "summary": "Some universities want a weekly log of a final-year project, and it is easy to write it only at the end. The commits, the opened files and the notes of the week already say what happened; a program can put them in order and ask the two questions it cannot answer.",
+    "page": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/project-logbook.html",
+    "markdown": "https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/project-logbook.md",
+    "facts": {
+      "What you build": "A weekly page from commits and files, with the two questions only you can answer",
+      "Kind": "Tool for people",
+      "Level": "Final-year project",
+      "Size": "1 person, 2 to 3 months (a guess)",
+      "You need": "Git and any language",
+      "Field": "Education, developer tools",
+      "Sources read": "1 university guide, 2 existing tools",
+      "Updated": "31 December 2026"
+    }
+  },
+  {
+    "title": "Claims in documents that check themselves",
+    "summary": "A README says \"starts in one second\", a thesis cites a web page, a website names a limit. Months later one of them is no longer true and nobody notices. Give each claim a source and a check, and let a build fail when they no longer fit.",
+    "page": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/claim-checker.html",
+    "markdown": "https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/claim-checker.md",
+    "facts": {
+      "What you build": "A build step that warns when a sentence in a document is no longer true",
+      "Kind": "Developer tool",
+      "Level": "Final-year project, open source",
+      "Size": "1 or 2 people, 3 to 4 months (a guess)",
+      "You need": "Any language, HTTP, some text comparison",
+      "Field": "Documentation, research",
+      "Sources read": "2 studies, 4 existing tools",
+      "Updated": "31 December 2026"
+    }
+  },
+  {
+    "title": "Every screen of a desktop program, in a picture, for each change",
+    "summary": "Tools that compare pictures and write the result into a pull request exist, and they take any folder of pictures. For a desktop program the pictures are missing: somebody has to start it and click around. Build what draws every window, empty and full, in light and dark.",
+    "page": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/screen-catalogue.html",
+    "markdown": "https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/screen-catalogue.md",
+    "facts": {
+      "What you build": "A library that draws all windows in every state off-screen, and says which ones have no picture",
+      "Kind": "Developer tool",
+      "Level": "Final-year project, open source",
+      "Size": "1 or 2 people, 3 to 4 months (a guess)",
+      "You need": "C# with WPF, WinForms, WinUI or Avalonia, GitHub Actions",
+      "Field": "Testing, user interfaces",
+      "Sources read": "5 existing tools, own use",
+      "Updated": "31 December 2026"
+    }
+  },
+  {
+    "title": "A checker for Urdu and other right-to-left text in user interfaces",
+    "summary": "Urdu in its usual script, Nastaliq, hangs below the line and needs more height than Latin letters. A field that was made for Latin text can be too small for it. Build a checker that puts real Urdu text into a page, looks at the drawn letters and reports what is cut off.",
+    "page": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/nastaliq-check.html",
+    "markdown": "https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/nastaliq-check.md",
+    "facts": {
+      "What you build": "A tool that puts real Urdu text into a page and reports what is cut off",
+      "Kind": "Developer tool",
+      "Level": "Final-year project",
+      "Size": "1 or 2 people, 3 months (a guess)",
+      "You need": "JavaScript or C#, and somebody who reads Urdu",
+      "Field": "Languages, user interfaces, accessibility",
+      "Sources read": "1 W3C document, 2 reports, 3 existing tools",
+      "Updated": "31 December 2026"
+    }
+  },
+  {
+    "title": "\"Where did this app put my files?\" for packaged Windows apps",
+    "summary": "Many packaged apps, from the Store or not, keep their settings in a private folder with a name such as Claude_pzs8sxrjxfjjc. People look in AppData, find nothing and lose data when they uninstall. A small tool could show the real place of everything one app has written.",
+    "page": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/packaged-app-finder.html",
+    "markdown": "https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/packaged-app-finder.md",
+    "facts": {
+      "What you build": "A window that shows where a packaged app keeps its files, and saves a copy of them",
+      "Kind": "Tool for people",
+      "Level": "Own product, final-year project",
+      "Size": "1 person, 4 to 8 weeks (a guess)",
+      "You need": "C#, C++ or Rust, Windows",
+      "Field": "Windows, storage",
+      "Sources read": "2 pages of Microsoft, 2 reports, 3 existing tools",
+      "Updated": "31 December 2026"
+    }
+  },
+  {
+    "title": "What does this installer leave behind? A public list for each release",
+    "summary": "You install a program, try it and remove it. Services, tasks, keys and folders can stay behind. A tool that measures this exists since November 2026; a public list with a way to repeat it was not found. Measure popular programs and publish what each version leaves.",
+    "page": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/install-footprint.html",
+    "markdown": "https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/install-footprint.md",
+    "facts": {
+      "What you build": "A public list of what popular programs leave on a PC after removal",
+      "Kind": "Data, developer tool",
+      "Level": "Final-year project",
+      "Size": "1 person, 2 to 3 months (a guess)",
+      "You need": "PowerShell or C#, and Windows Sandbox (not in Windows Home) or a virtual machine",
+      "Field": "Windows, software quality",
+      "Sources read": "3 existing tools",
+      "Updated": "31 December 2026"
+    }
+  },
+  {
+    "title": "A watcher for file formats that nobody documents",
+    "summary": "Useful tools read the files of other programs: chat histories, settings, caches. Nobody promises that these stay the same, and one update can break several tools at once. A watcher could learn how the files look, notice what is new and tell the authors before users do.",
+    "page": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/format-watcher.html",
+    "markdown": "https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/format-watcher.md",
+    "facts": {
+      "What you build": "A public history of the shapes of files that other tools depend on",
+      "Kind": "Developer tool, data",
+      "Level": "Final-year project, master's thesis",
+      "Size": "3 to 5 months (a guess); it grows with data",
+      "You need": "JSON in any language, CI for the runs",
+      "Field": "Data formats, software maintenance",
+      "Sources read": "1 request to a maker, 1 count, 4 existing tools",
+      "Updated": "31 December 2026"
+    }
+  },
+  {
+    "title": "Permission in plain words, with a read-back that people check",
+    "summary": "\"Let my accountant see the invoices until April.\" People can say what they want to allow, but settings pages ask for switches. Turn the sentence into a rule, say the rule back in plain words, and measure whether people notice when it is wrong.",
+    "page": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/permission-sentences.html",
+    "markdown": "https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/permission-sentences.md",
+    "facts": {
+      "What you build": "A reader for sentences about access, and a test of which read-back people check",
+      "Kind": "Research with a prototype",
+      "Level": "Master's thesis, final-year project",
+      "Size": "4 to 6 months (a guess)",
+      "You need": "Any language, 20 to 30 people for a study; a language model is optional",
+      "Field": "Security, human-computer interaction, language",
+      "Sources read": "6 papers, 1 standard",
+      "Updated": "31 December 2026"
+    }
+  },
+  {
+    "title": "Do people understand what they allow? A test bench for permission windows",
+    "summary": "AI tools that work on a PC ask \"Allow?\" again and again, and a window that comes often is easy to click away. Studies from 2026 counted how few dangerous requests people notice. Build a bench where makers put in their own window and learn what people understood.",
+    "page": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/permission-windows.html",
+    "markdown": "https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/permission-windows.md",
+    "facts": {
+      "What you build": "A page that shows permission windows during a task and measures what was understood",
+      "Kind": "Research with a prototype",
+      "Level": "Final-year project",
+      "Size": "2 people, 4 months (a guess)",
+      "You need": "A web page, simple statistics, 30 or more people",
+      "Field": "Security, human-computer interaction",
+      "Sources read": "4 papers, 1 study by a company, 1 existing program",
+      "Updated": "31 December 2026"
+    }
+  },
+  {
+    "title": "Handing work to another AI: briefs by rules against briefs by a model",
+    "summary": "When an AI conversation gets too long, the work goes on in a new one with a short brief. Most tools let a model write it. Rules can choose it from what was really said, for free. Inside one conversation both were compared; for a handover to a new one no comparison was found.",
+    "page": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/handover-briefs.html",
+    "markdown": "https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/handover-briefs.md",
+    "facts": {
+      "What you build": "An experiment: the same half-done tasks, handed over in five ways",
+      "Kind": "Research, measurement",
+      "Level": "Master's thesis, research",
+      "Size": "4 to 6 months (a guess)",
+      "You need": "Any language, statistics, some money for model calls or a local model",
+      "Field": "AI tools, evaluation",
+      "Sources read": "7 papers, 2 existing programs",
+      "Updated": "31 December 2026"
+    }
+  },
+  {
+    "title": "How long until an AI assistant answers a new fact correctly?",
+    "summary": "You publish something new. When does an assistant know it, and does it say it right? Companies measure when a page is first cited, and researchers how fast invented facts get in. No study was found that follows true facts for months and says whether the answer is right.",
+    "page": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/ai-answer-delay.html",
+    "markdown": "https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/ai-answer-delay.md",
+    "facts": {
+      "What you build": "Public data on when new facts are answered, and whether they are answered right",
+      "Kind": "Research, data",
+      "Level": "Final-year project, master's thesis",
+      "Size": "Starts small, needs 3 months of waiting (a guess)",
+      "You need": "Any language, a website, access to 3 to 5 assistants",
+      "Field": "Search, AI assistants",
+      "Sources read": "4 studies by companies, 1 paper",
+      "Updated": "31 December 2026"
+    }
+  },
+  {
+    "title": "try for Windows: see what a command would change before it does",
+    "summary": "On Linux, try runs a command, shows every file it would change and asks whether to keep that. For Windows there is a first tool that does it for one folder. Still missing is the warning that matters most: this command also wrote somewhere else.",
+    "page": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/try-for-windows.html",
+    "markdown": "https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/try-for-windows.md",
+    "facts": {
+      "What you build": "A command that runs another one in a copy, shows what it would change, and warns about changes elsewhere",
+      "Kind": "Developer tool, systems",
+      "Level": "Master's thesis, final-year project",
+      "Size": "4 to 6 months (a guess). The hardest one here",
+      "You need": "C#, C++, Rust or Go, and interest in how Windows opens files",
+      "Field": "Operating systems, security",
+      "Sources read": "6 existing tools, 3 documents",
+      "Updated": "31 December 2026"
+    }
+  }
+]

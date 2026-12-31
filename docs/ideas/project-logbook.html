@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A project logbook that writes its own first draft | Project idea</title>
+<meta name="description" content="Some universities want a weekly log of a final-year project, and it is easy to write it only at the end. The commits, the opened files and the notes of the week already say what happened; a program can put them in order and ask the two questions it cannot answer.">
+<link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/project-logbook.html">
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/project-logbook.md">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Twinstance">
+<meta property="og:title" content="A project logbook that writes its own first draft">
+<meta property="og:description" content="Some universities want a weekly log of a final-year project, and it is easy to write it only at the end. The commits, the opened files and the notes of the week already say what happened; a program can put them in order and ask the two questions it cannot answer.">
+<meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/project-logbook.html">
+<meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-ideas.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Project ideas: the list of all titles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131a21" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/project-logbook.html",
+      "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/project-logbook.html",
+      "headline": "A project logbook that writes its own first draft",
+      "description": "Some universities want a weekly log of a final-year project, and it is easy to write it only at the end. The commits, the opened files and the notes of the week already say what happened; a program can put them in order and ask the two questions it cannot answer.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-31",
+      "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
+      "author": { "@type": "Person", "name": "Ahsan Ilyas", "url": "https://github.com/ahsanilya-s" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Twinstance", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/" },
+        { "@type": "ListItem", "position": 2, "name": "Project ideas", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/" },
+        { "@type": "ListItem", "position": 3, "name": "A project logbook that writes its own first draft", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/project-logbook.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="name" href="../">Twinstance</a>
+  <nav aria-label="Site">
+    <a href="../">Home</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../usage-limits.html">Usage limits</a>
+    <a href="../compare.html">Compare</a>
+    <a href="../notes/">Notes</a>
+    <a href="./" aria-current="true">Ideas</a>
+    <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page">
+<div class="head">
+<p class="crumb"><a href="./">Project ideas</a></p>
+<h1>A project logbook that writes its own first draft</h1>
+<p>Some universities want a weekly log of a final-year project, and it is easy to write it only at the end. The commits, the opened files and the notes of the week already say what happened; a program can put them in order and ask the two questions it cannot answer.</p>
+</div>
+<aside class="facts">
+<dl>
+<dt>What you build</dt><dd>A weekly page from commits and files, with the two questions only you can answer</dd>
+<dt>Kind</dt><dd>Tool for people</dd>
+<dt>Level</dt><dd>Final-year project</dd>
+<dt>Size</dt><dd>1 person, 2 to 3 months (a guess)</dd>
+<dt>You need</dt><dd>Git and any language</dd>
+<dt>Field</dt><dd>Education, developer tools</dd>
+<dt>Sources read</dt><dd>1 university guide, 2 existing tools</dd>
+</dl>
+<nav aria-label="On this page">
+<ul>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#is-it-real">Is it real?</a></li>
+<li><a href="#what-exists">What exists</a></li>
+<li><a href="#first-version">First version</a></li>
+<li><a href="#questions-worth-answering">Questions worth answering</a></li>
+<li><a href="#hard-parts">Hard parts</a></li>
+<li><a href="#start-from-here">Start from here</a></li>
+<li><a href="#what-could-go-wrong">What could go wrong</a></li>
+</ul></nav>
+<p><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/ideas/project-logbook.md">Read or correct it on GitHub</a></p>
+</aside>
+<div class="text">
+<h2 id="the-problem">The problem</h2>
+<p>A log is meant to show how the work went: what was tried, what failed, what was decided and why. Written at the end from memory, it shows only what is left.</p>
+<h2 id="is-it-real">Is it real?</h2>
+<p>Sussex asks for <a href="https://www.sussex.ac.uk/ei/internal/forstudents/informatics/undergraduate/finalyearprojects/informationforstudents">a weekly record of the work</a> in its final-year projects, as an appendix to the report, with a meeting with the supervisor at least every two weeks. Your own university has its own rule: read it first, the format differs.</p>
+<p>Not checked: how many universities ask for it, and whether anybody reads it. Ask your supervisor what they look for in one.</p>
+<h2 id="what-exists">What exists</h2>
+<ul>
+<li><a href="https://github.com/Apurba94/weekly-report">weekly-report</a> (October 2026, MIT) writes a weekly page from the commits and notes of several repositories, with room for plans and for what is in the way.</li>
+<li><a href="https://github.com/ekyaaa/git_trace">GitTrace</a> (2026, MIT) makes the logbook of an internship from commits, with a calendar and files for Word and Excel. A model writes the text.</li>
+</ul>
+<p><b>Missing:</b> what did <b>not</b> work, what was decided, and why.</p>
+<h2 id="first-version">First version</h2>
+<ol>
+<li>Take a week. Collect commits, changed files and notes; weekly-report does this already.</li>
+<li>Group them by part of the project, and leave out what is only layout or generated.</li>
+<li>Find what was given up: a branch without a merge, a file that came and went, a commit that was taken back.</li>
+<li>Ask two questions: &quot;Why did you drop this?&quot; and &quot;What will you do next week?&quot;</li>
+<li>Write one page: done, tried and dropped, decided, next. The student changes it before it is saved.</li>
+</ol>
+<h2 id="questions-worth-answering">Questions worth answering</h2>
+<ul>
+<li>Which failed attempts can be found in a repository, and which leave no trace? Take five finished projects whose authors you can ask.</li>
+<li>Does a page with two questions every week lead to more recorded decisions than an empty page? Compare two groups over a month.</li>
+<li>How much of the draft do people change? The part they rewrite is the part the tool does not understand.</li>
+</ul>
+<h2 id="hard-parts">Hard parts</h2>
+<ul>
+<li>Commit messages such as &quot;fix&quot; say nothing. The changed files say more.</li>
+<li>A log that looks perfect and that nobody thought about is worth nothing. The questions matter more than the text.</li>
+<li>Some universities want it handwritten or signed each week.</li>
+</ul>
+<h2 id="start-from-here">Start from here</h2>
+<ul>
+<li><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/docs/dev/DEVLOG.md">DEVLOG.md</a> is a log of this project, with what went wrong in it</li>
+<li><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Core/Work/Brief.State.cs">Brief.State.cs</a> tells finished from cut-off work, <a href="../notes/brief-without-a-model.html">with the rules explained</a></li>
+<li><a href="ai-use-statement.html">A statement on AI use</a> needs the same weekly data. Both together make one good project</li>
+</ul>
+<h2 id="what-could-go-wrong">What could go wrong</h2>
+<p>It becomes a tool that produces text to please somebody. Measure it by the decisions people can still explain after three months.</p>
+</div>
+</main>
+
+<footer>
+  <p>By <a rel="author" href="https://github.com/ahsanilya-s">Ahsan Ilyas</a>, software engineer, open to remote work: <a rel="me" href="https://ahsanilyas.me">ahsanilyas.me</a> &middot; <a rel="me" href="https://www.linkedin.com/in/sheikhahsanilyas">LinkedIn</a></p>
+  <p>MIT licence: use, change and publish it, also in your own project &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a mistake</a> &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> &middot; Page updated 31 December 2026</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

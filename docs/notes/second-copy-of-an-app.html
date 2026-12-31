@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run a second copy of an Electron app with its own sign-in | Note</title>
+<meta name="description" content="An Electron or Chromium app keeps its sign-in, settings and cache in one data folder. Start it with another folder and you have a second, separate copy of the installed app. What stays shared is the part that takes the work.">
+<link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/second-copy-of-an-app.html">
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/notes/second-copy-of-an-app.md">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Twinstance">
+<meta property="og:title" content="Run a second copy of an Electron app with its own sign-in">
+<meta property="og:description" content="An Electron or Chromium app keeps its sign-in, settings and cache in one data folder. Start it with another folder and you have a second, separate copy of the installed app. What stays shared is the part that takes the work.">
+<meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/second-copy-of-an-app.html">
+<meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-notes.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Engineering notes: the list of all titles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131a21" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/second-copy-of-an-app.html",
+      "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/second-copy-of-an-app.html",
+      "headline": "Run a second copy of an Electron app with its own sign-in",
+      "description": "An Electron or Chromium app keeps its sign-in, settings and cache in one data folder. Start it with another folder and you have a second, separate copy of the installed app. What stays shared is the part that takes the work.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-31",
+      "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
+      "author": { "@type": "Person", "name": "Ahsan Ilyas", "url": "https://github.com/ahsanilya-s" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Twinstance", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/" },
+        { "@type": "ListItem", "position": 2, "name": "Engineering notes", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/" },
+        { "@type": "ListItem", "position": 3, "name": "Run a second copy of an Electron app with its own sign-in", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/second-copy-of-an-app.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="name" href="../">Twinstance</a>
+  <nav aria-label="Site">
+    <a href="../">Home</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../usage-limits.html">Usage limits</a>
+    <a href="../compare.html">Compare</a>
+    <a href="./" aria-current="true">Notes</a>
+    <a href="../ideas/">Ideas</a>
+    <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page">
+<div class="head">
+<p class="crumb"><a href="./">Engineering notes</a></p>
+<h1>Run a second copy of an Electron app with its own sign-in</h1>
+<p>An Electron or Chromium app keeps its sign-in, settings and cache in one data folder. Start it with another folder and you have a second, separate copy of the installed app. What stays shared is the part that takes the work.</p>
+</div>
+<aside class="facts">
+<dl>
+<dt>What it solves</dt><dd>One app, two accounts at the same time, without a second Windows user or a copied program</dd>
+<dt>Works with</dt><dd>Apps made with Electron or Chromium that accept <code>--user-data-dir</code></dd>
+<dt>Code</dt><dd><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Core/Launcher.cs">Launcher.cs</a>, <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Core/ProcessMonitor.cs">ProcessMonitor.cs</a></dd>
+<dt>Tested</dt><dd>Windows 11 build 26300 with Claude Desktop 20.3155.1 to 20.10192.1</dd>
+</dl>
+<nav aria-label="On this page">
+<ul>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#what-works">What works</a></li>
+<li><a href="#what-is-still-shared">What is still shared</a></li>
+<li><a href="#details-that-cost-time">Details that cost time</a></li>
+<li><a href="#limits">Limits</a></li>
+<li><a href="#take-along">Take along</a></li>
+</ul></nav>
+<p><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/notes/second-copy-of-an-app.md">Read or correct it on GitHub</a></p>
+</aside>
+<div class="text">
+<h2 id="the-problem">The problem</h2>
+<p>You have a work account and a personal one, and the app knows only one sign-in. Signing out and in again costs minutes and loses your place. A second start of the app only brings the first window forward: it finds that it is already running, hands over and ends.</p>
+<h2 id="what-works">What works</h2>
+<pre><code>&amp; 'C:\path\to\app.exe' --user-data-dir=&quot;D:\AppData\second&quot;</code></pre>
+<p>The switch belongs to <a href="https://chromium.googlesource.com/chromium/src/+/HEAD/docs/user_data_dir.md">Chromium</a>, and Electron apps have it from there. Sign-in, settings, cache and extensions are in that folder. So is the mark that says &quot;I am already running&quot;: with its own folder the second copy does not see the first.</p>
+<p>It is the installed app, unchanged. It gets its updates as before.</p>
+<h2 id="what-is-still-shared">What is still shared</h2>
+<p>This list is the real work. A copy with its own folder is not a copy with its own everything:</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Shared by all copies</th><th scope="col">What happens</th><th scope="col">What helps</th></tr></thead>
+<tbody>
+<tr><td>Taskbar button</td><td>Both windows sit under one icon</td><td><a href="taskbar-button.html">An ID for each window</a></td></tr>
+<tr><td>Links such as <code>app://</code></td><td>A sign-in in the browser ends in the first copy</td><td><a href="links-to-the-right-window.html">A program that sends them on</a></td></tr>
+<tr><td>Updates</td><td>All copies are closed, only the first is started again</td><td>Start it again when a newer version is there, below</td></tr>
+<tr><td>Global shortcuts, &quot;start with Windows&quot;, tray icon</td><td>One of each</td><td>Tell people</td></tr>
+<tr><td>Folders outside the data folder, such as <code>~/.app</code></td><td>Both copies write there</td><td>An environment variable, if the app has one</td></tr>
+</tbody></table></div>
+<h2 id="details-that-cost-time">Details that cost time</h2>
+<ul>
+<li><b>Try the switch with every version.</b> Some versions of Claude Desktop ignored it (<a href="https://github.com/anthropics/claude-code/issues/103068">#103068</a>). The second copy then opened the first account, which looks as if two accounts had been mixed up. Twinstance knows these versions and does not start them.</li>
+<li><b>Which copy is which?</b> The title is the same. Read the command line of each process and look for its folder. The helper processes have <code>--type=</code> in theirs and are no copy of their own.</li>
+<li><b>Clean the environment.</b> If a tool made with Electron starts the app, variables such as <code>ELECTRON_RUN_AS_NODE</code> come along and the app behaves strangely.</li>
+<li><b>Quit it as Windows does.</b> An app that lives in the notification area only hides its window on <code>WM_CLOSE</code>. <code>WM_QUERYENDSESSION</code> and <code>WM_ENDSESSION</code> are what an app gets when the person signs out: it saves and ends, here within about two seconds. Never end the process by force.</li>
+<li><b>A copy that was closed by an update</b> is told from one the person closed by evidence: it ended without being asked, and within two minutes a newer version is installed and no old one runs. <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Core/UpdateWatch.cs">UpdateWatch.cs</a> is about 50 lines.</li>
+<li><b>A packaged app may put the folder somewhere else.</b> See <a href="packaged-app-files.html">where such files are</a>.</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Every copy takes its own memory, for an app of this kind often several hundred MB.</li>
+<li>The switch is not a promise of the app's maker. It can go with any version.</li>
+<li>Follow the terms of the service: two accounts of your own are not the same as one account for two people.</li>
+</ul>
+<h2 id="take-along">Take along</h2>
+<p>Starting the second copy took a minute. Making it feel like an app of its own took the rest: taskbar, links, updates, quitting. When you judge an idea, look for that rest first. It is the product.</p>
+</div>
+</main>
+
+<footer>
+  <p>By <a rel="author" href="https://github.com/ahsanilya-s">Ahsan Ilyas</a>, software engineer, open to remote work: <a rel="me" href="https://ahsanilyas.me">ahsanilyas.me</a> &middot; <a rel="me" href="https://www.linkedin.com/in/sheikhahsanilyas">LinkedIn</a></p>
+  <p>MIT licence: use, change and publish it, also in your own project &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a mistake</a> &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> &middot; Page updated 31 December 2026</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

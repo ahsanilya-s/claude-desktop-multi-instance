@@ -20,9 +20,12 @@ public static class Log
                 Directory.CreateDirectory(Path.GetDirectoryName(File)!);
                 if (System.IO.File.Exists(File) && new FileInfo(File).Length > 512 * 1024)
                 {
-                    System.IO.File.Copy(File, File + ".old", true); System.IO.File.Delete(File);
+                    System.IO.File.Copy(File, File + ".old", true);
+                    System.IO.File.Delete(File);
                 }
-                System.IO.File.AppendAllText(File, $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} {Clean(message)}{Environment.NewLine}");
+                System.IO.File.AppendAllText(
+                    File,
+                    $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} {Clean(message)}{Environment.NewLine}");
             }
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>try for Windows: see what a command would change before it does</title>
+<meta name="description" content="On Linux, try runs a command, shows every file it would change and asks whether to keep that. For Windows there is a first tool that does it for one folder. Still missing is the warning that matters most: this command also wrote somewhere else.">
+<link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/try-for-windows.html">
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/try-for-windows.md">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Twinstance">
+<meta property="og:title" content="try for Windows: see what a command would change before it does">
+<meta property="og:description" content="On Linux, try runs a command, shows every file it would change and asks whether to keep that. For Windows there is a first tool that does it for one folder. Still missing is the warning that matters most: this command also wrote somewhere else.">
+<meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/try-for-windows.html">
+<meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-ideas.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Project ideas: the list of all titles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131a21" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/try-for-windows.html",
+      "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/try-for-windows.html",
+      "headline": "try for Windows: see what a command would change before it does",
+      "description": "On Linux, try runs a command, shows every file it would change and asks whether to keep that. For Windows there is a first tool that does it for one folder. Still missing is the warning that matters most: this command also wrote somewhere else.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-31",
+      "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
+      "author": { "@type": "Person", "name": "Ahsan Ilyas", "url": "https://github.com/ahsanilya-s" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Twinstance", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/" },
+        { "@type": "ListItem", "position": 2, "name": "Project ideas", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/" },
+        { "@type": "ListItem", "position": 3, "name": "try for Windows: see what a command would change before it does", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/try-for-windows.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="name" href="../">Twinstance</a>
+  <nav aria-label="Site">
+    <a href="../">Home</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../usage-limits.html">Usage limits</a>
+    <a href="../compare.html">Compare</a>
+    <a href="../notes/">Notes</a>
+    <a href="./" aria-current="true">Ideas</a>
+    <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page">
+<div class="head">
+<p class="crumb"><a href="./">Project ideas</a></p>
+<h1><code>try</code> for Windows: see what a command would change before it does</h1>
+<p>On Linux, <code>try</code> runs a command, shows every file it would change and asks whether to keep that. For Windows there is a first tool that does it for one folder. Still missing is the warning that matters most: this command also wrote somewhere else.</p>
+</div>
+<aside class="facts">
+<dl>
+<dt>What you build</dt><dd>A command that runs another one in a copy, shows what it would change, and warns about changes elsewhere</dd>
+<dt>Kind</dt><dd>Developer tool, systems</dd>
+<dt>Level</dt><dd>Master's thesis, final-year project</dd>
+<dt>Size</dt><dd>4 to 6 months (a guess). The hardest one here</dd>
+<dt>You need</dt><dd>C#, C++, Rust or Go, and interest in how Windows opens files</dd>
+<dt>Field</dt><dd>Operating systems, security</dd>
+<dt>Sources read</dt><dd>6 existing tools, 3 documents</dd>
+</dl>
+<nav aria-label="On this page">
+<ul>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#is-it-real">Is it real?</a></li>
+<li><a href="#what-exists">What exists</a></li>
+<li><a href="#first-version">First version</a></li>
+<li><a href="#questions-worth-answering">Questions worth answering</a></li>
+<li><a href="#hard-parts">Hard parts</a></li>
+<li><a href="#start-from-here">Start from here</a></li>
+<li><a href="#what-could-go-wrong">What could go wrong</a></li>
+</ul></nav>
+<p><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/ideas/try-for-windows.md">Read or correct it on GitHub</a></p>
+</aside>
+<div class="text">
+<h2 id="the-problem">The problem</h2>
+<p>&quot;This script cleans the build.&quot; It also deletes your notes. You find out afterwards. An assistant that works for you runs one command after the other, and few people read them all.</p>
+<h2 id="is-it-real">Is it real?</h2>
+<ul>
+<li><a href="https://github.com/binpash/try">try</a> has more than 5,500 stars. It works on Linux only.</li>
+<li>Claude Code can take its own changes to files back, but a file that <a href="https://code.claude.com/docs/en/checkpointing">only a command has changed</a> stays as it is.</li>
+</ul>
+<h2 id="what-exists">What exists</h2>
+<ul>
+<li><a href="https://github.com/artemkill0/FolderSandbox">FolderSandbox</a> (December 2026, GPL-3.0) runs a command in a copy of a folder, shows what is new, changed and deleted, and takes over what you choose. Its description says nothing about changes outside the folder.</li>
+<li><a href="https://github.com/0xBitrot/holt">Holt</a> (December 2026) redirects files and registry keys with a driver and can list them afterwards. On a PC with Secure Boot, Microsoft has to sign that driver first.</li>
+<li><a href="https://github.com/sandboxie-plus/Sandboxie">Sandboxie</a> keeps programs in a box, also with a driver, for people who know what they do.</li>
+<li><a href="https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/">Windows Sandbox</a> is a whole second Windows that forgets everything. You can share a folder with it, and then changes there are real. Windows Home does not have it.</li>
+<li><a href="https://github.com/microsoft/AttackSurfaceAnalyzer">Attack Surface Analyzer</a> compares a PC before and after an installation. The change has happened by then.</li>
+</ul>
+<p><b>Missing:</b> one command, in one folder, without a driver, that says what it could <b>not</b> keep in the copy.</p>
+<h2 id="first-version">First version</h2>
+<ol>
+<li>Run the command in a copy of the folder. List what is new, changed and deleted, deleted first. FolderSandbox does this: build on it (mind its licence), or write a small one to learn how. Work that is not committed yet belongs into the copy too.</li>
+<li><b>Watch the rest.</b> Put all child processes into one job object, follow the events of file access, and warn: &quot;this one also wrote to <code>C:\Users\you\.ssh</code>&quot;.</li>
+<li>Keep, throw away, or keep only some.</li>
+<li><b>Say what it cannot see:</b> what went to a server, and in the first version the registry.</li>
+<li>Run it over many real commands and publish the table.</li>
+</ol>
+<h2 id="questions-worth-answering">Questions worth answering</h2>
+<ul>
+<li>Of 200 commands from real build and clean-up scripts, how many change something outside their folder? This number says whether a copy of the folder is enough.</li>
+<li>How long does the copy take for projects of 100 MB, 1 GB and 10 GB? ReFS can <a href="https://learn.microsoft.com/en-us/windows-server/storage/refs/block-cloning">share blocks between copies</a>; try with and without.</li>
+<li>Do people decide differently when they see the list first? Let them judge ten commands with and without it.</li>
+</ul>
+<h2 id="hard-parts">Hard parts</h2>
+<ul>
+<li>A command that asks a server cannot be undone. Say so before it runs.</li>
+<li>Programs that know their full path go round the copy. They are the reason for the watch.</li>
+<li>Calling something &quot;safe&quot; makes people careless. Choose the words with care: this shows changes, it does not keep out an attacker.</li>
+</ul>
+<h2 id="start-from-here">Start from here</h2>
+<ul>
+<li><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/samples/OutsidePackage.cs">OutsidePackage.cs</a> and <a href="../notes/packaged-app-files.html">the note</a>: Windows itself redirects files for packaged apps. Learn from how it does that</li>
+<li><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Core/Work/JsonLines.cs">Lines.Read</a> if you want to try your tool with the commands an assistant really ran</li>
+</ul>
+<h2 id="what-could-go-wrong">What could go wrong</h2>
+<p>You spend five months on redirecting every file. A copy and a good warning are dull, and they help much sooner.</p>
+</div>
+</main>
+
+<footer>
+  <p>By <a rel="author" href="https://github.com/ahsanilya-s">Ahsan Ilyas</a>, software engineer, open to remote work: <a rel="me" href="https://ahsanilyas.me">ahsanilyas.me</a> &middot; <a rel="me" href="https://www.linkedin.com/in/sheikhahsanilyas">LinkedIn</a></p>
+  <p>MIT licence: use, change and publish it, also in your own project &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a mistake</a> &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> &middot; Page updated 31 December 2026</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

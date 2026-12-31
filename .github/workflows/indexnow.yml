@@ -1,0 +1,51 @@
+# Tells the search engines that take part in IndexNow (Bing and others) which pages are new or changed, once they are
+# online. Started by hand, it names every page. Google does not take part; it reads docs/sitemap.xml.
+# The key is public: it only shows that the sender owns the site. https://www.indexnow.org/documentation
+name: Tell search engines
+
+on:
+  workflow_run:
+    workflows: [pages-build-deployment]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: read
+
+jobs:
+  tell:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE: https://ahsanilya-s.github.io/claude-desktop-multi-instance/
+      KEY: c54ab430e9072303ebcfe465edaf0e15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: List the pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            sed -n 's|.*<loc>\(.*\)</loc>.*|\1|p' docs/sitemap.xml > pages.txt
+          else
+            # What changed between the last two times the website was put online.
+            gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=2" --jq '.[].sha' > online.txt
+            git diff --name-only "$(sed -n 2p online.txt)" "$(sed -n 1p online.txt)" -- 'docs/*.html' ':!docs/404.html' |
+              sed -e 's|^docs/||' -e 's|index\.html$||' -e "s|^|$SITE|" > pages.txt
+          fi
+          cat pages.txt
+
+      - name: Send them
+        run: |
+          if [ ! -s pages.txt ]; then echo 'No page changed.'; exit 0; fi
+          jq -Rn --arg key "$KEY" --arg at "$SITE$KEY.txt" \
+            '{ host: "ahsanilya-s.github.io", key: $key, keyLocation: $at, urlList: [inputs] }' < pages.txt > body.json
+          curl -sS -o answer.txt -w 'Answer: %{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' \
+            --data @body.json https://api.indexnow.org/indexnow
+          cat answer.txt

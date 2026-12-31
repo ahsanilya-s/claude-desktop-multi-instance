@@ -9,8 +9,9 @@ using Twinstance.Core;
 namespace Twinstance.Tests;
 
 /// <summary>
-/// Random sharing, stopping and reading by three accounts, next to a simple model of who may read what. Every conversation,
-/// note and task has a word of its own. An answer must never hold the word of something the asker may not read.
+/// Random sharing, stopping and reading by three accounts, next to a simple model of who may read what. Every
+/// conversation, note and task has a word of its own. An answer must never hold the word of something the asker may
+/// not read.
 /// </summary>
 internal static class RandomSharing
 {
@@ -19,6 +20,7 @@ internal static class RandomSharing
     {
         public string Owner = "", Reader = "", Project = "", Conv = "", Root = "";
     }
+
     public static int Run(int seed, int rounds, int steps)
     {
         var bad = 0;
@@ -40,17 +42,23 @@ internal static class RandomSharing
             var words = new Dictionary<string, (string Owner, string Project, string Conv)>();
             var number = 0;
             foreach (var key in keys)
+            {
                 foreach (var folder in folders)
+                {
                     for (var k = r.Next(1, 3); k > 0; k--)
                     {
                         var w = "mk" + ++number + "q";
-                        var t = new WorkTests.Talk(folder, DateTime.UtcNow.AddHours(-r.Next(3,
-                            90))).Person($"Please do {w} for the shop").Tool("Edit", new { file_path = $@"{folder}\{w}.ts" }).Tool("Bash",
-                            new { command = w, description = $"Check {w}" }).Claude($"Did {w} as asked.");
+                        var t = new WorkTests.Talk(folder, DateTime.UtcNow.AddHours(-r.Next(3, 90)))
+                            .Person($"Please do {w} for the shop")
+                            .Tool("Edit", new { file_path = $@"{folder}\{w}.ts" })
+                            .Tool("Bash", new { command = w, description = $"Check {w}" })
+                            .Claude($"Did {w} as asked.");
                         if (r.Next(3) == 0) t.Limit(DateTime.UtcNow.AddHours(1));
                         pc.Add(Array.IndexOf(keys, key) + 1, key, $"Work {w} here", t, false, folder);
                         words[w] = (key, folder, "?");
                     }
+                }
+            }
             var all = pc.Desk.All();
             foreach (var c in all)
             {
@@ -58,20 +66,36 @@ internal static class RandomSharing
                 words[w] = (c.Owner, c.Root, c.Id);
             }
             var model = new List<G>();
-            bool In(string inner, string outer) => inner.Equals(outer, StringComparison.OrdinalIgnoreCase)
+
+            bool In(string inner, string outer) =>
+                inner.Equals(outer, StringComparison.OrdinalIgnoreCase)
                 || inner.StartsWith(outer + "\\", StringComparison.OrdinalIgnoreCase);
-            bool May(string who, Conversation c) => who == c.Owner
-                || model.Any(g => g.Owner == c.Owner && g.Reader == who
-                && (g.Conv.Length > 0 ? g.Conv == c.Id : g.Project.Length == 0 || In(c.Root, g.Project)));
-            bool Sees(string who, string owner, string project) => who == owner
-                || model.Any(g => g.Owner == owner && g.Reader == who && g.Conv.Length == 0 && (g.Project.Length == 0 || In(project, g.Project)));
+
+            bool May(string who, Conversation c) =>
+                who == c.Owner
+                || model.Any(g =>
+                    g.Owner == c.Owner
+                    && g.Reader == who
+                    && (g.Conv.Length > 0 ? g.Conv == c.Id : g.Project.Length == 0 || In(c.Root, g.Project)));
+
+            bool Sees(string who, string owner, string project) =>
+                who == owner
+                || model.Any(g =>
+                    g.Owner == owner
+                    && g.Reader == who
+                    && g.Conv.Length == 0
+                    && (g.Project.Length == 0 || In(project, g.Project)));
+
             void Give(string owner, string reader, Reach reach, Conversation item, string project)
             {
-                var g = reach == Reach.Conversation ? new G { Owner = owner, Reader = reader, Conv = item.Id, Root = item.Root }
+                var g = reach == Reach.Conversation
+                    ? new G { Owner = owner, Reader = reader, Conv = item.Id, Root = item.Root }
                     : new G { Owner = owner, Reader = reader, Project = reach == Reach.Everything ? "" : project };
-                model.RemoveAll(x => x.Owner == g.Owner && x.Reader == g.Reader && x.Conv == g.Conv && x.Project == g.Project);
+                model.RemoveAll(x =>
+                    x.Owner == g.Owner && x.Reader == g.Reader && x.Conv == g.Conv && x.Project == g.Project);
                 model.Add(g);
             }
+
             var log = new List<string>();
             string Nr(string key) => "Claude " + (Array.IndexOf(keys, key) + 1);
             for (var s = 0; s < steps; s++)
@@ -92,7 +116,8 @@ internal static class RandomSharing
                 {
                     asked++;
                     shown = q;
-                    if (choose != null && !(choose == Reach.Conversation && q.Item == null)) q.Reach = choose.Value;
+                    if (choose != null && !(choose == Reach.Conversation && q.Item == null))
+                        q.Reach = choose.Value;
                     q.BothWays = both;
                     return Task.FromResult(yes);
                 };
@@ -108,11 +133,25 @@ internal static class RandomSharing
                     string code = "";
                     switch (what)
                     {
-                        case 0: say = $"share with {Nr(other)}"; break;
-                        case 1: say = $"share this conversation with {Nr(other)}"; reach = Reach.Conversation; break;
-                        case 2: say = $"share everything with {Nr(other)}"; reach = Reach.Everything; break;
-                        case 3: item = One(own.ToArray()); say = $"share {item.Code} with {Nr(other)}"; reach = Reach.Conversation; break;
-                        case 4: say = $"let {Nr(other)} read this project"; break;
+                        case 0:
+                            say = $"share with {Nr(other)}";
+                            break;
+                        case 1:
+                            say = $"share this conversation with {Nr(other)}";
+                            reach = Reach.Conversation;
+                            break;
+                        case 2:
+                            say = $"share everything with {Nr(other)}";
+                            reach = Reach.Everything;
+                            break;
+                        case 3:
+                            item = One(own.ToArray());
+                            say = $"share {item.Code} with {Nr(other)}";
+                            reach = Reach.Conversation;
+                            break;
+                        case 4:
+                            say = $"let {Nr(other)} read this project";
+                            break;
                         default:
                             item = One(own.ToArray());
                             code = Regex.Match(item.Title, @"mk\d+q").Value;
@@ -121,14 +160,30 @@ internal static class RandomSharing
                             break;
                     }
                     var project = item != me ? item.Root : me.Root;
-                    bool covered = reach == Reach.Conversation ? model.Any(g => g.Owner == who && g.Reader == other
-                        && (g.Conv.Length > 0 ? g.Conv == item.Id : g.Project.Length == 0 || In(project, g.Project)))
-                        : model.Any(g => g.Owner == who && g.Reader == other && g.Conv.Length == 0
-                        && (g.Project.Length == 0 || (reach == Reach.Project && In(project, g.Project))));
+                    bool covered = reach == Reach.Conversation
+                        ? model.Any(g =>
+                            g.Owner == who
+                            && g.Reader == other
+                            && (g.Conv.Length > 0
+                                ? g.Conv == item.Id
+                                : g.Project.Length == 0 || In(project, g.Project)))
+                        : model.Any(g =>
+                            g.Owner == who
+                            && g.Reader == other
+                            && g.Conv.Length == 0
+                            && (g.Project.Length == 0 || (reach == Reach.Project && In(project, g.Project))));
                     then = () =>
                     {
-                        if (covered) { if (asked > 0) why = "asked though it may already"; return; }
-                        if (asked != 1) { why = "did not ask"; return; }
+                        if (covered)
+                        {
+                            if (asked > 0) why = "asked though it may already";
+                            return;
+                        }
+                        if (asked != 1)
+                        {
+                            why = "did not ask";
+                            return;
+                        }
                         if (shown!.Owner != who || shown.Reader != other) why = "asked for the wrong side";
                         if (!yes) return;
                         var given = choose ?? reach;
@@ -146,31 +201,54 @@ internal static class RandomSharing
                     var back = false;
                     switch (what)
                     {
-                        case 0: say = "stop"; to = keys.Where(k => k != who).ToList(); break;
-                        case 1: say = $"stop with {Nr(other)}"; break;
-                        case 2: say = $"stop sharing this conversation with {Nr(other)}"; extent = Reach.Conversation; break;
-                        case 3: say = "stop everything"; to = keys.Where(k => k != who).ToList(); extent = Reach.Everything; break;
+                        case 0:
+                            say = "stop";
+                            to = keys.Where(k => k != who).ToList();
+                            break;
+                        case 1:
+                            say = $"stop with {Nr(other)}";
+                            break;
+                        case 2:
+                            say = $"stop sharing this conversation with {Nr(other)}";
+                            extent = Reach.Conversation;
+                            break;
+                        case 3:
+                            say = "stop everything";
+                            to = keys.Where(k => k != who).ToList();
+                            extent = Reach.Everything;
+                            break;
                         case 4:
                             item = One(own.ToArray());
                             say = $"stop {item.Code}";
                             to = keys.Where(k => k != who).ToList();
                             extent = Reach.Conversation;
                             break;
-                        case 5: say = $"stop both with {Nr(other)}"; back = true; break;
+                        case 5:
+                            say = $"stop both with {Nr(other)}";
+                            back = true;
+                            break;
                         default:
                             item = One(own.ToArray());
                             say = $"stop sharing the {Regex.Match(item.Title, @"mk\d+q").Value} work with {Nr(other)}";
                             extent = Reach.Conversation;
                             break;
                     }
-                    bool Touches(G g) => extent == Reach.Everything || (g.Conv.Length == 0 && g.Project.Length == 0)
-                        || (extent == Reach.Conversation ? (g.Conv.Length > 0 ? g.Conv == item.Id : In(item.Root, g.Project)) : g.Conv.Length > 0
-                        ? g.Conv == me.Id || In(g.Root, me.Root) || In(me.Root, g.Root) : In(g.Project, me.Root) || In(me.Root, g.Project));
+
+                    bool Touches(G g) =>
+                        extent == Reach.Everything
+                        || (g.Conv.Length == 0 && g.Project.Length == 0)
+                        || (extent == Reach.Conversation
+                            ? (g.Conv.Length > 0 ? g.Conv == item.Id : In(item.Root, g.Project))
+                            : g.Conv.Length > 0 ? g.Conv == me.Id || In(g.Root, me.Root) || In(me.Root, g.Root)
+                            : In(g.Project, me.Root) || In(me.Root, g.Project));
+
                     then = () =>
                     {
                         if (asked > 0) why = "a stop asked something";
-                        model.RemoveAll(g => Touches(g) && ((g.Owner == who && to.Contains(g.Reader))
-                            || (back && g.Reader == who && to.Contains(g.Owner))));
+                        model.RemoveAll(g =>
+                            Touches(g)
+                            && ((g.Owner == who && to.Contains(g.Reader))
+                                || (back && g.Reader == who && to.Contains(g.Owner))));
                     };
                 }
                 else if (op < 72)
@@ -178,12 +256,21 @@ internal static class RandomSharing
                     // go on with or look into another one
                     var target = One(all.Where(c => c != me).ToArray());
                     var kind = r.Next(4);
-                    say = kind == 0 ? $"read {target.Code}" : kind == 1 ? $"read {target.Code} files" : $"continue {target.Code}";
+                    say =
+                        kind == 0 ? $"read {target.Code}"
+                        : kind == 1 ? $"read {target.Code} files"
+                        : $"continue {target.Code}";
                     var may = May(who, target);
                     then = () =>
                     {
-                        if (may) { if (asked > 0) why = "asked though it may"; }
-                        else if (asked != 1) why = "did not ask";
+                        if (may)
+                        {
+                            if (asked > 0) why = "asked though it may";
+                        }
+                        else if (asked != 1)
+                        {
+                            why = "did not ask";
+                        }
                         else
                         {
                             if (shown!.Owner != target.Owner || shown.Reader != who || shown.Item != target)
@@ -200,8 +287,9 @@ internal static class RandomSharing
                 }
                 else if (op < 80)
                 {
-                    say = One("continue", $"continue from {Nr(other)}",
-                        "go on with the newest"); // the newest of the others here: the model only looks at what is asked for and given
+                    // "The newest" is the newest of the others here: the model only looks at what is asked
+                    // for and given.
+                    say = One("continue", $"continue from {Nr(other)}", "go on with the newest");
                     then = () =>
                     {
                         if (asked == 0) return;
@@ -227,17 +315,39 @@ internal static class RandomSharing
                     say = $"add Do {w} soon";
                     words[w] = (who, me.Root, "");
                 }
-                else say = One("list", "status", "find \"as asked\"", "notes", "tasks", "find Please");
-                try { text = pc.Say(say, who, me.Id, me.Folder); }
-                catch (Exception x) { why = "exception " + x.GetType().Name; }
+                else
+                {
+                    say = One("list", "status", "find \"as asked\"", "notes", "tasks", "find Please");
+                }
+                try
+                {
+                    text = pc.Say(say, who, me.Id, me.Folder);
+                }
+                catch (Exception x)
+                {
+                    why = "exception " + x.GetType().Name;
+                }
                 then?.Invoke();
-                log.Add($"[{Nr(who)} in {Path.GetFileName(me.Root)} {me.Code}] {say}{(asked > 0 ? $" -> {(yes ? "yes" : "no")} {shown!.Reach}{(both ? " both" : "")}" : "")}");
+                log.Add(
+                    $"[{Nr(who)} in {Path.GetFileName(me.Root)} {me.Code}] {say}"
+                        + (asked > 0 ? $" -> {(yes ? "yes" : "no")} {shown!.Reach}{(both ? " both" : "")}" : ""));
                 if (why.Length == 0)
+                {
                     foreach (var reader in keys)
+                    {
                         foreach (var c in all)
+                        {
                             if (pc.Desk.Sharing.May(reader, c) != May(reader, c))
-                                why = $"{Nr(reader)} {(May(reader, c) ? "should be able to" : "must not")} read {c.Code} of {Nr(c.Owner)} in {Path.GetFileName(c.Root)}";
+                            {
+                                why = $"{Nr(reader)} "
+                                    + (May(reader, c) ? "should be able to" : "must not")
+                                    + $" read {c.Code} of {Nr(c.Owner)} in {Path.GetFileName(c.Root)}";
+                            }
+                        }
+                    }
+                }
                 if (why.Length == 0)
+                {
                     foreach (Match m in Regex.Matches(text, @"(?:mk|nt)\d+q"))
                     {
                         var (owner, project, conv) = words[m.Value];
@@ -248,6 +358,7 @@ internal static class RandomSharing
                             break;
                         }
                     }
+                }
                 if (why.Length == 0 && text.StartsWith("Nothing was changed"))
                     why = "not understood: " + text.Split('\n')[0];
                 if (why.Length > 0)
@@ -256,14 +367,21 @@ internal static class RandomSharing
                     var key = Regex.Replace(why, @"mk\d+q|nt\d+q|\b[0-9a-f]{5,}\b|\d+|: .*", "#");
                     kinds[key] = kinds.TryGetValue(key, out var v) ? v + 1 : 1;
                     if (kinds[key] <= 3)
-                        Console.WriteLine($"#{seed}/{n}\n   {string.Join("\n   ", log.Skip(Math.Max(0, log.Count - 7)))}\n     -> {why}\n     {text.Substring(0, Math.Min(400, text.Length)).Replace("\n", "\n     ")}");
+                    {
+                        Console.WriteLine(
+                            $"#{seed}/{n}\n   "
+                                + string.Join("\n   ", log.Skip(Math.Max(0, log.Count - 7)))
+                                + $"\n     -> {why}\n     "
+                                + text.Substring(0, Math.Min(400, text.Length)).Replace("\n", "\n     "));
+                    }
                     break;
                 }
             }
-            try { Directory.Delete(Runner.Root, true); }
-            catch (IOException) { }
+            try { Directory.Delete(Runner.Root, true); } catch (IOException) { }
         }
-        Console.WriteLine($"seed {seed}: {rounds} rounds, {bad} to look at: {string.Join("; ", kinds.Select(k => k.Value + "x " + k.Key))}");
+        Console.WriteLine(
+            $"seed {seed}: {rounds} rounds, {bad} to look at: "
+                + string.Join("; ", kinds.Select(k => k.Value + "x " + k.Key)));
         Runner.Root = top;
         return bad;
     }

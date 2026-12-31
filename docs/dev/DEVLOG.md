@@ -78,3 +78,35 @@ Short record of the work and why things went the way they did. Newest last.
 - **Two tests passed here and failed on GitHub's small machines.** One kept the threads busy that had to answer it. The other
   showed a real fault: that clock ticks only every 16 ms, and two tasks written within one tick stood in the wrong order in the
   window. Such ties are part of the tests now, and all tests also pass with seven copies on two processors.
+
+**31 December 2026: the repository as a resource**
+
+- **Who it is for.** The front page answered one question: how to use two accounts. Others could use what was learned on the way,
+  and found nothing about it. So there are now notes, samples and project ideas, and the front page names them in one line, below the
+  program.
+- **The code first.** It had grown into long lines with several steps in each. A tool of our own unfolded them, one step to a line:
+  10,305 lines became 24,620, and the release build before and after is the same byte for byte. Then the largest files were split by
+  topic, and shared work got its own folder. [How it was shown](../../notes/reformat-without-changing.md).
+- **Writing about it found faults in it.** The note on settings files says "onto the disk before the swap" and "move a damaged file
+  aside". Twinstance did neither. The note on window tests describes two checks for cut-off and faint texts that only its sample had. Added to
+  the tests, they found a warning sign with a contrast of 1.8 to 1.
+- **The first drafts said too much.** "Every AI tool asks", "universities want", "nobody answers this": sentences without a source
+  were cut or got one. Searches before writing ruled out seven ideas that others have already built; they are listed too.
+- **One source for each text.** Notes and ideas are Markdown files that read well on GitHub. A script makes the web pages, the
+  lists, the sitemap and the list for AI assistants from them, and stops at links to files that do not exist. CI checks that
+  they are up to date.
+- **Then two reviewers tried to prove it wrong.** Both were AI agents that had not written a word of it. In the notes and samples they
+  found 23 faults. The worst: an instruction that would have deleted the entries of all programs in Windows' list of default apps,
+  a settings file that was not saved while another program was reading it, and a test whose names were too tame to show a fault that was
+  there. Two were in Twinstance itself: the settings were not saved in that moment either, and the text of a deleted note stayed in
+  the backup. In the ideas, eight sentences about what exists were wrong, because tools had appeared in the same month, and about
+  twenty citations said more than their source. Each point was checked again at its source before it was changed.
+- **Then GitHub's servers said no.** Every test passed here, at 150% scaling, and two failed there, at 100%. The new check for cut-off
+  texts measured a copy of each text, and the copy lacked one setting: a false alarm. Looking into it showed what nobody had noticed, the
+  two reviewers included: texts with a bold word and buttons with an access key were not looked at, because WPF says that they are empty.
+  With both mended, one real fault was left: at 100% the last letter of "15 min" in the settings was cut off. The check has a test of its
+  own now, with a window full of known faults.
+- **What to do next time:** search twice, the second time sorted by last update; open the paper and not only its summary; let somebody
+  else try to break every sample before it is called one; test the check before you trust it.
+- **Not done:** no promise about places in searches or answers of assistants. Nobody can give one, and no measurement was found
+  that `llms.txt` changes anything. It is there because it costs nothing.

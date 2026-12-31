@@ -7,8 +7,9 @@
 /claude-256.png
 /claude.ico
 
-# Build output
+# Build output, and the pictures of the window tests
 /dist/
+/shots/
 bin/
 obj/
 

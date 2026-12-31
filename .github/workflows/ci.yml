@@ -25,6 +25,16 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
+      - name: Check the layout of the code
+        run: dotnet format whitespace . --folder --verify-no-changes
+
+      - name: Check that the web pages are up to date
+        shell: powershell
+        run: .\tools\Build-Site.ps1 -Check
+
+      - name: Run the samples
+        run: dotnet run --project samples -c Release
+
       - name: Test the program
         shell: powershell
         run: |

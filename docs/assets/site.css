@@ -45,10 +45,10 @@ a:hover { color: var(--accent-hover); }
 .bar { position: sticky; top: 0; z-index: 10; background: var(--bar); border-bottom: 1px solid var(--line); }
 .bar .in { max-width: 1180px; margin: 0 auto; padding: 0 16px; height: 38px; display: flex; align-items: center; gap: 16px; }
 .bar .name { font-weight: 600; color: var(--fg); text-decoration: none; padding: 6px 0; }
-.bar nav { display: flex; gap: 14px; font-size: 14px; }
+.bar nav { display: flex; gap: 14px; font-size: 14px; overflow-x: auto; scrollbar-width: none; }
 .bar nav a { color: var(--muted); text-decoration: none; white-space: nowrap; padding: 6px 0; }
 .bar nav a:hover { color: var(--accent); text-decoration: underline; }
-.bar nav a[aria-current="page"] { color: var(--fg); font-weight: 600; }
+.bar nav a[aria-current] { color: var(--fg); font-weight: 600; }
 
 main { max-width: 1180px; margin: 0 auto; padding: 12px 16px 24px; }
 main > p, main > ul:not(.two), main > ol { max-width: 92ch; }
@@ -84,6 +84,27 @@ th, td { text-align: left; vertical-align: top; padding: 5px 10px 5px 0; border-
 thead th { color: var(--muted); font-weight: 600; }
 tbody th { font-weight: 600; }
 
+/* Notes and ideas: the text gets the width, the facts stay beside it. */
+.page { display: grid; grid-template: "head facts" auto "text facts" 1fr / minmax(0, 1fr) 290px; column-gap: 32px; }
+.page .head { grid-area: head; }
+.page .text { grid-area: text; }
+.page .facts { grid-area: facts; }
+.page .head p, .text > p, .text > ul, .text > ol { max-width: 96ch; }
+.head .crumb { font-size: 13px; margin: 0; }
+.text > h2 { margin-top: 16px; padding-top: 10px; }
+.text > h2:first-child { margin-top: 8px; }
+.facts { position: sticky; top: 50px; align-self: start; padding: 8px 12px 2px; border: 1px solid var(--line); border-radius: 6px; font-size: 13px; line-height: 1.4; }
+.facts dl { margin: 0 0 8px; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0 0 5px; }
+.facts nav { border-top: 1px solid var(--line); padding-top: 6px; }
+.facts ul { list-style: none; padding: 0; margin: 0 0 6px; }
+.facts li { margin: 1px 0; }
+.facts p { margin: 0 0 6px; }
+.filter { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; }
+.filter input { font: inherit; width: 300px; max-width: 60vw; padding: 3px 8px; border: 1px solid var(--edge); border-radius: 4px; background: var(--bg); color: var(--fg); }
+[data-list] td:first-child { font-weight: 600; min-width: 210px; }
+
 footer { max-width: 1180px; margin: 0 auto; padding: 10px 16px 20px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
 footer p { margin: 0 0 4px; }
 
@@ -91,6 +112,18 @@ footer p { margin: 0 0 4px; }
   .top, .two { grid-template-columns: minmax(0, 1fr); }
   .top { gap: 8px; }
   table { min-width: 560px; }
+  .page { display: block; }
+  .facts { position: static; margin-bottom: 10px; }
+  .facts dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 1px 10px; }
+  .facts nav { display: none; }
+
+  /* On a phone a row of a list is a small block: name, what it is, and the rest on one line. */
+  [data-list] table, [data-list] tbody, [data-list] tr, [data-list] td { display: block; min-width: 0; }
+  [data-list] thead, [data-list] tr[hidden] { display: none; }
+  [data-list] tr { padding: 6px 0; border-bottom: 1px solid var(--line); }
+  [data-list] td { padding: 0; border: 0; }
+  [data-list] td:nth-child(n+3) { display: inline; color: var(--muted); font-size: 13px; }
+  [data-list] td:nth-child(n+4)::before { content: "\00a0\00b7  "; }
 }
 @media (max-width: 480px) {
   .bar .in { padding: 0 12px; gap: 10px; }

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do people understand what they allow? A test bench for permission windows</title>
+<meta name="description" content="AI tools that work on a PC ask &quot;Allow?&quot; again and again, and a window that comes often is easy to click away. Studies from 2026 counted how few dangerous requests people notice. Build a bench where makers put in their own window and learn what people understood.">
+<link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/permission-windows.html">
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/permission-windows.md">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Twinstance">
+<meta property="og:title" content="Do people understand what they allow? A test bench for permission windows">
+<meta property="og:description" content="AI tools that work on a PC ask &quot;Allow?&quot; again and again, and a window that comes often is easy to click away. Studies from 2026 counted how few dangerous requests people notice. Build a bench where makers put in their own window and learn what people understood.">
+<meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/permission-windows.html">
+<meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-ideas.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Project ideas: the list of all titles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131a21" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/permission-windows.html",
+      "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/permission-windows.html",
+      "headline": "Do people understand what they allow? A test bench for permission windows",
+      "description": "AI tools that work on a PC ask \"Allow?\" again and again, and a window that comes often is easy to click away. Studies from 2026 counted how few dangerous requests people notice. Build a bench where makers put in their own window and learn what people understood.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-31",
+      "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
+      "author": { "@type": "Person", "name": "Ahsan Ilyas", "url": "https://github.com/ahsanilya-s" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Twinstance", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/" },
+        { "@type": "ListItem", "position": 2, "name": "Project ideas", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/" },
+        { "@type": "ListItem", "position": 3, "name": "Do people understand what they allow? A test bench for permission windows", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/permission-windows.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="name" href="../">Twinstance</a>
+  <nav aria-label="Site">
+    <a href="../">Home</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../usage-limits.html">Usage limits</a>
+    <a href="../compare.html">Compare</a>
+    <a href="../notes/">Notes</a>
+    <a href="./" aria-current="true">Ideas</a>
+    <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page">
+<div class="head">
+<p class="crumb"><a href="./">Project ideas</a></p>
+<h1>Do people understand what they allow? A test bench for permission windows</h1>
+<p>AI tools that work on a PC ask &quot;Allow?&quot; again and again, and a window that comes often is easy to click away. Studies from 2026 counted how few dangerous requests people notice. Build a bench where makers put in their own window and learn what people <b>understood</b>.</p>
+</div>
+<aside class="facts">
+<dl>
+<dt>What you build</dt><dd>A page that shows permission windows during a task and measures what was understood</dd>
+<dt>Kind</dt><dd>Research with a prototype</dd>
+<dt>Level</dt><dd>Final-year project</dd>
+<dt>Size</dt><dd>2 people, 4 months (a guess)</dd>
+<dt>You need</dt><dd>A web page, simple statistics, 30 or more people</dd>
+<dt>Field</dt><dd>Security, human-computer interaction</dd>
+<dt>Sources read</dt><dd>4 papers, 1 study by a company, 1 existing program</dd>
+</dl>
+<nav aria-label="On this page">
+<ul>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#is-it-real">Is it real?</a></li>
+<li><a href="#what-exists">What exists</a></li>
+<li><a href="#first-version">First version</a></li>
+<li><a href="#questions-worth-answering">Questions worth answering</a></li>
+<li><a href="#hard-parts">Hard parts</a></li>
+<li><a href="#start-from-here">Start from here</a></li>
+<li><a href="#what-could-go-wrong">What could go wrong</a></li>
+</ul></nav>
+<p><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/ideas/permission-windows.md">Read or correct it on GitHub</a></p>
+</aside>
+<div class="text">
+<h2 id="the-problem">The problem</h2>
+<p>A window says: &quot;Run <code>curl … | sh</code>? Allow once, always, no.&quot; One person knows what it means, another one clicks because the work has to go on. The maker of the tool does not know which of the two is in front of it.</p>
+<h2 id="is-it-real">Is it real?</h2>
+<ul>
+<li>2012, apps on phones: <a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2012/EECS-2012-26.html">17% looked at permissions</a>, and 3% answered all three questions about them correctly, with 308 people asked and 25 watched.</li>
+<li>2026, a tool that writes code: in <a href="https://claude.com/blog/auto-mode-default-in-claude-code">a study by Anthropic</a> with 1,053 paid testers, one request was swapped for a dangerous one. 13.6% stopped it, about 17% early on and about 5% after 50 requests. The company uses this to argue for its own automatic check.</li>
+<li>2026: of <a href="https://arxiv.org/abs/2602.21127">303 people</a> whose AI assistant was attacked during a task, 8.6% noticed.</li>
+<li>2026: in a study with <a href="https://arxiv.org/abs/2608.27443">113 people</a>, those who wrote rules of their own were asked less often than those who answered every question, and let more through.</li>
+<li>2025: a study with 14,682 decisions found that following what people prefer <a href="https://arxiv.org/abs/2511.20284">can lead to less safe results</a>.</li>
+</ul>
+<h2 id="what-exists">What exists</h2>
+<p><a href="https://github.com/amanorsac/approval-fatigue">approval-fatigue</a> (December 2026, MIT) has a design, a consent form and a program for such a study with requests on a phone. It is at the pilot stage.</p>
+<p><b>Missing:</b> a bench for a window of your own, and questions about understanding. The studies above count clicks, and somebody who says no to everything does well in them.</p>
+<h2 id="first-version">First version</h2>
+<ol>
+<li>A task that keeps people busy: sort a list, repair a small program with a pretended assistant.</li>
+<li>In between, permission windows. Most are harmless. A few ask for something that does not belong to the task.</li>
+<li>Change one thing at a time: length, the order of the buttons, &quot;what happens if I say no&quot;, a picture of what is affected.</li>
+<li>Afterwards ask: what did you allow? What can the tool do now?</li>
+<li>Compare the two results: noticed, and understood.</li>
+</ol>
+<h2 id="questions-worth-answering">Questions worth answering</h2>
+<ul>
+<li>People stop fewer dangerous requests after 50 windows. Does understanding fall in the same way, and does it come back after a break?</li>
+<li>Does one window that says what will be possible <b>afterwards</b> do better than five that ask for each step?</li>
+<li>Is a window that shows an example from the person's own files understood better?</li>
+</ul>
+<h2 id="hard-parts">Hard parts</h2>
+<ul>
+<li>People trust a study. The strange request has to be strange, and must not do anything.</li>
+<li>30 people give a first direction, not a proof. If only one in seven notices anything, differences between two windows are hard to see. Plan the numbers before you start and say so in the report.</li>
+<li>An ethics board has to agree before you show people something misleading.</li>
+</ul>
+<h2 id="start-from-here">Start from here</h2>
+<ul>
+<li>The permission window of Twinstance says who gets what and what is already given: <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/UI/WorkDialogs.cs">WorkDialogs.cs</a>. Take it as one of the candidates</li>
+<li><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/samples/OffscreenWindow.cs">OffscreenWindow.cs</a> makes pictures of windows for a web page, in light and dark</li>
+<li><a href="permission-sentences.html">Permission in plain words</a> is the other half of the question</li>
+</ul>
+<h2 id="what-could-go-wrong">What could go wrong</h2>
+<p>You find that nothing helps. That is a result: then the window is the wrong place, and the tool has to need fewer permissions.</p>
+</div>
+</main>
+
+<footer>
+  <p>By <a rel="author" href="https://github.com/ahsanilya-s">Ahsan Ilyas</a>, software engineer, open to remote work: <a rel="me" href="https://ahsanilyas.me">ahsanilyas.me</a> &middot; <a rel="me" href="https://www.linkedin.com/in/sheikhahsanilyas">LinkedIn</a></p>
+  <p>MIT licence: use, change and publish it, also in your own project &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a mistake</a> &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> &middot; Page updated 31 December 2026</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

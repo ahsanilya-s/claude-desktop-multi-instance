@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send a sign-in link to the right window when an app runs twice</title>
+<meta name="description" content="Windows gives every link of a type, such as app://, to one program. If the app runs twice, a sign-in in the browser ends in the wrong window. A small program in between can decide, as long as it asks when it does not know.">
+<link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/links-to-the-right-window.html">
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/notes/links-to-the-right-window.md">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Twinstance">
+<meta property="og:title" content="Send a sign-in link to the right window when an app runs twice">
+<meta property="og:description" content="Windows gives every link of a type, such as app://, to one program. If the app runs twice, a sign-in in the browser ends in the wrong window. A small program in between can decide, as long as it asks when it does not know.">
+<meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/links-to-the-right-window.html">
+<meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-notes.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Engineering notes: the list of all titles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131a21" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/links-to-the-right-window.html",
+      "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/links-to-the-right-window.html",
+      "headline": "Send a sign-in link to the right window when an app runs twice",
+      "description": "Windows gives every link of a type, such as app://, to one program. If the app runs twice, a sign-in in the browser ends in the wrong window. A small program in between can decide, as long as it asks when it does not know.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-31",
+      "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
+      "author": { "@type": "Person", "name": "Ahsan Ilyas", "url": "https://github.com/ahsanilya-s" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Twinstance", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/" },
+        { "@type": "ListItem", "position": 2, "name": "Engineering notes", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/" },
+        { "@type": "ListItem", "position": 3, "name": "Send a sign-in link to the right window when an app runs twice", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/links-to-the-right-window.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="name" href="../">Twinstance</a>
+  <nav aria-label="Site">
+    <a href="../">Home</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../usage-limits.html">Usage limits</a>
+    <a href="../compare.html">Compare</a>
+    <a href="./" aria-current="true">Notes</a>
+    <a href="../ideas/">Ideas</a>
+    <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page">
+<div class="head">
+<p class="crumb"><a href="./">Engineering notes</a></p>
+<h1>Send a sign-in link to the right window when an app runs twice</h1>
+<p>Windows gives every link of a type, such as <code>app://</code>, to one program. If the app runs twice, a sign-in in the browser ends in the wrong window. A small program in between can decide, as long as it asks when it does not know.</p>
+</div>
+<aside class="facts">
+<dl>
+<dt>What it solves</dt><dd>You sign in to the second copy, and the first one gets the account</dd>
+<dt>Works with</dt><dd>Windows 10 and 11, every link type that an app registers</dd>
+<dt>Code</dt><dd><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Core/LinkRouter.cs">LinkRouter.cs</a></dd>
+<dt>Tested</dt><dd>Windows 11 build 26300: automated tests, and one complete sign-in with a real account</dd>
+</dl>
+<nav aria-label="On this page">
+<ul>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#what-does-not-work">What does not work</a></li>
+<li><a href="#what-works">What works</a></li>
+<li><a href="#a-link-comes-from-anywhere">A link comes from anywhere</a></li>
+<li><a href="#how-it-was-tested">How it was tested</a></li>
+<li><a href="#limits">Limits</a></li>
+<li><a href="#take-along">Take along</a></li>
+</ul></nav>
+<p><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/notes/links-to-the-right-window.md">Read or correct it on GitHub</a></p>
+</aside>
+<div class="text">
+<h2 id="the-problem">The problem</h2>
+<p>&quot;Continue in the app&quot; in a browser opens a link such as <code>app://login?code=…</code>. Windows starts the one program that is registered for <code>app:</code>. Its command names no data folder, so the link always reaches the first copy, and the second one waits for a sign-in that never comes.</p>
+<h2 id="what-does-not-work">What does not work</h2>
+<ul>
+<li><b>Changing the app's registration.</b> It belongs to the app, and its next update writes it again.</li>
+<li><b>Setting the default yourself.</b> Windows protects that choice. Its guide says the choice <a href="https://learn.microsoft.com/en-us/windows/win32/shell/default-programs">should be the person's</a>.</li>
+<li><b>Sending the link to the window used last.</b> Mostly right is not enough: one mistake signs an account in to the wrong window.</li>
+</ul>
+<h2 id="what-works">What works</h2>
+<p><b>1. Be a candidate.</b> These keys for the current user make the program appear in Windows Settings as a choice for the link type:</p>
+<pre><code>HKCU\Software\Classes\MyTool.Link                         URL Protocol = &quot;&quot;
+HKCU\Software\Classes\MyTool.Link\shell\open\command      &quot;C:\Tools\my.exe&quot; link &quot;%1&quot;
+HKCU\Software\MyTool\Capabilities                         ApplicationName, ApplicationDescription
+HKCU\Software\MyTool\Capabilities\UrlAssociations         app = MyTool.Link
+HKCU\Software\RegisteredApplications                      MyTool = Software\MyTool\Capabilities</code></pre>
+<p><b>2. Let the person choose.</b> <code>ms-settings:defaultapps?registeredAppUser=MyTool</code> opens <a href="https://learn.microsoft.com/en-us/windows/uwp/launch-resume/launch-default-apps-settings">the right page</a> on Windows 11; on Windows 10 the person searches for it. Until then everything works as before.</p>
+<p><b>3. Decide by evidence, else ask.</b> For a sign-in link:</p>
+<ol>
+<li>the copy the person opened to sign in, in the last ten minutes, and only while it is still signed out</li>
+<li>else the only open copy that is signed out</li>
+<li>else a small window with the question</li>
+</ol>
+<p><b>4. Hand it over once.</b> The folder goes first and the link last. Electron does not start if anything stands after a link (measured): it guards against <a href="https://www.electronjs.org/blog/protocol-handler-fix">links that bring their own switches</a>.</p>
+<h2 id="a-link-comes-from-anywhere">A link comes from anywhere</h2>
+<p>Every web page can open a link of your type, so it is input from a stranger that ends on a command line. Allow only the characters a link needs, and refuse double quotes, spaces, backslashes and control characters:</p>
+<pre><code>Regex.IsMatch(link, @&quot;\Aapp:(//)?[A-Za-z0-9][A-Za-z0-9\-._~:/?#\[\]@!$&amp;'()*+,;=%]*\z&quot;)</code></pre>
+<p>Note <code>\A</code> and <code>\z</code>: with <code>^</code> and <code>$</code> a line break at the end gets through.</p>
+<p>A sign-in link can hold a code that opens the account. Do not write it to a log, do not keep it, and do not try twice.</p>
+<h2 id="how-it-was-tested">How it was tested</h2>
+<p>The rules are one function without side effects: copies, what is open, what is signed out, the time. So each case is one line of a test. An independent review still found one that was missing: within the ten minutes, a link could go to a copy that had already signed in.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>The choice in Windows Settings is one more step. Offer a way without it, such as a code by e-mail.</li>
+<li>If your program is removed, Windows asks the person again. When you uninstall, delete your <b>value</b> <code>MyTool</code> in <code>RegisteredApplications</code> and never that key: every program on the PC has its entry there. Then delete <code>Software\Classes\MyTool.Link</code> and <code>Software\MyTool</code>.</li>
+</ul>
+<h2 id="take-along">Take along</h2>
+<p>Where a wrong guess costs the person something, count how often you know, not how often you are right. And write the rule so that it can be tested without a browser, a window or an account.</p>
+</div>
+</main>
+
+<footer>
+  <p>By <a rel="author" href="https://github.com/ahsanilya-s">Ahsan Ilyas</a>, software engineer, open to remote work: <a rel="me" href="https://ahsanilyas.me">ahsanilyas.me</a> &middot; <a rel="me" href="https://www.linkedin.com/in/sheikhahsanilyas">LinkedIn</a></p>
+  <p>MIT licence: use, change and publish it, also in your own project &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a mistake</a> &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> &middot; Page updated 31 December 2026</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

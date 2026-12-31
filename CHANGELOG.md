@@ -6,6 +6,21 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- For developers and students, beside the program: [engineering notes](notes/README.md) on the problems solved here, seven
+  [samples](samples/README.md) to copy, and [project ideas with evidence](ideas/README.md).
+
+### Fixed
+
+- The sign for "Close to a limit" was hardly visible in light colours.
+- On screens with 100% scaling the last letter of "15 min" in the settings was cut off.
+- Settings, permissions, notes and tasks are on the disk before they take the place of the old file. A power cut at the wrong
+  moment could have left an empty one.
+- A damaged settings file is moved aside. Before, the next save put it in the place of the last good version.
+- Settings are saved also when another program reads the file at that moment.
+- The text of a deleted note or task is gone at once from the backup of the file as well, as it was for permissions.
+
 ## [1.1.0] - 2026-12-31
 
 Work started with one account can now go on in another. This is the first version of shared work: it is well covered by

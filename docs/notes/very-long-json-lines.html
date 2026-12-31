@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read JSON Lines files of gigabytes while they are still being written</title>
+<meta name="description" content="Logs with one JSON object per line can have lines of many megabytes. If you need two fields of each line, do not build the other hundred: find the end of each value and go on. In C# that was about 15 times as fast here, with little memory.">
+<link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/very-long-json-lines.html">
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/notes/very-long-json-lines.md">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Twinstance">
+<meta property="og:title" content="Read JSON Lines files of gigabytes while they are still being written">
+<meta property="og:description" content="Logs with one JSON object per line can have lines of many megabytes. If you need two fields of each line, do not build the other hundred: find the end of each value and go on. In C# that was about 15 times as fast here, with little memory.">
+<meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/very-long-json-lines.html">
+<meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-notes.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Engineering notes: the list of all titles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131a21" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/very-long-json-lines.html",
+      "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/very-long-json-lines.html",
+      "headline": "Read JSON Lines files of gigabytes while they are still being written",
+      "description": "Logs with one JSON object per line can have lines of many megabytes. If you need two fields of each line, do not build the other hundred: find the end of each value and go on. In C# that was about 15 times as fast here, with little memory.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-31",
+      "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
+      "author": { "@type": "Person", "name": "Ahsan Ilyas", "url": "https://github.com/ahsanilya-s" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Twinstance", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/" },
+        { "@type": "ListItem", "position": 2, "name": "Engineering notes", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/" },
+        { "@type": "ListItem", "position": 3, "name": "Read JSON Lines files of gigabytes while they are still being written", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/very-long-json-lines.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="name" href="../">Twinstance</a>
+  <nav aria-label="Site">
+    <a href="../">Home</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../usage-limits.html">Usage limits</a>
+    <a href="../compare.html">Compare</a>
+    <a href="./" aria-current="true">Notes</a>
+    <a href="../ideas/">Ideas</a>
+    <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page">
+<div class="head">
+<p class="crumb"><a href="./">Engineering notes</a></p>
+<h1>Read JSON Lines files of gigabytes while they are still being written</h1>
+<p>Logs with one JSON object per line can have lines of many megabytes. If you need two fields of each line, do not build the other hundred: find the end of each value and go on. In C# that was about 15 times as fast here, with little memory.</p>
+</div>
+<aside class="facts">
+<dl>
+<dt>What it solves</dt><dd>A log viewer or tool that needs minutes and gigabytes of memory for one file</dd>
+<dt>Works with</dt><dd>Any language with a fast search in bytes; the sample is C# without packages</dd>
+<dt>Code</dt><dd><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/samples/BigLines.cs">BigLines.cs</a></dd>
+<dt>Tested</dt><dd>The reader in Twinstance with 131 real files of 9.8 GB, the largest 1.7 GB; the sample, a shorter version of it, with made-up files</dd>
+</dl>
+<nav aria-label="On this page">
+<ul>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#what-works">What works</a></li>
+<li><a href="#measured">Measured</a></li>
+<li><a href="#details-that-cost-time">Details that cost time</a></li>
+<li><a href="#limits">Limits</a></li>
+<li><a href="#take-along">Take along</a></li>
+</ul></nav>
+<p><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/notes/very-long-json-lines.md">Read or correct it on GitHub</a></p>
+</aside>
+<div class="text">
+<h2 id="the-problem">The problem</h2>
+<p>AI tools, build tools and servers write logs as JSON Lines. A single line can hold a whole file that was read, or a picture. The usual way is: read a line as text, let a library build the objects, take two fields, throw the rest away. For a file of 1.7 GB that means many gigabytes of short-lived texts.</p>
+<h2 id="what-works">What works</h2>
+<p><b>1. Work with bytes.</b> In UTF-8 the characters <code>&quot;</code>, <code>\</code>, <code>{</code> and the line break never appear inside another character. So nothing has to be decoded to find them.</p>
+<p><b>2. Jump over what you do not need.</b> <code>Array.IndexOf</code> looks at many bytes at once. To pass over a text of 5 MB, search for the next quote and look whether it is escaped:</p>
+<pre><code>var quote = Array.IndexOf(data, (byte)'&quot;', from, end - from);
+var slashes = 0;
+while (data[quote - 1 - slashes] == '\\') slashes++;
+if (slashes % 2 == 0) return quote + 1;  // \&quot; goes on, \\&quot; ends</code></pre>
+<p><b>3. Decode only what you use.</b> A value is known by its start and end until somebody asks for the text.</p>
+<p><b>4. Take only whole lines.</b> The other program may be in the middle of one. A line counts when its line break is there. Remember that place and go on from it next time, instead of reading everything again.</p>
+<p><b>5. Let the other program work.</b> Open with <code>FileShare.ReadWrite | FileShare.Delete</code>. Without <code>Delete</code> it cannot rename or replace its own file while you read. If the file is shorter than your place, the other program has started it again: begin at the start.</p>
+<h2 id="measured">Measured</h2>
+<p>A made-up file of 66 MB: 4,000 lines, 40 of them with 1.5 MB. One field was read from each line. .NET Framework 4.8, on a laptop.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Way</th><th scope="col">Speed</th></tr></thead>
+<tbody>
+<tr><td>Only the field, as above</td><td>200 to 260 MB/s</td></tr>
+<tr><td>Split into lines, nothing more (<code>File.ReadLines</code>)</td><td>about 105 MB/s</td></tr>
+<tr><td>Build every line as objects (<code>JavaScriptSerializer</code>)</td><td>13 to 15 MB/s</td></tr>
+</tbody></table></div>
+<p>A modern library such as <code>System.Text.Json</code> would do better than the last line; its <code>Utf8JsonReader</code> can skip values too. It is not part of .NET Framework. For parsing whole files at the highest speed look at <a href="https://github.com/simdjson/simdjson">simdjson</a>.</p>
+<p>In Twinstance this reads every conversation of a PC: 131 files with 9.8 GB, the slowest in 3 seconds with 95 MB of memory. Of a very long one it reads the first 16 MB and the last 192 MB; that left out a part in the middle of six.</p>
+<h2 id="details-that-cost-time">Details that cost time</h2>
+<ul>
+<li><b>The buffer has to hold one line.</b> It starts with 1 MB and doubles. Set an upper end; here it is 512 MB.</li>
+<li><b>A path can be longer than 260 characters.</b> Put <code>\\?\</code> in front of it.</li>
+<li><b>The same line can be there twice.</b> Programs that resume write parts again. Look at an ID, not at the text.</li>
+<li><b>Read very long files from both ends.</b> What is needed is mostly at the start and at the end. If you leave out the middle, say so.</li>
+<li><b>Test with a file that grows.</b> Read it once at the end and once in random pieces while it is written: both must give the same.</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>It trusts the file to be JSON. A broken line is passed over, not reported.</li>
+<li>Fields with the same name in inner objects are not mixed up, but a name written with escapes (<code>&quot;t\u0079pe&quot;</code>) is not found.</li>
+</ul>
+<h2 id="take-along">Take along</h2>
+<p>Before you make something faster, ask what you do not need. Most of the time went into building objects that nobody looked at.</p>
+<p>In Twinstance: <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Core/Work/JsonLines.cs">JsonLines.cs</a>.</p>
+</div>
+</main>
+
+<footer>
+  <p>By <a rel="author" href="https://github.com/ahsanilya-s">Ahsan Ilyas</a>, software engineer, open to remote work: <a rel="me" href="https://ahsanilyas.me">ahsanilyas.me</a> &middot; <a rel="me" href="https://www.linkedin.com/in/sheikhahsanilyas">LinkedIn</a></p>
+  <p>MIT licence: use, change and publish it, also in your own project &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a mistake</a> &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> &middot; Page updated 31 December 2026</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

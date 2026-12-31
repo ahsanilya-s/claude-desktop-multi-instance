@@ -17,7 +17,12 @@ public sealed class AppEnv
 
     public AppEnv(string roaming, string local, string profile, string desktop, string programs, string exePath)
     {
-        Roaming = roaming; Local = local; Profile = profile; Desktop = desktop; Programs = programs; ExePath = exePath;
+        Roaming = roaming;
+        Local = local;
+        Profile = profile;
+        Desktop = desktop;
+        Programs = programs;
+        ExePath = exePath;
     }
 
     public static AppEnv Current() => new(
@@ -30,8 +35,12 @@ public sealed class AppEnv
 
     /// <summary>A sandbox below one folder, for tests.</summary>
     public static AppEnv Sandbox(string root) => new(
-        Path.Combine(root, "Roaming"), Path.Combine(root, "Local"), root,
-        Path.Combine(root, "Desktop"), Path.Combine(root, "Programs"), Path.Combine(root, "Twinstance.exe"));
+        Path.Combine(root, "Roaming"),
+        Path.Combine(root, "Local"),
+        root,
+        Path.Combine(root, "Desktop"),
+        Path.Combine(root, "Programs"),
+        Path.Combine(root, "Twinstance.exe"));
 
     /// <summary>The app's own settings, icons and log. Never inside a Claude folder.</summary>
     public string OwnDir => Path.Combine(Local, "Twinstance");

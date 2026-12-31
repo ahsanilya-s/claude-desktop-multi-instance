@@ -53,7 +53,7 @@ copy Claude Desktop.
   conversation asks, the text of one only when a request needs it. Never more than the list for accounts you did not allow.
 - The list of running `claude.exe` processes and their command lines.
 
-**Links.** A `claude:` link can hold a sign-in code. Only plain links are accepted (no spaces, quotes or backslashes, so
+**Links.** A `claude:` link can hold a sign-in code. Only plain links are accepted (no spaces, double quotes or backslashes, so
 none can add a switch), they go once to the chosen Claude over its command line, and they are never stored or logged.
 Commands between Twinstance processes use a pipe that only your Windows user can open.
 

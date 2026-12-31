@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where a packaged (MSIX) app really puts its AppData files | Note</title>
+<meta name="description" content="A packaged Windows app writes to AppData, and the folder you look at stays empty: Windows puts the files into the app's own package folder. The same happens to every program that is started from inside such an app.">
+<link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/packaged-app-files.html">
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/notes/packaged-app-files.md">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Twinstance">
+<meta property="og:title" content="Where a packaged (MSIX) app really puts its AppData files">
+<meta property="og:description" content="A packaged Windows app writes to AppData, and the folder you look at stays empty: Windows puts the files into the app's own package folder. The same happens to every program that is started from inside such an app.">
+<meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/packaged-app-files.html">
+<meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-notes.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Engineering notes: the list of all titles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131a21" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/packaged-app-files.html",
+      "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/packaged-app-files.html",
+      "headline": "Where a packaged (MSIX) app really puts its AppData files",
+      "description": "A packaged Windows app writes to AppData, and the folder you look at stays empty: Windows puts the files into the app's own package folder. The same happens to every program that is started from inside such an app.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-31",
+      "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
+      "author": { "@type": "Person", "name": "Ahsan Ilyas", "url": "https://github.com/ahsanilya-s" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Twinstance", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/" },
+        { "@type": "ListItem", "position": 2, "name": "Engineering notes", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/" },
+        { "@type": "ListItem", "position": 3, "name": "Where a packaged (MSIX) app really puts its AppData files", "item": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/notes/packaged-app-files.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="name" href="../">Twinstance</a>
+  <nav aria-label="Site">
+    <a href="../">Home</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../usage-limits.html">Usage limits</a>
+    <a href="../compare.html">Compare</a>
+    <a href="./" aria-current="true">Notes</a>
+    <a href="../ideas/">Ideas</a>
+    <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page">
+<div class="head">
+<p class="crumb"><a href="./">Engineering notes</a></p>
+<h1>Where a packaged (MSIX) app really puts its AppData files</h1>
+<p>A packaged Windows app writes to AppData, and the folder you look at stays empty: Windows puts the files into the app's own package folder. The same happens to every program that is started from inside such an app.</p>
+</div>
+<aside class="facts">
+<dl>
+<dt>What it solves</dt><dd>&quot;The file is there for the app but not for me&quot;, and a tool that loses its settings when an app starts it</dd>
+<dt>Works with</dt><dd>Windows 10 version 1903 and later, apps installed from the Store or as <code>.msix</code></dd>
+<dt>Code</dt><dd><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/samples/OutsidePackage.cs">OutsidePackage.cs</a></dd>
+<dt>Tested</dt><dd>Windows 11 build 26300 with Claude Desktop 20.3155.1</dd>
+</dl>
+<nav aria-label="On this page">
+<ul>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#why">Why</a></li>
+<li><a href="#it-catches-your-tools-too">It catches your tools too</a></li>
+<li><a href="#how-it-was-tested">How it was tested</a></li>
+<li><a href="#limits">Limits</a></li>
+<li><a href="#take-along">Take along</a></li>
+</ul></nav>
+<p><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/notes/packaged-app-files.md">Read or correct it on GitHub</a></p>
+</aside>
+<div class="text">
+<h2 id="the-problem">The problem</h2>
+<p>A script checked whether a second Claude was signed in by looking at <code>%APPDATA%\Claude-Claude2\config.json</code>. The answer was always no, although the person was signed in. From inside the app the file existed. In Explorer the folder was empty.</p>
+<h2 id="why">Why</h2>
+<p>For a packaged app Windows sends new files and folders below AppData <a href="https://learn.microsoft.com/en-us/windows/msix/desktop/desktop-to-uwp-behind-the-scenes">to a private place for this user and this package</a>. The app does not notice: when it reads, Windows looks in that place first and then in the real one.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">The app writes</th><th scope="col">The file is in</th></tr></thead>
+<tbody>
+<tr><td><code>%APPDATA%\App\a.json</code></td><td><code>%LOCALAPPDATA%\Packages\&lt;family&gt;\LocalCache\Roaming\App\a.json</code></td></tr>
+<tr><td><code>%LOCALAPPDATA%\App\a.json</code></td><td><code>%LOCALAPPDATA%\Packages\&lt;family&gt;\LocalCache\Local\App\a.json</code></td></tr>
+</tbody></table></div>
+<p>Three things follow:</p>
+<ul>
+<li>Look in both places, and take the one that has the files. An older version of the app may have written to the real one.</li>
+<li><b>Uninstalling the app deletes the private place.</b> Data that people think is theirs goes with it.</li>
+<li>From Windows 11 on a package can <a href="https://learn.microsoft.com/en-us/windows/msix/desktop/flexible-virtualization">exclude single folders</a> from this. Try it out instead of trusting the rule.</li>
+</ul>
+<h2 id="it-catches-your-tools-too">It catches your tools too</h2>
+<p>A program that a packaged app starts runs inside the package as well. An assistant that runs commands for you is such an app: a tool it builds and starts writes its settings into the assistant's package. Started from the desktop the next day, the same tool finds nothing.</p>
+<p>Ask Windows whether you are inside one:</p>
+<pre><code>uint length = 0;
+var inside = GetCurrentPackageFamilyName(ref length, null) == 122;  // 122: there is a name, and it needs room</code></pre>
+<p>Then start yourself again, as a child of a process that is in no package. <code>Win32_Process.Create</code> of Windows Management does that, because its service makes the new process:</p>
+<pre><code>using var type = new ManagementClass(&quot;Win32_Process&quot;);
+using var input = type.GetMethodParameters(&quot;Create&quot;);
+input[&quot;CommandLine&quot;] = &quot;\&quot;C:\\Tools\\my.exe\&quot; --outside&quot;;
+type.InvokeMethod(&quot;Create&quot;, input, null);</code></pre>
+<p>Give the new process a sign such as <code>--outside</code>, so that it can never start itself for ever.</p>
+<h2 id="how-it-was-tested">How it was tested</h2>
+<p>The sample starts itself this way and lets the new process say which package it is in. In Twinstance the same code runs each time somebody opens it from a conversation in Claude; without it, its settings would go into Claude's package.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>The new process does not get your environment variables or your working folder. Pass what it needs.</li>
+<li>Registry keys are redirected in a similar way. A check that reads them back sees the private copy and is content.</li>
+</ul>
+<h2 id="take-along">Take along</h2>
+<p>If two programs disagree about whether a file exists, ask who is looking. And test a tool from where people start it, not only from where you do.</p>
+<p>In Twinstance: <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Core/DataFolders.cs">DataFolders.cs</a>, <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Program.cs">Program.cs</a>.</p>
+</div>
+</main>
+
+<footer>
+  <p>By <a rel="author" href="https://github.com/ahsanilya-s">Ahsan Ilyas</a>, software engineer, open to remote work: <a rel="me" href="https://ahsanilyas.me">ahsanilyas.me</a> &middot; <a rel="me" href="https://www.linkedin.com/in/sheikhahsanilyas">LinkedIn</a></p>
+  <p>MIT licence: use, change and publish it, also in your own project &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/issues">Report a mistake</a> &middot; <a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/discussions">Ask a question</a> &middot; Page updated 31 December 2026</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
