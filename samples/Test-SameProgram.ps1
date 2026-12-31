@@ -20,15 +20,15 @@ $dotnet = Get-Command dotnet -ErrorAction SilentlyContinue | Select-Object -Firs
 if (-not $dotnet) { $dotnet = Join-Path $env:USERPROFILE '.dotnet\dotnet.exe' }
 $work = Join-Path ([IO.Path]::GetTempPath()) ('same-' + [guid]::NewGuid().ToString('N'))
 
-# Builds one commit and returns the hash of every file it makes.
-function Get-Build([string]$commit, [string]$name) {
+# Builds the project as it was at one commit and returns the hash of every file that comes out.
+function Get-Build([string]$path, [string]$commit, [string]$name) {
     $source = Join-Path $work "$name-source"; $out = Join-Path $work "$name-out"
     & git archive --format=zip -o "$source.zip" $commit
     if ($LASTEXITCODE -ne 0) { throw "git does not know the commit '$commit'." }
     Expand-Archive -LiteralPath "$source.zip" -DestinationPath $source
 
     # A build is the same twice only if nothing in it tells when, where and from which commit it was made.
-    & $dotnet build (Join-Path $source $Project) -c Release -o $out --nologo -v quiet -nodeReuse:false `
+    & $dotnet build (Join-Path $source $path) -c Release -o $out --nologo -v quiet -nodeReuse:false `
         -p:Deterministic=true "-p:PathMap=$source=/source" -p:DebugType=none `
         -p:IncludeSourceRevisionInInformationalVersion=false | Out-Host
     if ($LASTEXITCODE -ne 0) { throw "$commit does not build." }
@@ -41,8 +41,8 @@ function Get-Build([string]$commit, [string]$name) {
 
 New-Item -ItemType Directory -Path $work | Out-Null
 try {
-    $old = Get-Build $Before 'before'
-    $new = Get-Build $After 'after'
+    $old = Get-Build $Project $Before 'before'
+    $new = Get-Build $Project $After 'after'
     $different = @(@($old.Keys) + @($new.Keys) | Sort-Object -Unique | Where-Object { $old[$_] -ne $new[$_] })
     if ($different.Count -gt 0) {
         $different | ForEach-Object { Write-Host "  different: $_" }
