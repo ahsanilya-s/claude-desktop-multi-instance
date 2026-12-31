@@ -1,0 +1,39 @@
+name: Project idea
+description: Add an idea with evidence to the list, or say what became of one.
+title: "Idea: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The [list](https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/ideas/README.md) lives from evidence. Two sources that others can open are worth more than a long description. [Judge it in one hour](https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/ideas/judge-an-idea.md) first, if you like.
+        Do not post anything confidential. What you write here is public and will be under the MIT licence.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Who has the problem, and when?
+      description: A person and a moment, without a technology yet. Or the idea of the list that you built, and what came out.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Where can others see that it is real?
+      description: At least two links, each with the year and what it says. An issue, a forum, a study, a rule of an office.
+    validations:
+      required: true
+  - type: textarea
+    id: exists
+    attributes:
+      label: What exists already, and what is missing in it?
+      description: The closest tools with links. "I found none, and searched for ..." is an answer too.
+    validations:
+      required: true
+  - type: textarea
+    id: first
+    attributes:
+      label: A first version in about five steps
+  - type: textarea
+    id: measure
+    attributes:
+      label: What could be measured?
+      description: A number that shows whether it works.

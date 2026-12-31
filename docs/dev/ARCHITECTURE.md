@@ -142,14 +142,22 @@ on notifications. Whether two Cowork machines can run at once has not been teste
 | `Core/LinkRouter` | Validates and delivers `claude://` links |
 | `Core/Usage` | Usage figures and their age |
 | `Core/Reminders` | What to notify, and when |
-| `Core/JsonLines`, `Story`, `Words` | Read a transcript of any size: requests, answers, plan, decisions, files |
-| `Core/Conversations` | Every Code tab and Cowork conversation on the PC, its account and project |
-| `Core/Sharing` | Permissions, notes, tasks and what was read (`work\shared.json`) |
-| `Core/Onward` | Whether words agree, go on, add something or call something off |
-| `Core/Meaning`, `Names`, `Slips` | What a request to Twinstance asks for, which accounts its words name, and typing mistakes in it |
-| `Core/Brief`, `WorkDesk` | Makes the brief; answers `continue`, `find`, `share` and the other requests |
-| `Core/WorkClient`, `ClaudePlugin`, `Plugin/` | `Twinstance.exe work`, and the plugin that calls it from the Code tab |
+| `Core/Work/JsonLines`, `Story`, `StoryReader`, `Words` | Read a transcript of any size: requests, answers, plan, decisions, files |
+| `Core/Work/Conversations` | Every Code tab and Cowork conversation on the PC, its account and project |
+| `Core/Work/Sharing` | Permissions, notes, tasks and what was read (`work\shared.json`) |
+| `Core/Work/Onward` | Whether words agree, go on, add something or call something off |
+| `Core/Work/Ask`, `Meaning`, `Names`, `Slips` | What a request to Twinstance asks for, which accounts its words name, and typing mistakes in it |
+| `Core/Work/Brief`, `WorkDesk` | Makes the brief; answers `continue`, `find`, `share` and the other requests |
+| `Core/Work/WorkClient`, `ClaudePlugin`, `Plugin/` | `Twinstance.exe work`, and the plugin that calls it from the Code tab |
 | `Core/Hub` | Joins the parts; refreshes every 3 s, faster after opening something |
 | `Core/Setup` | Install, update, uninstall |
 | `Program`, `App` | Single copy, commands over a pipe, tray, timer |
 | `UI/*` | Dashboard, shared work, permission, chooser, dialogs, wording |
+
+Beside the program:
+
+| Folder | What it is |
+| --- | --- |
+| `samples/` | Single ideas of the program as files to copy, each with a check. They share no code with it |
+| `notes/`, `ideas/` | Texts for other developers and students. `tools/Build-Site.ps1` makes `docs/notes`, `docs/ideas`, their lists, `llms.txt` and the sitemap from them |
+| `docs/*.html` | The other web pages, written by hand. The folder is the website |

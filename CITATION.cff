@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: If the notes, the ideas or the code helped your own work, you can cite this repository.
+type: software
+title: "Twinstance: run multiple Claude Desktop accounts on Windows, with engineering notes and project ideas"
+abstract: >-
+  A small Windows program that runs several Claude Desktop accounts side by side. The repository also holds notes on the
+  problems that were solved while building it, samples to copy, and software project ideas with sources.
+authors:
+  - family-names: Ilyas
+    given-names: Ahsan
+    website: https://ahsanilyas.me
+repository-code: https://github.com/ahsanilya-s/claude-desktop-multi-instance
+url: https://ahsanilya-s.github.io/claude-desktop-multi-instance/
+license: MIT
+version: 1.1.0
+date-released: "2026-12-31"
+keywords:
+  - Windows
+  - WPF
+  - Electron
+  - software testing
+  - AI assistants
+  - final-year project

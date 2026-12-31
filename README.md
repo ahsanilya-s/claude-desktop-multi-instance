@@ -8,6 +8,10 @@ taskbar icon. Free, open source and unofficial: not made or endorsed by Anthropi
 [![Latest release](https://img.shields.io/github/v/release/ahsanilya-s/claude-desktop-multi-instance)](https://github.com/ahsanilya-s/claude-desktop-multi-instance/releases/latest)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
+**Here for the code or for an idea?** [Engineering notes](notes/README.md) with code to copy ·
+[Project ideas with evidence](ideas/README.md) for students and developers ·
+[Your first hour with the code](CONTRIBUTING.md#your-first-hour)
+
 ![The Twinstance dashboard: four Claudes with their e-mail address, five-hour and weekly use, status and an Open button](docs/assets/dashboard.png)
 
 ## Install
@@ -137,6 +141,22 @@ Good to know:
 - Each open Claude uses its own memory, often several hundred MB. Quit the ones you do not need.
 - Taskbar icons, reminders and reopening work while Twinstance runs. It stays in the notification area.
 - Claude's data files are undocumented, so a Claude update can break the usage figures and shared work.
+
+## Learn from it, or build your own
+
+Building this meant solving problems that other programs have too. What was learned is written down, with how it was tested:
+
+| | |
+| --- | --- |
+| [Engineering notes](notes/README.md) | A taskbar button for another program's window, the hidden files of packaged apps, settings that survive a crash, tests that look at windows, log files of gigabytes, sentences that give permission, a release by one person |
+| [Samples](samples/README.md) | The same as single C# files without packages, each with a check: `dotnet run --project samples` |
+| [Project ideas with evidence](ideas/README.md) | Problems worth solving in a final-year project, a thesis or a product, with sources, what exists already, a first version and what to measure |
+| [Judge an idea in one hour](ideas/judge-an-idea.md) | Six questions for your own idea, before you spend six months on it |
+| [How this program came to be](notes/case-study.md) | From one annoying sign-in window to a finished product, step by step |
+
+You may use all of it, also in your own product: [MIT licence](LICENSE). For AI assistants there is a
+[list of all pages](https://ahsanilya-s.github.io/claude-desktop-multi-instance/llms.txt) and the
+[ideas as data](https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/ideas.json).
 
 ## Help
 

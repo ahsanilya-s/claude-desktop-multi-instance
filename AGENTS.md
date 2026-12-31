@@ -1,5 +1,6 @@
 # Notes for coding agents
 
+- **Where things are:** the table in `CONTRIBUTING.md`. What a term means and why something is built as it is: `docs\dev\ARCHITECTURE.md`.
 - **Two tools share this repository.**
   - `src\Twinstance`: the program (C#, WPF, .NET Framework 4.8, no packages). Tests: `dotnet run --project tests\Twinstance.Tests`.
     After a change to the brief, the permissions or the reading of sentences, run many made-up cases too (`CONTRIBUTING.md`).
@@ -20,6 +21,11 @@
 - **Shared work:** no account gets anything of another, titles included, without the person's permission. The person starts
   every handover; never tie one to a usage limit. Other people's conversations may be on the PC: test with made-up ones.
 - **Scripts:** ASCII only and PowerShell 5.1 syntax, no external modules.
+- **Layout:** after a change to C#, run `dotnet format whitespace . --folder`. CI fails if it would change something.
+- **`docs\notes` and `docs\ideas` are made.** Edit `notes\*.md` and `ideas\*.md`, then run `tools\Build-Site.ps1`. In these texts every
+  statement was measured here or has a link to a page that was opened. If neither is so, write "not checked". No invented numbers,
+  quotes or tools.
+- **`samples\`** stays without packages, one file for each idea, each with a `Check()`: `dotnet run --project samples`.
 - **No binaries or Anthropic logos in the repository;** instance icons are generated at run time from the installed app.
 - **Keep the windows compact.** The list gets most of the space.
 - **For user-visible changes,** update `README.md`, `docs\` and the `Unreleased` part of `CHANGELOG.md`.

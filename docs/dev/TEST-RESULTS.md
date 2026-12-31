@@ -1,5 +1,23 @@
 # Test results
 
+# Since version 1.1.0
+
+31 December 2026, the same PC. Not released yet.
+
+| Suite | Passed | Failed |
+| --- | --- | --- |
+| Program, all suites, debug and release build | 159 | 0 |
+| Samples | 7 | 0 |
+
+| Check | Result |
+| --- | --- |
+| The layout of the code (`c808807`: 56 files, 3,175 lines became 17,509) | The release build is the same byte for byte before and after, the program (2 files) and its tests (4 files) |
+| Long texts and patterns broken over several lines (`0f47d5c`) | The program before and after gave the same answers to 1,400 made-up sentences |
+| Every text in 41 pictures of windows: cut off, or less contrast than WCAG asks for | One fault, a warning sign with 1.8 to 1. It is mended, and the check is part of the tests |
+| A settings file damaged twice, with a save in between | The list of windows was lost before; it is kept now, and a test says so |
+| Reading one field from each line of a made-up log of 66 MB (4,000 lines, 40 of them with 1.5 MB), .NET Framework 4.8 | `BigLines` 198 to 262 MB/s, `File.ReadLines` alone about 105 MB/s, `JavaScriptSerializer` 13 to 15 MB/s. The same answers |
+| Website: tags, anchors, structured data, 33 pages; 96 links to other sites | No fault. LinkedIn does not answer programs, so that one was not checked |
+
 # Version 1.1.0
 
 30 and 31 December 2026. Windows 11 Pro build 26300, Claude Desktop 20.3155.1 with Claude Code 2.1.358.
@@ -22,8 +40,8 @@ long runs, as described in `CONTRIBUTING.md`.
 | 2,000 made-up conversations, half of them with very long texts: limits, stops, a closed app, messages in between, going back, background work, standing rules, requests to Twinstance | In each, the brief names the right state, the right open request and every rule, stays within its size, and is the same whether the file was read at once or while it grew |
 | 1,200 second looks in the same conversation, up to 36 new requests each | Everything new is told and nothing known is repeated; about 350 tokens, with very long texts 1,300, at most 2,600 |
 | 1,875 steps of three accounts that share, stop and read in three projects | Who may read what is right after each step, and no answer held a word of anything not shared |
-| 3,000 made-up sentences about sharing | 2,389 did what they say. The other 611 asked for something Twinstance does not know, such as a time limit or an exception, and were refused. None did more than it says |
-| 3,000 of them with one or two random typing mistakes | 1,740 did what was meant, 1,248 were refused. 13 were misread: 12 led to a question in a window that says what would be given, one showed the account's own work |
+| 3,000 made-up sentences about sharing (seeds 1 to 6, 500 each) | 2,481 did what they say. The other 519 asked for something Twinstance does not know, such as a time limit or an exception, and were refused. None did more than it says |
+| 3,000 of them with one or two random typing mistakes (the same seeds) | 1,790 did what was meant, 1,203 were refused. 7 were misread: each led to a question in a window that says what would be given. None changed a permission |
 | 7,500 everyday sentences made of similar words | Nothing was given without the window. 42 that sound like it ("don't show the team again") ended a permission, and the answer said so |
 | About 6,700 damaged conversation and permission files | No crash, and no permission became wider |
 | About 50 deliberate faults, one at a time, in the code for permissions, the brief and searches | Each is noticed by a test. 13 were not at first; they have a test now |
