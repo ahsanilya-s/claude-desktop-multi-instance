@@ -72,7 +72,7 @@ problem. Ten minutes with them are worth more than all of the above.
 | Question | [The right window for a link](link-picker.md) |
 | --- | --- |
 | Who, when | Somebody with two accounts of one app, at every link from a browser |
-| Real? | Reports about two editors, and the most annoying fault of an own program |
+| Real? | Reports about two editors, and the most annoying fault of the program in this repository |
 | Exists | Pickers for browsers, and a program that sends a link type to another app |
 | Gap | None was found that picks between two windows or accounts of the same app |
 | First version | One link type, two targets, a small window. Two weeks |

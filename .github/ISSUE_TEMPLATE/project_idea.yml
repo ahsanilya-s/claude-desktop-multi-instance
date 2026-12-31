@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        The [list](https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/ideas/README.md) lives from evidence. Two sources that others can open are worth more than a long description. [Judge it in one hour](https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/ideas/judge-an-idea.md) first, if you like.
+        The [list](https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/ideas/README.md) is built on evidence. Two sources that others can open are worth more than a long description. [Judge it in one hour](https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/ideas/judge-an-idea.md) first, if you like.
         Do not post anything confidential. What you write here is public and will be under the MIT licence.
   - type: textarea
     id: problem
