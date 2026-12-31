@@ -94,7 +94,7 @@ public static class TaskbarButton
     /// <summary>A second process shows a window far outside the screen; this one gives it an ID.</summary>
     public static void Check()
     {
-        using var other = Process.Start(new ProcessStartInfo(typeof(TaskbarButton).Assembly.Location, "--window")
+        using var other = Process.Start(new ProcessStartInfo(Program.Exe, "--window")
         {
             UseShellExecute = false,
             RedirectStandardInput = true,

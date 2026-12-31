@@ -19,5 +19,6 @@ dotnet run --project samples -- SafeFile       # one of them
 ```
 
 You need Windows and the [.NET SDK](https://dotnet.microsoft.com/download). Nothing appears on the screen, and nothing stays behind. The code is for
-.NET Framework 4.8, which is part of Windows, and works in newer .NET as well, except where it says otherwise.
+.NET Framework 4.8, which is part of Windows. It runs on .NET 10 as well; only `OutsidePackage.cs` needs the package `System.Management`
+there, and that one was not tried.
 [MIT licence](../LICENSE).

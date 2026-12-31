@@ -56,7 +56,7 @@ public static class OutsidePackage
     public static void Check()
     {
         var answer = Path.Combine(Program.Folder, "where.txt");
-        Program.Expect(Start(typeof(OutsidePackage).Assembly.Location, $"--where \"{answer}\""), "the start to work");
+        Program.Expect(Start(Program.Exe, $"--where \"{answer}\""), "the start to work");
         for (var n = 0; n < 100 && !File.Exists(answer); n++) Thread.Sleep(100);
         Program.Expect(File.ReadAllText(answer) == "no package", "the new process to be in no package");
 

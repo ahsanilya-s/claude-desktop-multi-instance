@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 
@@ -10,6 +11,9 @@ namespace Samples;
 /// </summary>
 public static class Program
 {
+    /// <summary>This program, to start it a second time. Assembly.Location would be a .dll in newer .NET.</summary>
+    public static string Exe { get; } = Process.GetCurrentProcess().MainModule!.FileName;
+
     /// <summary>A folder for the sample that is being checked.</summary>
     public static string Folder { get; private set; } = "";
 
