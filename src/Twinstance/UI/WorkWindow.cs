@@ -104,8 +104,9 @@ internal sealed class WorkWindow : Window
         }
         if (view == View.Shared)
         {
-            var reads = work.Sharing.Readings.Where(r => r.Owner != r.Reader).OrderByDescending(r => r.AtUtc).ToList();
-            foreach (var g in work.Sharing.Grants.OrderByDescending(g => g.AtUtc))
+            // Turned round first, so that of two with the same time the newer one comes first.
+            var reads = work.Sharing.Readings.Where(r => r.Owner != r.Reader).Reverse().OrderByDescending(r => r.AtUtc).ToList();
+            foreach (var g in work.Sharing.Grants.AsEnumerable().Reverse().OrderByDescending(g => g.AtUtc))
             {
                 var last = reads.FirstOrDefault(r => r.Reader == g.Reader && r.Owner == g.Owner && (g.Conversation.Length == 0 || r.Conversation == g.Conversation)); var open = work.SignedIn(g.Owner) || work.SignedIn(g.Reader);
                 yield return new Row { Key = $"g{g.Owner}{g.Reader}{g.Project}{g.Conversation}", Of = g, Dim = !open, Cells = new[] { work.Name(g.Reader), work.Name(g.Owner), g.Conversation.Length > 0 ? open ? $"\"{g.Title}\"" : "(title not shown)" : g.Project.Length > 0 ? $"All in {Project(g.Project)}" : "Everything, in all projects", "allowed " + Wording.Ago(g.AtUtc, now), last == null ? "not used yet" : "read " + Wording.Ago(last.AtUtc, now) }, Tip = $"{work.Full(g.Reader)} may read work of {work.Full(g.Owner)}{(g.Project.Length > 0 ? "\n" + g.Project : "")}" };
@@ -120,12 +121,12 @@ internal sealed class WorkWindow : Window
         }
         // Without its text a line says only that there is something, and nothing can be done with it here.
         const string Closed = "(text not shown: that account is not signed in here now)";
-        foreach (var j in work.Sharing.Jobs.OrderBy(j => j.Done).ThenByDescending(j => j.AtUtc))
+        foreach (var j in work.Sharing.Jobs.OrderBy(j => j.Done).ThenByDescending(j => j.AtUtc).ThenByDescending(j => j.Number))
         {
             var open = work.Shown(j.Owner, j.Project);
             yield return new Row { Key = $"j{j.Owner}{j.Project}{j.Number}", Of = open ? j : null, Dim = !open, Cells = new[] { $"Task {j.Number}", open ? Words.OneLine(j.Text) : Closed, Project(j.Project), work.Name(j.Owner), j.Done ? "done " + Wording.Ago(j.DoneUtc, now) : j.Taken ? "taken by " + work.Name(j.TakenBy) : "free" }, Tip = !open ? "" : j.Text + (j.Result.Length > 0 ? "\n\nResult: " + j.Result : "") };
         }
-        foreach (var n in work.Sharing.Notes.OrderByDescending(n => n.AtUtc))
+        foreach (var n in work.Sharing.Notes.OrderByDescending(n => n.AtUtc).ThenByDescending(n => n.Number))
         {
             var open = work.Shown(n.Owner, n.Project);
             yield return new Row { Key = $"n{n.Number}", Of = open ? n : null, Dim = !open, Cells = new[] { $"Note {n.Number}", open ? Words.OneLine(n.Text) : Closed, Project(n.Project), work.Name(n.Owner), Wording.Ago(n.AtUtc, now) }, Tip = open ? n.Text : "" };

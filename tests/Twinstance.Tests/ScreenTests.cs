@@ -101,7 +101,12 @@ public static class ScreenTests
         var one = h.Work.All().First(c => c.Title.StartsWith("Invoice as")); h.Work.Sharing.Allow(new Grant { Owner = Key(1), Reader = Key(3), Conversation = one.Id, Title = one.Title, AtUtc = DateTime.UtcNow.AddHours(-1) });
         foreach (var (title, reader, what, tokens, hours) in new[] { ("Order mails arrive twice", 2, "brief", 1900, 20.0), ("Product search answers slowly", 1, "brief", 1400, 0.6), ("Order mails arrive twice", 2, "request 4", 420, 19.5) }) { var c = h.Work.All().First(x => x.Title == title); h.Work.Sharing.Read(new Reading { Reader = Key(reader), Owner = c.Owner, Conversation = c.Id, Title = c.Title, What = what, Tokens = tokens, AtUtc = DateTime.UtcNow.AddHours(-hours) }); }
         h.Work.Sharing.AddNote(Key(1), pc.Folder("shop-website"), "Prices are always whole rupees; the tax has its own line."); h.Work.Sharing.AddNote(Key(2), pc.Folder("shop-website"), "The test server is restarted every night at two.");
-        h.Work.Sharing.AddJob(Key(1), pc.Folder("shop-website"), "Write the page about returns"); var job = h.Work.Sharing.AddJob(Key(1), pc.Folder("shop-website"), "Check the basket on a small phone"); h.Work.Sharing.Take(job, Key(2), "local_x"); return (a, h, pc);
+        h.Work.Sharing.AddJob(Key(1), pc.Folder("shop-website"), "Write the page about returns"); var job = h.Work.Sharing.AddJob(Key(1), pc.Folder("shop-website"), "Check the basket on a small phone"); h.Work.Sharing.Take(job, Key(2), "local_x");
+        // As on a machine with a coarse clock: written at the same time, the newest still comes first.
+        var at = DateTime.UtcNow;
+        foreach (var j in h.Work.Sharing.Jobs) j.AtUtc = at;
+        foreach (var n in h.Work.Sharing.Notes) n.AtUtc = at;
+        return (a, h, pc);
     }
     private static void Until(Func<bool> done, string what) { var end = DateTime.UtcNow.AddSeconds(10); while (!done()) { if (DateTime.UtcNow > end) throw new Exception("Waited too long for: " + what); Settle(); System.Threading.Thread.Sleep(15); } Settle(); }
     private static ListBox Lines(Window w) => All<ListBox>((DependencyObject)w.Content).Single();
@@ -156,7 +161,7 @@ public static class ScreenTests
         });
         Look(new WorkWindow(a, h), "work-tasks", w =>
         {
-            Until(() => Lines(w).Items.Count == 16, "the conversations"); Tab(w, "Notes"); Check.Equal(4, Lines(w).Items.Count); Press(w, "Make it free again"); Until(() => h.Work.Sharing.Jobs.All(j => !j.Taken), "the task is free"); Press(w, "Mark as done"); Until(() => h.Work.Sharing.Jobs.Count(j => j.Done) == 1, "one is done"); Press(w, "Remove"); Until(() => h.Work.Sharing.Jobs.Count == 1, "it is gone"); Press(w, "Put it back"); Until(() => h.Work.Sharing.Jobs.Count == 2, "and back");
+            Until(() => Lines(w).Items.Count == 16, "the conversations"); Tab(w, "Notes"); Check.Equal(4, Lines(w).Items.Count); Check.True(AutomationProperties.GetName((FrameworkElement)Lines(w).Items[2]).Contains("restarted every night"), "of two notes the newest first"); Press(w, "Make it free again"); Until(() => h.Work.Sharing.Jobs.All(j => !j.Taken), "the task is free"); Press(w, "Mark as done"); Until(() => h.Work.Sharing.Jobs.Count(j => j.Done) == 1, "one is done"); Press(w, "Remove"); Until(() => h.Work.Sharing.Jobs.Count == 1, "it is gone"); Press(w, "Put it back"); Until(() => h.Work.Sharing.Jobs.Count == 2, "and back");
         });
         // Of an account that signed out, only that there is something.
         h.Work.Sharing.Stop(_ => true); h.Work.Sharing.Allow(new Grant { Owner = "a1/o", Reader = "a9/o", Conversation = "local_x", Title = "Very private title" }); h.States[0].Account = new Account { Id = "a1", Org = "o" };
