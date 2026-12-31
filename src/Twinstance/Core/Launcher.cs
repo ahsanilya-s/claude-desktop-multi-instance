@@ -50,7 +50,11 @@ public sealed class Launcher
         if (!instance.IsMain)
         {
             if (claude.IgnoresDataFolder)
-                throw new InvalidOperationException($"Claude {claude.Version} has a fault that would open your normal account instead. Update Claude, then try again.");
+            {
+                throw new InvalidOperationException(
+                    $"Claude {claude.Version} has a fault that would open your normal account instead. "
+                        + "Update Claude, then try again.");
+            }
             Directory.CreateDirectory(instance.DataDir);
             if (instance.CodeDir.Length > 0) Directory.CreateDirectory(instance.CodeDir);
         }
@@ -71,7 +75,10 @@ public sealed class Launcher
             try
             {
                 Process.Start(StartInfo(programs[i], arguments, instance))?.Dispose();
-                Log.Write($"Opened Claude {instance.Number}{(quiet ? " in the background" : "")}{(link != null ? " with a link" : "")}");
+                Log.Write(
+                    $"Opened Claude {instance.Number}"
+                        + (quiet ? " in the background" : "")
+                        + (link != null ? " with a link" : ""));
                 return;
             }
             // Some PCs refuse one of the two ways to start a packaged program; try the other before giving up.

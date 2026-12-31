@@ -167,7 +167,9 @@ public static class SystemTests
         ShortcutInfo Old(string name) => new()
         {
             Target = ps,
-            Arguments = $"-NoProfile -WindowStyle Hidden -File \"C:\\Users\\x\\ClaudeInstances\\Open-ClaudeInstance.ps1\" -Name {name}",
+            Arguments =
+                "-NoProfile -WindowStyle Hidden -File \"C:\\Users\\x\\ClaudeInstances\\Open-ClaudeInstance.ps1\" "
+                    + $"-Name {name}",
             Icon = ps
         };
 

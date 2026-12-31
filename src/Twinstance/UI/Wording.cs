@@ -44,7 +44,8 @@ internal static class Wording
                     "Reached",
                     ago,
                     $"resets {at}",
-                    $"Claude said {ago} that the {name} limit was reached and resets {at}. A plan change or an early reset can end it sooner.");
+                    $"Claude said {ago} that the {name} limit was reached and resets {at}. "
+                        + "A plan change or an early reset can end it sooner.");
             case LimitState.Known when view.ResetByUtc is { } by:
                 return (
                     $"{view.Percent:0}%",
@@ -56,7 +57,8 @@ internal static class Wording
                     $"{view.Percent:0}%",
                     ago,
                     $"expected {When(expected, nowUtc)}",
-                    $"{used} Expected reset: {When(expected, nowUtc)}, because Claude gave the exact time once before and the weekly reset falls on the same day and time each week.");
+                    $"{used} Expected reset: {When(expected, nowUtc)}, because Claude gave the exact time "
+                        + "once before and the weekly reset falls on the same day and time each week.");
             case LimitState.Known:
                 return (
                     $"{view.Percent:0}%",
@@ -68,13 +70,15 @@ internal static class Wording
                     "Reset since",
                     "",
                     $"was {view.Percent:0}%, {ago}",
-                    $"The last {name} reading, {view.Percent:0}% {ago}, is from a period that has ended. There is no newer one.");
+                    $"The last {name} reading, {view.Percent:0}% {ago}, is from a period that has ended. "
+                        + "There is no newer one.");
             default:
                 return (
                     "No figure",
                     "",
                     "",
-                    $"Claude has not saved a {name} figure for this account on this PC. Some plans have no such limit. Settings > Usage in Claude shows it.");
+                    $"Claude has not saved a {name} figure for this account on this PC. "
+                        + "Some plans have no such limit. Settings > Usage in Claude shows it.");
         }
     }
 

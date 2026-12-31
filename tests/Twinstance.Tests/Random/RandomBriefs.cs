@@ -70,11 +70,21 @@ internal static class RandomBriefs
             string Request()
             {
                 number++;
-                var x = $"{One("Build", "Write", "Change", "Remove", "Check", "Rename")} {Syllables()} {Syllables()} {Syllables()} of the {One("shop", "report", "site", "import")}{One("", ", but keep the old one", " and tell me when it is done", ". Never touch the prices.", " like last time")}";
+                var x = $"{One("Build", "Write", "Change", "Remove", "Check", "Rename")} {Syllables()} {Syllables()} "
+                    + $"{Syllables()} of the {One("shop", "report", "site", "import")}"
+                    + One(
+                        "",
+                        ", but keep the old one",
+                        " and tell me when it is done",
+                        ". Never touch the prices.",
+                        " like last time");
                 for (var k = Long && r.Next(2) == 0 ? r.Next(70) : r.Next(4); k > 0; k--)
                     x += (Long && r.Next(6) == 0 ? "\n" : " ") + $"Line {k} says a little more about {Syllables()}.";
                 if (r.Next(4) == 0)
-                    x += $" From now on, never touch the {Syllables()} of {Syllables()}{One("", "", ", since the accountant has booked it already and nobody can change that any more")}.";
+                {
+                    x += $" From now on, never touch the {Syllables()} of {Syllables()}"
+                        + $"{One("", "", ", since the accountant has booked it already and nobody can change that any more")}.";
+                }
                 return x;
             }
 
@@ -712,7 +722,10 @@ internal static class RandomBriefs
                     var y = text2.Split('\n');
                     var k = 0;
                     while (k < x.Length && k < y.Length && x[k] == y[k]) k++;
-                    why = $"read in pieces it is different: {(k < x.Length ? x[k] : "(end)")} <> {(k < y.Length ? y[k] : "(end)")}";
+                    why = "read in pieces it is different: "
+                        + (k < x.Length ? x[k] : "(end)")
+                        + " <> "
+                        + (k < y.Length ? y[k] : "(end)");
                 }
             }
             if (why.Length == 0)
@@ -904,8 +917,11 @@ internal static class RandomBriefs
                 foreach (var x in all)
                 {
                     Console.WriteLine(
-                        $"{(x.Dropped ? "taken back, " : "")}{(x.Aside ? "to Twinstance, " : "")}{(x.Peer ? "from another session, " : "")}"
-                            + $"{(x.Midway ? "in the middle, " : "")}{x.State}, {x.Acts} steps, files {string.Join(",", x.Files)}: {x.Text}");
+                        (x.Dropped ? "taken back, " : "")
+                            + (x.Aside ? "to Twinstance, " : "")
+                            + (x.Peer ? "from another session, " : "")
+                            + (x.Midway ? "in the middle, " : "")
+                            + $"{x.State}, {x.Acts} steps, files {string.Join(",", x.Files)}: {x.Text}");
                 }
                 Console.WriteLine("\n" + text);
             }
@@ -921,7 +937,11 @@ internal static class RandomBriefs
                 }
             }
         }
-        Console.WriteLine($"seed {seed}: {many} conversations ({string.Join(", ", seen.Select(k => k.Value + " " + k.Key))}), {ruled} rules, {many2} times more than one, {doubled} told twice; {bad} to look at: {string.Join("; ", kinds.Select(k => k.Value + "x " + k.Key))}");
+        Console.WriteLine(
+            $"seed {seed}: {many} conversations ("
+                + string.Join(", ", seen.Select(k => k.Value + " " + k.Key))
+                + $"), {ruled} rules, {many2} times more than one, {doubled} told twice; {bad} to look at: "
+                + string.Join("; ", kinds.Select(k => k.Value + "x " + k.Key)));
         return bad;
     }
 }

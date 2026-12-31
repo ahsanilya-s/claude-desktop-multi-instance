@@ -103,7 +103,9 @@ internal sealed class Meaning
             ? Act.Unclear
             : m.Act;
 
-    private const string Doing = "(?:make|build|add|fix|create|write|change|remove|delete|update|implement|start|continue|go on|carry on|rename|move|test|run|check|look|show|use|set|put|try|do|let'?s|let us|(?:can|could|would) you)";
+    private const string Doing =
+        "(?:make|build|add|fix|create|write|change|remove|delete|update|implement|start|continue|go on|carry "
+            + "on|rename|move|test|run|check|look|show|use|set|put|try|do|let'?s|let us|(?:can|could|would) you)";
 
     /// <summary>
     /// Whether a request to Twinstance also asks for something else: "done 2, and now make the login page".
@@ -123,12 +125,14 @@ internal sealed class Meaning
         {
             return Fits(
                 text,
-                $@"(?:[.;,!?]\s+(?:and |so |ok(?:ay)?,? |please )*|\band )(?:now|then|next|after that|afterwards)\b[\s,:]+(?:please |also |then |now )*{Doing}\b")
+                @"(?:[.;,!?]\s+(?:and |so |ok(?:ay)?,? |please )*|\band )"
+                    + $@"(?:now|then|next|after that|afterwards)\b[\s,:]+(?:please |also |then |now )*{Doing}\b")
                 || (kind == Act.Done && Fits(text, $@"[.;!?]\s+(?:please |also )*{Doing}\b"));
         }
         return Fits(
             text,
-            $@"[.;!?]\s+\S|(?:,|\band\b|\bthen\b)\s+(?:and |then |now |next |also |please )*{Doing}\b|\b(?:and|then) now\b");
+            $@"[.;!?]\s+\S|(?:,|\band\b|\bthen\b)\s+(?:and |then |now |next |also |please )*{Doing}\b|"
+                + @"\b(?:and|then) now\b");
     }
 
     /// <summary>
@@ -142,7 +146,9 @@ internal sealed class Meaning
             || HasLimit(words)
             || !Fits(
                 words,
-                @"\b(?:un)?shar(?:e|ing)\b|\b(?:access|permissions?)\b|\bclaude[\s-]*#?\d|\b(?:other|another|first|second|third|my|every|all|the) (?:\w+ )?(?:claudes?|accounts?|instances?)\b|\b(?:account|instance) #?\d|@")
+                @"\b(?:un)?shar(?:e|ing)\b|\b(?:access|permissions?)\b|\bclaude[\s-]*#?\d|"
+                    + @"\b(?:other|another|first|second|third|my|every|all|the) (?:\w+ )?"
+                    + @"(?:claudes?|accounts?|instances?)\b|\b(?:account|instance) #?\d|@")
             || Else(words))
         {
             return false;
@@ -157,11 +163,13 @@ internal sealed class Meaning
     }
 
     /// <summary>"Let Claude 2 know that we are done" gives nothing to read; "know what we did" does.</summary>
-    private const string Know = @"know about|know(?= what\b(?! (?:to|is wrong|went wrong)\b)| (?:everything|all)\b(?! (?:is|are|was|were|has|have|works?|needs?)\b))";
+    private const string Know = @"know about|know(?= what\b(?! (?:to|is wrong|went wrong)\b)|"
+        + @" (?:everything|all)\b(?! (?:is|are|was|were|has|have|works?|needs?)\b))";
 
     private const string Bare = "(?:read(?:ing)?(?:[ -]only)? |full )?(?:access|permission)",
         May = $"(?:(?:the|a|an|some) )?{Bare}",
-        See = $"(?:read|see|view|access|open|use|{Know}|have|look at|look into|continue(?: with)?|go on with|carry on with|work on|pick up|take over|finish|complete)",
+        See = $"(?:read|see|view|access|open|use|{Know}|have|look at|look into|continue(?: "
+            + "with)?|go on with|carry on with|work on|pick up|take over|finish|complete)",
         Reading = "(?:read|see|view|access|open|us|continu|finish)ing",
         Seeing = $"(?:have {May}(?: to(?: {See})?)?|{See})";
 
@@ -175,14 +183,19 @@ internal sealed class Meaning
         What1 = $@"(?<what>{Begin}(?:(?!\b(?:sharing|access|permissions?|rights?)\b).)+?)";
 
     /// <summary>"Show Claude 2 this project": first the name, then what, which has to begin like a thing.</summary>
-    private const string Both = @"(?!(?:me|us|myself|ourselves|it|this|that|these|those|everything|what|all|both|each|any|every) (?:this|these|that|my|our|the|all|everything|it|what)\b)(?<who>.+?) (?<that>(?:(?:this|these|that|my|our|the|all|everything|it|what)\b|[""\u201C]|(?=\S*\d)[0-9a-z]{5,}(?= |$)).*?)";
+    private const string Both =
+        @"(?!(?:me|us|myself|ourselves|it|this|that|these|those|everything|what|all|both|each|any|every)"
+            + @" (?:this|these|that|my|our|the|all|everything|it|what)\b)(?<who>.+?)"
+            + @" (?<that>(?:(?:this|these|that|my|our|the|all|everything|it|what)\b|[""\u201C]|"
+            + @"(?=\S*\d)[0-9a-z]{5,}(?= |$)).*?)";
 
     private const string More = "(?: any ?more| any longer| at all| again| now)*",
         Again = "(?: again| only| alone)*",
         For = "(?: for (?:me|us))?";
 
     private const string Quit = "(?:stop|end|quit)",
-        Take = "(?:remove|revoke|withdraw|cancel|end|stop|take back|take away|take|delete|undo|deny|disable|(?:turn|switch) off)",
+        Take = "(?:remove|revoke|withdraw|cancel|end|stop|take back|take "
+            + "away|take|delete|undo|deny|disable|(?:turn|switch) off)",
         Drop = "(?:stop|end|revoke|unshare)";
 
     /// <summary>"The access I gave to Claude 2".</summary>
@@ -190,14 +203,22 @@ internal sealed class Meaning
         "(?: (?:that |which )?(?:i|we)(?:'ve| have| had)? (?:gave|given|granted|allowed|shared|made|set up|opened))";
 
     /// <summary>At the end of a wish to stop these words are a reason, and no condition.</summary>
-    private const string Needless = @"[,;.:]*(?: -)? (?:because |since |as )?(?:(?:it|this|that|(?:the |its )?(?:access|permission|sharing|work))(?:(?:'s| is| are) (?:not|no longer)|(?: is|are)n't) (?:needed|necessary|required|used|in use)|(?:i|we|it|they) (?:do not|don'?t|does not|doesn'?t|no longer) needs? (?:it|this|that)|(?:it|this|that|the work)(?:'s| is) (?:done|finished|ready|over))(?: there| here)?(?: any ?more| any longer| now)?$|\s*[,;.:(-]\s*(?:not|no longer) needed(?: any ?more)?\)?$";
+    private const string Needless = @"[,;.:]*(?: -)? (?:because |since |as )?(?:(?:it|this|that|"
+        + @"(?:the |its )?(?:access|permission|sharing|work))"
+        + @"(?:(?:'s| is| are) (?:not|no longer)|(?: is|are)n't) (?:needed|necessary|required|used|in use)|"
+        + @"(?:i|we|it|they) (?:do not|don'?t|does not|doesn'?t|no longer) needs? (?:it|this|that)|"
+        + @"(?:it|this|that|the work)(?:'s| is) (?:done|finished|ready|over))(?: there| here)?"
+        + @"(?: any ?more| any longer| now)?$|\s*[,;.:(-]\s*(?:not|no longer) needed(?: any ?more)?\)?$";
 
     /// <summary>
     /// "Except", "until", "for two hours": Twinstance knows no such limits, so a sentence with one is not
     /// understood.
     /// </summary>
     private static readonly Regex Limit = new(
-        @"\b(?:except|excluding|excepting|but|without|unless|until|till|if|when|while|not|never|no|nothing|other than|apart from|besides|rather|instead|maybe|temporarily|once|only (?:for|if|until|when|the next)|(?:the )?next \w+|(?:for )?(?:an?|one|two|three|a few|\d+) (?:sec|min|hour|day|week|month)\w*|tomorrow|tonight)\b|n't\b",
+        @"\b(?:except|excluding|excepting|but|without|unless|until|till|if|when|while|not|never|no|nothing|"
+            + @"other than|apart from|besides|rather|instead|maybe|temporarily|once|"
+            + @"only (?:for|if|until|when|the next)|(?:the )?next \w+|"
+            + @"(?:for )?(?:an?|one|two|three|a few|\d+) (?:sec|min|hour|day|week|month)\w*|tomorrow|tonight)\b|n't\b",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
     public static bool HasLimit(string words) => Limit.IsMatch(words);
@@ -208,7 +229,8 @@ internal sealed class Meaning
     /// </summary>
     public static bool Speaks(string words) => Fits(
         words,
-        $@"\b(?:shar(?:e|es|ed|ing)|unshare|{Rights}|let|allow\w*|permit\w*|grant\w*|revoke\w*|authori[sz]e\w*|give|show|send|hand|stop)\b");
+        $@"\b(?:shar(?:e|es|ed|ing)|unshare|{Rights}|let|allow\w*|permit\w*|grant\w*|revoke\w*|authori[sz]e\w*|"
+            + @"give|show|send|hand|stop)\b");
 
     /// <summary>
     /// A reason at the end changes nothing: "so it can continue". One that names an account can say with whom, and
@@ -225,7 +247,9 @@ internal sealed class Meaning
         {
             if (Find(
                 line,
-                @"^(?<all>.{6,}),? (?:so(?! far\b)(?: that)?|because|since(?= (?:it|he|she|they|we|i|my|the|this|that|there|you)\b)|in order to|(?<to>to)(?= (?:continue|go on|carry on|work|finish|help|take over|pick up|read|see)\b)) (?<why>.+)$") is not { Success: true } m)
+                @"^(?<all>.{6,}),? (?:so(?! far\b)(?: that)?|because|"
+                    + @"since(?= (?:it|he|she|they|we|i|my|the|this|that|there|you)\b)|in order to|"
+                    + @"(?<to>to)(?= (?:continue|go on|carry on|work|finish|help|take over|pick up|read|see)\b)) (?<why>.+)$") is not { Success: true } m)
             {
                 yield break;
             }
@@ -245,14 +269,16 @@ internal sealed class Meaning
             if (HasLimit(why)
                 || Fits(
                     why,
-                    @"\b(?:only|just|claude|accounts?|instances?|everyone|everybody|anyone|anybody|others?)\b|@|(?<![\w-])(?![0-9a-f]{5,}(?![\w-]))\S*\d"))
+                    @"\b(?:only|just|claude|accounts?|instances?|everyone|everybody|anyone|anybody|others?)\b|"
+                        + @"@|(?<![\w-])(?![0-9a-f]{5,}(?![\w-]))\S*\d"))
             {
                 yield break;
             }
             var one = Fits(why, @"\b(?:conversations?|chats?|sessions?|threads?|convos?)\b");
             if (Find(
                 why,
-                $@"\b{See} (?<what>(?!(?:it|this|that|with|on|there|here|from|for|in|again)$).+?)(?: again| there)?{For}$") is { Success: true } what)
+                $@"\b{See} (?<what>(?!(?:it|this|that|with|on|there|here|from|for|in|again)$).+?)"
+                    + $@"(?: again| there)?{For}$") is { Success: true } what)
             {
                 much.Insert(0, what.Groups["what"].Value);
             }
@@ -275,49 +301,103 @@ internal sealed class Meaning
     {
         // Towards this account: that is asking for work, not giving it. "This conversation" is what is given,
         // unless it is said to get access itself.
-        (Act.Continue, $"(?:share|send|open|give|hand(?: over)?|pass(?: on)?|transfer|make) (?<rest>(?:(?!\\b(?:with|access|permissions?|rights?)\\b).)+?)(?: available| visible| accessible| readable)?(?: over| on)? (?:with|to) {Me}(?: again)?"),
+        (
+            Act.Continue,
+            "(?:share|send|open|give|hand(?: over)?|pass(?: on)?|transfer|make) "
+                + "(?<rest>(?:(?!\\b(?:with|access|permissions?|rights?)\\b).)+?)(?: "
+                + $"available| visible| accessible| readable)?(?: over| on)? (?:with|to) {Me}(?: again)?"),
         (Act.Continue, $"share with {Me}(?<rest>)"),
-        (Act.Continue, "(?:open|get|bring|fetch) (?<rest>(?:(?!\\b(?:with|to|for|access|permissions?|rights?)\\b).)+?) for (?:me|us)(?: again)?"),
+        (
+            Act.Continue,
+            "(?:open|get|bring|fetch) (?<rest>(?:(?!\\b(?:with|to|for|access|permissions?|rights?)\\b).)+?) for "
+                + "(?:me|us)(?: again)?"),
         (Act.Continue, $"(?:give|send|hand|pass|get|bring|fetch) {Me} (?<rest>(?!(?:to|for|with|{May})\\b).+?)(?: again)?"),
-        (Act.Continue, $"(?:give|grant|let|allow|permit|enable) {Me}(?: to)? (?:{May} to (?:{See} )?|{Seeing} )(?<rest>(?!.*\\b(?:with|to) (?:(?:my|the|our) )?(?:\\S+ )?(?:claude|account|instance)\\b(?!'s)).+?)(?: again)?"),
-        (Act.Continue, $"(?:give|grant|let|allow|permit|enable) {Here}(?: to)? (?:{May} to (?:{See} )?|{Seeing} )(?<rest>(?!(?:with|by|in|from)\\b).+?)(?: again)?"),
+        (
+            Act.Continue,
+            $"(?:give|grant|let|allow|permit|enable) {Me}(?: to)? "
+                + $"(?:{May} to (?:{See} )?|{Seeing} )(?<rest>(?!.*\\b(?:with|to) (?:(?:my|the|our) )?(?:\\S+ "
+                + ")?(?:claude|account|instance)\\b(?!'s)).+?)(?: again)?"),
+        (
+            Act.Continue,
+            $"(?:give|grant|let|allow|permit|enable) {Here}(?: to)? "
+                + $"(?:{May} to (?:{See} )?|{Seeing} )(?<rest>(?!(?:with|by|in|from)\\b).+?)(?: again)?"),
 
         (Act.Share, $"share(?: now| again)*(?: {What0})?(?: now| again)*(?: with (?<who>.+?))?{Again}{For}"),
         (Act.Share, $"share(?: {What0})? to (?<who>.+?){Again}{For}"),
         (Act.Share, $"share with (?<who>.+?) (?:for|on|in|about) {What0}{Again}{For}"),
-        (Act.Share, $"share(?: {What0})?,? so(?: that)? (?<who>.+?) (?:can|may|could|is able to) {See}(?: it| this| that)?(?: here| there)?{Again}{For}"),
-        (Act.Share, $"(?:send|open|show|give|hand(?: over)?|pass(?: on)?|transfer) {What0}(?: over| on)? (?:with|to|for) (?<who>.+?){Again}{For}"),
+        (
+            Act.Share,
+            $"share(?: {What0})?,? so(?: that)? (?<who>.+?) (?:can|may|could|is able to) {See}(?: "
+                + $"it| this| that)?(?: here| there)?{Again}{For}"),
+        (
+            Act.Share,
+            $"(?:send|open|show|give|hand(?: over)?|pass(?: on)?|transfer) {What0}(?: over| on)? "
+                + $"(?:with|to|for) (?<who>.+?){Again}{For}"),
         (Act.Share, $"(?:show|give|send|hand|pass|offer)(?: over)? {Both}{Again}{For}"),
         (Act.Share, $"(?:hand|pass|open|transfer)(?: over| on| up)? (?:to|for) (?<who>.+?){Again}{For}"),
-        (Act.Share, $"(?:give|grant|allow|add|enable|set up) {May}(?: to (?:{See} )?{What0})? (?:to|for) (?<who>.+?){Again}{For}"),
+        (
+            Act.Share,
+            $"(?:give|grant|allow|add|enable|set up) {May}(?: to (?:{See} )?{What0})? "
+                + $"(?:to|for) (?<who>.+?){Again}{For}"),
         // "Add" is also how a task begins, so here the words have to name an account.
-        (Act.Share, $"(?:add|invite|connect|include|link) (?<who>(?:(?:the|my|our) )?(?:[\\w.-]+ )?(?:claude|account|instance)(?![a-z]).*?|\\S+@\\S+)(?: (?:to|into|in|with|on) {What0})?{Again}{For}"),
+        (
+            Act.Share,
+            "(?:add|invite|connect|include|link) (?<who>(?:(?:the|my|our) )?(?:[\\w.-]+ "
+                + ")?(?:claude|account|instance)(?![a-z]).*?|\\S+@\\S+)(?: "
+                + $"(?:to|into|in|with|on) {What0})?{Again}{For}"),
         (Act.Share, $"(?:give|grant|allow) (?<who>.+?) {May}(?: (?:to|for|on)(?: {See})?(?: {What0})?)?{Again}{For}"),
         (Act.Share, $"(?:let|allow|permit|enable|authori[sz]e) (?<who>.+?)(?: to)? {Seeing}(?: {What0})?{Again}{For}"),
         (Act.Share, $"(?:allow|permit|authori[sz]e) (?<who>.+?){Again}{For}"),
         (Act.Share, $"make {What0} (?:available|visible|readable|accessible) (?:to|for) (?<who>.+?){Again}{For}"),
         (Act.Share, $"(?<who>.+?) (?:may|can|should|shall|is allowed to)(?: now| also)? {Seeing}(?: {What0})?{Again}{For}"),
-        (Act.Share, $"i(?:'d like| would like| want| need) (?<who>.+?) to(?: be able to)? {Seeing}(?: {What0})?{Again}{For}"),
+        (
+            Act.Share,
+            $"i(?:'d like| would like| want| need) (?<who>.+?) to(?: be able to)? {Seeing}(?: "
+                + $"{What0})?{Again}{For}"),
 
         // These four can also be said of other things: "stop the server".
         (Act.Stop, $"(?<any>{Drop})(?: (?:the |all |any )?{Rights})?(?: {What1})?{More}"),
         (Act.Stop, $"(?<any>{Drop})(?: (?:the |all |any )?{Rights})?(?: {What1})?{More} with (?<who>.+?){More}{For}"),
-        (Act.Stop, $"(?<any>{Drop})(?: (?:the |all |any )?{Rights})?(?: {What1})? (?:for|from|of|to) (?<who>.+?){More}{For}"),
-        (Act.Stop, $"(?<any>{Drop})(?: (?:the |all |any )?{Rights})? with (?<who>.+?) (?:for|in|on|about) {What1}{More}{For}"),
+        (
+            Act.Stop,
+            $"(?<any>{Drop})(?: (?:the |all |any )?{Rights})?(?: {What1})? "
+                + $"(?:for|from|of|to) (?<who>.+?){More}{For}"),
+        (
+            Act.Stop,
+            $"(?<any>{Drop})(?: (?:the |all |any )?{Rights})? with (?<who>.+?) (?:for|in|on|about) {What1}{More}"
+                + For),
         (Act.Stop, $"(?:cancel|withdraw|disable|undo|quit)(?: the)? sharing(?: {What1})?{More}"),
         (Act.Stop, $"(?:cancel|withdraw|disable|undo|quit)(?: the)? sharing(?: {What1})? with (?<who>.+?){More}{For}"),
         (Act.Stop, $"{Take} (?:the |all |any )?{Rights}{Gave}?(?: (?:to|of|for) {What0})?{More}"),
-        (Act.Stop, $"{Take} (?:the |all |any )?{Rights}{Gave}?(?: (?:to|of|for) {What0})? (?:with|for|from|of|to) (?<who>.+?){More}{For}"),
+        (
+            Act.Stop,
+            $"{Take} (?:the |all |any )?{Rights}{Gave}?(?: (?:to|of|for) {What0})? "
+                + $"(?:with|for|from|of|to) (?<who>.+?){More}{For}"),
         (Act.Stop, $"(?:take|get) (?:the |all |any )?{Rights}(?: to {What0})? (?:away|back) from (?<who>.+?){More}{For}"),
-        (Act.Stop, $"{Take} (?:the |all |any )?{Rights}{Gave}? (?:for|of|from|by|to) (?<who>.+?) (?:to|for|in|on)(?: {See})? {What0}{More}{For}"),
-        (Act.Stop, $"{Take} (?:the |all |any )?{Rights}{Gave} (?<who>.+?)(?: (?:to|for|in|on)(?: {See})? {What0})?{More}{For}"),
+        (
+            Act.Stop,
+            $"{Take} (?:the |all |any )?{Rights}{Gave}? (?:for|of|from|by|to) (?<who>.+?) (?:to|for|in|on)(?: "
+                + $"{See})? {What0}{More}{For}"),
+        (
+            Act.Stop,
+            $"{Take} (?:the |all |any )?{Rights}{Gave} (?<who>.+?)(?: (?:to|for|in|on)(?: {See})? "
+                + $"{What0})?{More}{For}"),
         (Act.Stop, $"(?:turn|switch) (?:the |all )?{Rights}(?: (?:with|for|of|to) (?<who>.+?))? off{More}{For}"),
         (Act.Stop, $"(?:turn|switch) (?:the |all )?{Rights} off (?:with|for|to) (?<who>.+?){More}{For}"),
         (Act.Stop, $"(?:turn|switch) (?<who>.+?)(?:'s?)? {Rights} off{More}{For}"),
         (Act.Stop, $"(?:make|keep|set) {What0} private(?: again)?(?: from (?<who>.+?))?{More}{For}"),
-        (Act.Stop, $"(?:nobody|no ?one)(?: else)? (?:should|may|must|shall)(?: be (?:able|allowed) to)? {Seeing}(?: {What0})?{More}{For}"),
-        (Act.Stop, $"{Take} (?<who>.+?)(?:'s?)? (?:read |full )?{Rights}(?: away| back)?(?: (?:to|for|in|on)(?: {See})? {What0})?(?: away| back)?{More}{For}"),
-        (Act.Stop, $"(?:remove|block|ban|disallow|exclude|lock out|kick out|unshare|revoke) (?<who>.+?)(?: (?:from|for) {What0})?{More}{For}"),
+        (
+            Act.Stop,
+            $"(?:nobody|no ?one)(?: else)? (?:should|may|must|shall)(?: be (?:able|allowed) to)? {Seeing}(?: "
+                + $"{What0})?{More}{For}"),
+        (
+            Act.Stop,
+            $"{Take} (?<who>.+?)(?:'s?)? (?:read |full )?{Rights}(?: away| back)?(?: (?:to|for|in|on)(?: {See})? "
+                + $"{What0})?(?: away| back)?{More}{For}"),
+        (
+            Act.Stop,
+            "(?:remove|block|ban|disallow|exclude|lock out|kick out|unshare|revoke) (?<who>.+?)(?: "
+                + $"(?:from|for) {What0})?{More}{For}"),
         (Act.Stop, $"(?:lock|kick|shut) (?<who>.+?) out(?: of {What0})?{More}{For}"),
         (Act.Stop, $"hide {What0} from (?<who>.+?){More}{For}"),
         (Act.Stop, $"{Not} (?:share|show|send|open|give)(?: {What0})?{More}"),
@@ -325,14 +405,23 @@ internal sealed class Meaning
         (Act.Stop, $"{Not} (?:give|grant|allow) (?<who>.+?) {May}(?: to(?: {See})?(?: {What0})?)?{More}{For}"),
         (Act.Stop, $"{Not} (?:show|give|send|hand|pass) {Both}{More}{For}"),
         (Act.Stop, $"{Not} (?:let|allow|permit) (?<who>.+?)(?: to)? {Seeing}(?: {What0})?{More}{For}"),
-        (Act.Stop, $"i (?:do not|don'?t|never|no longer) want (?<who>.+?) to(?: be able to)? {Seeing}(?: {What0})?{More}{For}"),
-        (Act.Stop, $"(?:(?:stop|prevent|block) (?<who>.+?) (?:from )?|keep (?<who>.+?) from ){Reading}(?: {What0})?{More}{For}"), // "keep Claude 2 reading this" is the opposite
+        (
+            Act.Stop,
+            $"i (?:do not|don'?t|never|no longer) want (?<who>.+?) to(?: be able to)? {Seeing}(?: "
+                + $"{What0})?{More}{For}"),
+        (
+            Act.Stop,
+            $"(?:(?:stop|prevent|block) (?<who>.+?) (?:from )?|keep (?<who>.+?) from ){Reading}(?: "
+                + $"{What0})?{More}{For}"), // "keep Claude 2 reading this" is the opposite
         (Act.Stop, $"{Quit} (?:letting|allowing|permitting) (?<who>.+?)(?: to)? {Seeing}(?: {What0})?{More}{For}"),
         (Act.Stop, $"{Quit} (?:giving|granting|allowing) (?<who>.+?) {May}(?: to(?: {See})?(?: {What0})?)?{More}{For}"),
         (Act.Stop, $"{Quit} (?:showing|giving|sending|handing|passing) {Both}{More}{For}"),
         (Act.Stop, $"{Quit} (?:showing|giving|sending|handing|passing|opening) {What0} (?:to|with) (?<who>.+?){More}{For}"),
         // "Claude 2 can't read this" is left out: it can be a complaint.
-        (Act.Stop, $"(?<who>.+?) (?:(?:should|may|must|shall)(?: ?n'?t| not| no longer| never)|is(?: ?n'?t| not| no longer) allowed to)(?: any ?more)? {Seeing}(?: {What0})?{More}{For}"),
+        (
+            Act.Stop,
+            "(?<who>.+?) (?:(?:should|may|must|shall)(?: ?n'?t| not| no longer| never)|is(?: "
+                + $"?n'?t| not| no longer) allowed to)(?: any ?more)? {Seeing}(?: {What0})?{More}{For}"),
     }
         .SelectMany(f => new[]
         {
@@ -350,17 +439,30 @@ internal sealed class Meaning
     /// <summary>
     /// What can follow "let me" when it is only polite. "Let me read" is not: that asks for something.
     /// </summary>
-    private const string Wanting = @"(?= (?:share|unshare|stop|end|quit|revoke|give|grant|authori[sz]e|hand|pass|send|show|offer|open|transfer|remove|withdraw|cancel|disable|deny|undo|take|prevent|keep|exclude|ban|lock|kick|shut|block|hide|allow|let|permit|make|continue|resume|proceed|carry on|go on|pick up|take over|finish|note|add|list|find|search)\b)";
+    private const string Wanting =
+        @"(?= (?:share|unshare|stop|end|quit|revoke|give|grant|authori[sz]e|hand|pass|send|show|offer|open|"
+            + @"transfer|remove|withdraw|cancel|disable|deny|undo|take|prevent|keep|exclude|ban|lock|kick|shut|"
+            + @"block|hide|allow|let|permit|make|continue|resume|proceed|carry on|go on|pick up|take over|finish|"
+            + @"note|add|list|find|search)\b)";
 
     private static readonly Regex Polite = new(
-        $@"^(?:(?:please|pls|kindly|ok(?:ay)?|now|hey|hi|hello|well|yes|just|only|and|also|then|go (?:ahead )?and|go(?: ahead)?(?=,? (?:share|unshare|stop|give|let|show|allow|revoke|remove|send|grant|hand|open|end|take)\b)|do(?= share\b)|(?<ask>can|could|would|will) you(?: please)?|i(?: want| need| wish| would like|'d like)(?: you)? to|let'?s|(?:let|help) (?:me|us){Wanting}|(?:allow|help) (?:me|us) to{Wanting})[,:]?\s+)+",
+        @"^(?:(?:please|pls|kindly|ok(?:ay)?|now|hey|hi|hello|well|yes|just|only|and|also|then|"
+            + @"go (?:ahead )?and|go(?: ahead)?(?=,? (?:share|unshare|stop|give|let|show|allow|revoke|remove|send|"
+            + @"grant|hand|open|end|take)\b)|do(?= share\b)|(?<ask>can|could|would|will) you(?: please)?|"
+            + $@"i(?: want| need| wish| would like|'d like)(?: you)? to|let'?s|(?:let|help) (?:me|us){Wanting}|"
+            + $@"(?:allow|help) (?:me|us) to{Wanting})[,:]?\s+)+",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
     /// <summary>
     /// "My limit is reached, share this with Claude 2": before the wish it is only the reason for it, and no
     /// condition.
     /// </summary>
-    private const string Reason = @"^\W*(?:(?:because|since|as|now that|so|ok|okay|well|oh|hey|hi|hello|please)[\s,]+)*(?:(?:my|the|this|our) (?:\w+ )?limits? (?:is|was|are|has been|got) (?:just |almost |nearly |about to be |soon )?(?:reached|hit|over|up|used up|exhausted|full|gone)|i(?:'ve| have| am|'m)? (?:just |almost |nearly )?(?:hit|reached|at|out of|reaching|hitting)(?: my| the| its)? (?:\w+ )?(?:limits?|usage|tokens))(?: (?:here|now|today|again|in this account))*[\s,.;:!-]+(?:(?:so|and|then|now) )*(?=\w)";
+    private const string Reason = @"^\W*(?:(?:because|since|as|now that|so|ok|okay|well|oh|hey|hi|hello|please)[\s,]+)*"
+        + @"(?:(?:my|the|this|our) (?:\w+ )?limits? (?:is|was|are|has been|got)"
+        + @" (?:just |almost |nearly |about to be |soon )?(?:reached|hit|over|up|used up|exhausted|full|gone)|"
+        + @"i(?:'ve| have| am|'m)? (?:just |almost |nearly )?(?:hit|reached|at|out of|reaching|hitting)"
+        + @"(?: my| the| its)? (?:\w+ )?(?:limits?|usage|tokens))(?: (?:here|now|today|again|in this account))*"
+        + @"[\s,.;:!-]+(?:(?:so|and|then|now) )*(?=\w)";
 
     private static bool Fits(string text, string form) =>
         Regex.IsMatch(text, form, RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
@@ -371,7 +473,10 @@ internal sealed class Meaning
     /// <summary>"Let me see who can read this", "show me what is shared".</summary>
     private static bool Asks(string line) => Fits(
         line,
-        @"^(?:let (?:me|us) (?:see|know|check)|(?:show|tell)(?: me| us)?|see|check|find out) (?:(?:who|whose|whether|if|which (?:accounts?|claudes?|one))\b.*\b(?:read|sees?|access|shar\w+|allowed|permi\w+|uses?|works?|working|active|open|here)\b|what(?:'s| is| has been)? shared\b|(?:the )?(?:sharing|permissions?)(?: status| list)?$)");
+        @"^(?:let (?:me|us) (?:see|know|check)|(?:show|tell)(?: me| us)?|see|check|find out)"
+            + @" (?:(?:who|whose|whether|if|which (?:accounts?|claudes?|one))"
+            + @"\b.*\b(?:read|sees?|access|shar\w+|allowed|permi\w+|uses?|works?|working|active|open|here)\b|"
+            + @"what(?:'s| is| has been)? shared\b|(?:the )?(?:sharing|permissions?)(?: status| list)?$)");
 
     /// <summary>
     /// What the words can mean, the likeliest first. The names and titles in them are not looked up here: a reading
@@ -396,7 +501,9 @@ internal sealed class Meaning
         {
             line = Regex.Replace(
                 line,
-                @"(?:[\s,]+(?:please|pls|plz|thx|thanks(?: a lot| so much| very much)?|thank you(?: so much| very much)?|now|right now|right away|at once|immediately|from now on|as well|too))*[\s.!]*$",
+                @"(?:[\s,]+(?:please|pls|plz|thx|thanks(?: a lot| so much| very much)?|"
+                    + @"thank you(?: so much| very much)?|now|right now|right away|at once|immediately|from now on|"
+                    + @"as well|too))*[\s.!]*$",
                 "",
                 RegexOptions.IgnoreCase);
         }
@@ -476,7 +583,9 @@ internal sealed class Meaning
         yield return First(text, line);
     }
 
-    private const string Things = @"^(?:(?:me|us) )?(?:the |a |an |my |all |all the |your )?(?<thing>tasks?|todos?|notes?|status|list|overview|help|conversations|work|accounts)(?: here)?$";
+    private const string Things = @"^(?:(?:me|us) )?(?:the |a |an |my |all |all the |your )?"
+        + @"(?<thing>tasks?|todos?|notes?|status|list|overview|help|conversations|work|accounts)(?: here)?$";
+
     private const string Task = @"(?: the)? ?(?:task|job|no\.?|number|#)*\s*#?";
 
     /// <summary>
@@ -492,7 +601,8 @@ internal sealed class Meaning
         return Done(line, full)
             ?? Is(
                 Act.Take,
-                $@"^(?:(?:take|claim|pick)(?: on| over| up)?{Task}|(?:do|start|begin|work on)(?: the)? task #?)(?<n>\d{{1,6}})$")
+                $@"^(?:(?:take|claim|pick)(?: on| over| up)?{Task}|(?:do|start|begin|work on)(?: the)? task #?)"
+                    + @"(?<n>\d{1,6})$")
             ?? Is(Act.Drop, $@"^(?:drop|free|release|give back){Task}(?<n>\d{{1,6}})$")
             ?? Is(Act.Forget, @"^(?:forget|(?:remove|delete|drop)(?: the)? note)(?: the)?(?: note)? ?#?(?<n>\d{1,6})$");
     }
@@ -512,7 +622,8 @@ internal sealed class Meaning
         var named =
             Regex.Matches(
                 line,
-                @"\b(?:tasks?|todos?) ?#?(?<n>\d{1,6})\b(?:(?:\s*,\s*|\s+and\s+|\s*[&+]\s*)+#?(?<n>\d{1,6})\b(?!\s+(?!(?:and|are|is|were|as|now|too|both|done|finished|completed)\b)\p{L}))*",
+                @"\b(?:tasks?|todos?) ?#?(?<n>\d{1,6})\b(?:(?:\s*,\s*|\s+and\s+|\s*[&+]\s*)+#?(?<n>\d{1,6})"
+                    + @"\b(?!\s+(?!(?:and|are|is|were|as|now|too|both|done|finished|completed)\b)\p{L}))*",
                 RegexOptions.IgnoreCase)
                 .Cast<Match>()
                 .ToList();
@@ -553,7 +664,9 @@ internal sealed class Meaning
         if (!told
             && (Fits(
                 tail,
-                @"^\s*(?:,|&|\+|-|and\b|or\b|to\b)\s*(?:and )?(?:task )?#?\d{1,6}(?=\s*(?:$|[:;,.&+]|(?:and|are|is|as|done|finished|completed|both|too)\b))|^\s+of\b|^[\s,]*(?:if|unless|until|till|when|once|except|almost|nearly|partly|half|not)\b")
+                @"^\s*(?:,|&|\+|-|and\b|or\b|to\b)\s*(?:and )?(?:task )?"
+                    + @"#?\d{1,6}(?=\s*(?:$|[:;,.&+]|(?:and|are|is|as|done|finished|completed|both|too)\b))|"
+                    + @"^\s+of\b|^[\s,]*(?:if|unless|until|till|when|once|except|almost|nearly|partly|half|not)\b")
                 || (other.Any(o => o != n) && Regex.IsMatch(tail, @"^\s+\p{Ll}[\p{L}-]*s\b"))))
         {
             return none;
@@ -588,7 +701,9 @@ internal sealed class Meaning
                     _ => Act.List
                 });
         }
-        const string On = @"^(?:continue|resume|proceed|carry on|go on|go ahead|go|keep (?:going|on|working|at it)|pick (?:it |this |that )?up|pick|take (?:it |this |that )?(?:over|up)|switch|move|finish|complete)\b\s*[:,]?\s*";
+        const string On = @"^(?:continue|resume|proceed|carry on|go on|go ahead|go|keep (?:going|on|working|at it)|"
+            + @"pick (?:it |this |that )?up|pick|take (?:it |this |that )?(?:over|up)|switch|move|finish|complete)"
+            + @"\b\s*[:,]?\s*";
         switch (word)
         {
             case "go" when !Fits(line, @"^go(?:$| (?:on|ahead|back|with|for|to|over|forward|through|into)\b)"):
@@ -672,7 +787,9 @@ internal sealed class Meaning
                     return Is(Act.Note, rest.Substring(note.Length));
                 return Fits(
                     rest,
-                    $@"^(?:(?:the|my|our) )?(?:other )?(?:claude|account|instance)(?:$|[\s-]*#?\d| (?:to|for|with|in)\b)|^\S+@\S+|^{May} (?:for|to) .*(?:\b(?:claude|account|instance)\b|@)")
+                    @"^(?:(?:the|my|our) )?(?:other )?(?:claude|account|instance)"
+                        + @"(?:$|[\s-]*#?\d| (?:to|for|with|in)\b)|^\S+@\S+|"
+                        + $@"^{May} (?:for|to) .*(?:\b(?:claude|account|instance)\b|@)")
                     ? Is(Act.Unclear)
                     : Is(Act.Add, rest);
             case "help": return Is(Act.Help);
@@ -685,10 +802,14 @@ internal sealed class Meaning
         }
         if (Fits(
             line,
-            @"^(?:the |my |all )*(?:last |latest |newest |recent )?(?:work|project|conversation|chat|session|stuff) (?:of|from|by|in) |^what .+ (?:was|were|did|has|had|is)\b|^\S+(?: \S+){0,3}'s (?:last |latest |newest )?(?:work|project|conversation|chat|session|stuff)\b")
+            @"^(?:the |my |all )*(?:last |latest |newest |recent )?"
+                + @"(?:work|project|conversation|chat|session|stuff) (?:of|from|by|in) |"
+                + @"^what .+ (?:was|were|did|has|had|is)\b|^\S+(?: \S+){0,3}'s (?:last |latest |newest )?"
+                + @"(?:work|project|conversation|chat|session|stuff)\b")
             && !Fits(
                 line,
-                @"\b(?:not|never|no longer)\b|n't\b|^(?:share|send|open|show|give|hand|pass|transfer|stop|end|revoke|unshare|remove|cancel|block|hide)\b"))
+                @"\b(?:not|never|no longer)\b|n't\b|^(?:share|send|open|show|give|hand|pass|transfer|stop|end|"
+                    + @"revoke|unshare|remove|cancel|block|hide)\b"))
         {
             return Is(Act.Continue, text);
         }

@@ -155,7 +155,9 @@ public sealed class InstanceStore
             {
                 // starting without them would lose the list of Claudes
                 throw new IOException(
-                    $"Twinstance cannot read its settings, because another program holds the file. Try again in a moment.\n\n{file}",
+                    "Twinstance cannot read its settings, because another program holds the file. "
+                        + "Try again in a moment.\n\n"
+                        + file,
                     e);
             }
             if (text == null) continue;

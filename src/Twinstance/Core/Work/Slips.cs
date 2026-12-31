@@ -13,13 +13,34 @@ internal static class Slips
 {
     /// <summary>The words that decide what a request is about.</summary>
     private static readonly HashSet<string> Known = new(
-        ("share shared sharing unshare unsharing stop stopping revoke revoking remove removing withdraw cancel disable block exclude disallow prevent keep hide lock kick turn switch quit make private give giving grant granting send sending hand handing pass passing show showing open opening transfer offer invite connect include link allow allowing permit permitting enable authorize authorise letting read reading access view viewing look continue continuing resume proceed carry pick take over finish complete work working want need like would could should might please kindly thanks thank again ahead also only just here there this that these those with from about into onto everything everyone everybody anyone anybody nobody nothing both other others another first second third fourth fifth last latest newest previous next today yesterday "
-            + "project projects folder folders conversation conversations chat chats session sessions thread threads account accounts claude instance instances permission permissions right rights available visible readable accessible task tasks note notes list status done drop forget find help because since until unless except without while when longer anymore needed limit limits reached usage unfinished stopped interrupted progress everywhere computer laptop workspace codebase repository decisions history context current entire files stuff things").Split(' '),
+        ("share shared sharing unshare unsharing stop stopping revoke revoking remove removing withdraw "
+            + "cancel disable block exclude disallow prevent keep hide lock kick turn switch quit make private "
+            + "give giving grant granting send sending hand handing pass passing show showing open opening "
+            + "transfer offer invite connect include link allow allowing permit permitting enable authorize "
+            + "authorise letting read reading access view viewing look continue continuing resume proceed carry "
+            + "pick take over finish complete work working want need like would could should might please kindly "
+            + "thanks thank again ahead also only just here there this that these those with from about into onto "
+            + "everything everyone everybody anyone anybody nobody nothing both other others another first second "
+            + "third fourth fifth last latest newest previous next today yesterday "
+            + "project projects folder folders conversation conversations chat chats session sessions thread "
+            + "threads account accounts claude instance instances permission permissions right rights "
+            + "available visible readable accessible task tasks note notes list status done drop forget find "
+            + "help because since until unless except without while when longer anymore needed limit limits "
+            + "reached usage unfinished stopped interrupted progress everywhere computer laptop workspace "
+            + "codebase repository decisions history context current entire files stuff things").Split(' '),
         StringComparer.OrdinalIgnoreCase);
 
     /// <summary>Real words that are one letter away from one of those.</summary>
     private static readonly HashSet<string> Real = new(
-        "form lats odes dose stoop shape shapes shade shades shame shave shake shale shark sharks sharp shard shards shore spare stare scare snare shear shaping shaking shading shaving shaming sharding sparing staring scaring snaring clause clauses protect protects projected remote remotes evoke cancer alloy allot hermit hallow present presents black bloke blocs threat threats tread fist forth filth mother bother otter outer pleas thinks think tanks world wound mould cloud linger lounger leading heading slowing snowing shoving seeding spending handling hanging pausing parsing posing wording words three theme white whole whine whale chart charts nodes notice lines finnish compete excerpt curry stitch snitch stats statue statues grand giant grunt forge forgot abort mighty shout folded thirst parts fields miles".Split(' '),
+        ("form lats odes dose stoop shape shapes shade shades shame shave shake shale shark sharks sharp "
+            + "shard shards shore spare stare scare snare shear shaping shaking shading shaving shaming sharding "
+            + "sparing staring scaring snaring clause clauses protect protects projected remote remotes evoke "
+            + "cancer alloy allot hermit hallow present presents black bloke blocs threat threats tread fist forth "
+            + "filth mother bother otter outer pleas thinks think tanks world wound mould cloud linger lounger "
+            + "leading heading slowing snowing shoving seeding spending handling hanging pausing parsing posing "
+            + "wording words three theme white whole whine whale chart charts nodes notice lines finnish compete "
+            + "excerpt curry stitch snitch stats statue statues grand giant grunt forge forgot abort mighty shout "
+            + "folded thirst parts fields miles").Split(' '),
         StringComparer.OrdinalIgnoreCase);
 
     /// <summary>The same words with their slips mended, or the very same text if there are none.</summary>
@@ -64,7 +85,8 @@ internal static class Slips
         });
         return Regex.Replace(
             text,
-            $@"\bform(?= (?:(?:the|my|our) )?(?:\w+ )?(?:claude|account{string.Concat(called.Select(n => "|" + Regex.Escape(n)))})\b)",
+            @"\bform(?= (?:(?:the|my|our) )?(?:\w+ )?(?:claude|"
+                + $@"account{string.Concat(called.Select(n => "|" + Regex.Escape(n)))})\b)",
             "from",
             RegexOptions.IgnoreCase);
     }
@@ -74,7 +96,9 @@ internal static class Slips
     /// on purpose.
     /// </summary>
     private static readonly Dictionary<string, string> Short =
-        "wth with wit with whit with witht with teh the hte the adn and nad and shar share shear share shre share shae share stp stop sop stop opn open giv give gve give snd send tis this ths this frm from fro from ony only agin again acc account acct account proj project"
+        ("wth with wit with whit with witht with teh the hte the adn and nad and shar share shear share shre "
+            + "share shae share stp stop sop stop opn open giv give gve give snd send tis this ths this frm from "
+            + "fro from ony only agin again acc account acct account proj project")
             .Split(' ')
             .Select((w, n) => (w, n))
             .GroupBy(x => x.n / 2, x => x.w)

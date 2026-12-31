@@ -440,7 +440,8 @@ public static class RequestTests
                 said.StartsWith("# \"Salaries of the team\"")
                     && Regex.IsMatch(
                         said,
-                        "Which conversation \"[^\"]+\" means is not plain; this is the newest [^\n]*here. `list` shows the others."),
+                        "Which conversation \"[^\"]+\" means is not plain; this is the newest [^\n"
+                            + "]*here. `list` shows the others."),
                 $"{say}: {said}");
         }
         foreach (var say in new[]
@@ -1525,6 +1526,7 @@ public static class RequestTests
         var grant = pc.Desk.Sharing.Grants.Single();
         Check.True(
             DataFolders.Same(other, grant.Project) && said.Contains(other),
-            $"the person chose the project: that of the conversation, not the one it was said in: {grant.Project} / {said}");
+            "the person chose the project: that of the conversation, not the one it was said in: "
+                + $"{grant.Project} / {said}");
     }
 }

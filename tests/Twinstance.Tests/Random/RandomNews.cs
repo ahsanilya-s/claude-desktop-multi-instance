@@ -59,8 +59,10 @@ internal static class RandomNews
                 ? ""
                 : string.Concat(
                     Enumerable.Range(1, r.Next(2) == 0 ? r.Next(most) : r.Next(4))
-                        .Select(
-                            k => $"\nPoint {k} says a little more about {One("the header", "the footer", "the prices", "the orders")} and {One("the export", "the mail", "the login")}."))
+                        .Select(k =>
+                            $"\nPoint {k} says a little more about "
+                            + $"{One("the header", "the footer", "the prices", "the orders")} and "
+                            + $"{One("the export", "the mail", "the login")}."))
                     + "\n"
                     + end;
 
@@ -108,7 +110,8 @@ internal static class RandomNews
                     var line = Count();
                     if (idle && kind < 75 || !all.Any(q => !q.Slash))
                     {
-                        var x = $"{One("Build", "Write", "Change")} part {++number} of the {One("shop", "report", "site")}.";
+                        var x = $"{One("Build", "Write", "Change")} part {++number} of the "
+                            + $"{One("shop", "report", "site")}.";
                         var before = all.Where(q => !q.Midway && !q.Gone && !q.Removed).ToList();
                         List<Q>? leave = null;
                         if (kind < 14 && before.Count > 1)
@@ -379,10 +382,18 @@ internal static class RandomNews
                 var key = Regex.Replace(why, @"\d+|: .*", "");
                 kinds[key] = kinds.TryGetValue(key, out var v) ? v + 1 : 1;
                 if (kinds[key] <= 3)
-                    Console.WriteLine($"#{seed}/{n} {string.Join(" ", log)}\n     -> {why.Substring(0, Math.Min(330, why.Length))}\n     {text.Substring(0, Math.Min(1500, text.Length)).Replace("\n", "\n     ")}");
+                {
+                    Console.WriteLine(
+                        $"#{seed}/{n} {string.Join(" ", log)}\n"
+                            + $"     -> {why.Substring(0, Math.Min(330, why.Length))}\n"
+                            + $"     {text.Substring(0, Math.Min(1500, text.Length)).Replace("\n", "\n     ")}");
+                }
             }
         }
-        Console.WriteLine($"seed {seed}: {many} second looks, {went} times back, up to {most} requests with news, about {sizes.Average() / 2.75:0} tokens, at most {sizes.Max() / 2.75:0}; {bad} to look at: {string.Join("; ", kinds.Select(k => k.Value + "x " + k.Key))}");
+        Console.WriteLine(
+            $"seed {seed}: {many} second looks, {went} times back, up to {most} requests with news, about "
+                + $"{sizes.Average() / 2.75:0} tokens, at most {sizes.Max() / 2.75:0}; {bad} to look at: "
+                + string.Join("; ", kinds.Select(k => k.Value + "x " + k.Key)));
         return bad;
     }
 }

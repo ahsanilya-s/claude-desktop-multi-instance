@@ -110,7 +110,12 @@ internal sealed class Sharing
     {
         if (Unread.Length > 0) Load(10);
         if (Unread.Length > 0)
-            throw new IOException($"Twinstance cannot change its permissions, notes and tasks right now, because another program holds their file. Nothing was changed. Try again in a moment.\n\n{file}");
+        {
+            throw new IOException(
+                "Twinstance cannot change its permissions, notes and tasks right now, because another program "
+                    + "holds their file. Nothing was changed. Try again in a moment.\n\n"
+                    + file);
+        }
     }
 
     // ---- permission
@@ -154,7 +159,12 @@ internal sealed class Sharing
             grants.Add(grant);
             Save();
         }
-        Log.Write($"Sharing allowed for {(grant.Conversation.Length > 0 ? "one conversation" : grant.Project.Length > 0 ? "one project" : "all projects")}");
+        Log.Write(
+            "Sharing allowed for "
+                + (grant.Conversation.Length > 0
+                    ? "one conversation"
+                    : grant.Project.Length > 0 ? "one project"
+                    : "all projects"));
         Changed?.Invoke();
     }
 

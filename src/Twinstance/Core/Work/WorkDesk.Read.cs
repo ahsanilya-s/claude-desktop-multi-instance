@@ -15,7 +15,11 @@ internal sealed partial class WorkDesk
         var now = DateTime.UtcNow;
         var here = Here(me, all).Where(c => !c.Archived).ToList();
         if (here.Count == 0) return $"No other conversation was found on this PC for {me.Folder}.";
-        return Brief.Clean($"Other work in {me.Project}, newest first:\n{string.Join("\n", here.Take(12).Select(c => Line(me, c, now)))}{(here.Count > 12 ? $"\n(and {here.Count - 12} older: ask for one by words of its title)" : "")}\n{Grants(me)}\n`continue CODE` goes on with one here; `read CODE` only looks.");
+        return Brief.Clean(
+            $"Other work in {me.Project}, newest first:\n"
+                + string.Join("\n", here.Take(12).Select(c => Line(me, c, now)))
+                + (here.Count > 12 ? $"\n(and {here.Count - 12} older: ask for one by words of its title)" : "")
+                + $"\n{Grants(me)}\n`continue CODE` goes on with one here; `read CODE` only looks.");
     }
 
     private string Grants(Asker me)
@@ -24,8 +28,16 @@ internal sealed partial class WorkDesk
             .Where(g =>
                 (g.Owner == me.Key || g.Reader == me.Key)
                 && (g.Project.Length == 0 || List.Projects.Same(g.Project, me.Project)))
-            .Select(
-                g => $"{(g.Reader == me.Key ? "This account" : Name(g.Reader))} may read {(g.Conversation.Length > 0 ? $"the conversation \"{g.Title}\"" : g.Project.Length > 0 ? "this project's work" : "all work")} of {(g.Owner == me.Key ? "this account" : Name(g.Owner))}, since {Brief.At(g.AtUtc)}.")
+            .Select(g =>
+                (g.Reader == me.Key ? "This account" : Name(g.Reader))
+                + " may read "
+                + (g.Conversation.Length > 0
+                    ? $"the conversation \"{g.Title}\""
+                    : g.Project.Length > 0 ? "this project's work"
+                    : "all work")
+                + " of "
+                + (g.Owner == me.Key ? "this account" : Name(g.Owner))
+                + $", since {Brief.At(g.AtUtc)}.")
             .ToList();
         return lines.Count > 0
             ? "Sharing: " + string.Join(" ", lines)
@@ -85,13 +97,15 @@ internal sealed partial class WorkDesk
         bool sure,
         out Consent? question)
     {
-        const string Parts = @"\b(summary|requests?|decisions|turn|files?|pictures?|images?|plan|last(?! (?:conversation|chat|session|work|one)\b))\b\s*#?(\d{1,6}\b)?";
+        const string Parts = @"\b(summary|requests?|decisions|turn|files?|pictures?|images?|plan|"
+            + @"last(?! (?:conversation|chat|session|work|one)\b))\b\s*#?(\d{1,6}\b)?";
         question = null;
         var picked = new Picked { Item = allowed ?? Coded(words, all)?.Item };
         if (picked.Item == null
             && Regex.IsMatch(words, @"\bthis (?:conversation|chat|session)\b", RegexOptions.IgnoreCase))
         {
-            return "That is this conversation itself; Twinstance only looks into other ones. `list` shows them with their codes.";
+            return "That is this conversation itself; Twinstance only looks into other ones. "
+                + "`list` shows them with their codes.";
         }
         if (picked.Item == null || sure)
         {
@@ -130,14 +144,21 @@ internal sealed partial class WorkDesk
         {
             case "summary":
                 text = s.Summary.Length > 0
-                    ? $"Claude's own summary of \"{c.Title}\", written {Brief.At(s.SummaryUtc)}, without its lists of requests (`read {c.Code} requests`):\n\n{Brief.Quote(Brief.ForReading(s.Summary))}"
+                    ? $"Claude's own summary of \"{c.Title}\", written {Brief.At(s.SummaryUtc)}, without its "
+                        + $"lists of requests (`read {c.Code} requests`):\n\n"
+                        + Brief.Quote(Brief.ForReading(s.Summary))
                     : "Claude has not written a summary in this conversation: it was never too long. Use `requests`.";
                 break;
             case "decision":
                 name = "decisions";
                 var rules = Brief.Rules(s, Brief.MostRules).Select(r => Brief.Law(r.Ask, r.Said, 2000)).ToList();
                 text = (s.Choices.Count > 0
-                    ? $"What the person chose in \"{c.Title}\" when Claude asked:\n{string.Join("\n", s.Choices.Select(x => $"- {Brief.At(x.AtUtc)}: \"{Words.OneLine(x.Question)}\" -> \"{Words.OneLine(x.Answer)}\""))}"
+                    ? $"What the person chose in \"{c.Title}\" when Claude asked:\n"
+                        + string.Join(
+                            "\n",
+                            s.Choices.Select(x =>
+                                $"- {Brief.At(x.AtUtc)}: \"{Words.OneLine(x.Question)}\" -> \""
+                                + $"{Words.OneLine(x.Answer)}\""))
                     : $"Claude asked the person no question with choices in \"{c.Title}\".")
                     + (rules.Count > 0
                         ? "\n\nRules in their own words, newest first:\n" + string.Join("\n", rules)
@@ -158,8 +179,9 @@ internal sealed partial class WorkDesk
                         "\n",
                         s.Files
                             .OrderByDescending(f => f.Value.LastUtc)
-                            .Select(
-                                f => $"{Brief.Short(f.Key, new BriefInput { Item = c })} ({f.Value.Edits}x, {Brief.At(f.Value.LastUtc)})"));
+                            .Select(f =>
+                                $"{Brief.Short(f.Key, new BriefInput { Item = c })} ({f.Value.Edits}x, "
+                                + $"{Brief.At(f.Value.LastUtc)})"));
                 break;
             case "plan":
                 text = s.AgreedPlan.Length > 0
@@ -185,19 +207,49 @@ internal sealed partial class WorkDesk
                 {
                     name += " steps";
                     text = how.Count > 0
-                        ? $"What Claude did for request {ask.Number} of \"{c.Title}\", newest first:\n{string.Join("\n", how)}"
+                        ? $"What Claude did for request {ask.Number} of \"{c.Title}\", newest first:\n"
+                            + string.Join("\n", how)
                         : $"No steps are known for request {ask.Number}.";
                     break;
                 }
-                text = $"Request {ask.Number} of \"{c.Title}\" ({Brief.At(ask.AtUtc)}{(ask.Other ? ", from another conversation, not from the person" : "")}):\n{Brief.Quote(ask.Text)}\n\n{(ask.Answers.Count > 1 ? $"Claude's {ask.Answers.Count} answers, the last one after what had run in the background" : "Claude's answer")}:\n{(ask.Answers.Count > 0 ? string.Join("\n\n", ask.Answers.Select(a => Brief.Quote(a))) : "(none: " + (ask.Stopped.Length > 0 ? ask.Stopped : "the next request came first, or it was cut off") + ")")}{(how.Count > 0 ? $"\n\nHow far it got, newest first (everything: {everything}):\n{Brief.Join(how, 4000, "\n")}" : "")}{(ask.Edits.Count > 0 ? "\n\nChanged: " + Brief.Folded(ask.Edits.Select(f => Brief.Short(f, new BriefInput { Item = c })).ToList(), 2000) : "")}{(ask.Stopped.Length > 0 && ask.Answers.Count > 0 ? $"\n\nIt was {ask.Stopped} at {Brief.At(ask.StoppedUtc)}." : "")}{(ask.Finished && ask.StepCount > 0 ? $"\n\n(How it was done, with the commands: {everything}.)" : "")}";
+                text = $"Request {ask.Number} of \"{c.Title}\" ({Brief.At(ask.AtUtc)}"
+                    + (ask.Other ? ", from another conversation, not from the person" : "")
+                    + $"):\n{Brief.Quote(ask.Text)}\n\n"
+                    + (ask.Answers.Count > 1
+                        ? $"Claude's {ask.Answers.Count} answers, the last one after what had run in the background"
+                        : "Claude's answer")
+                    + ":\n"
+                    + (ask.Answers.Count > 0
+                        ? string.Join("\n\n", ask.Answers.Select(a => Brief.Quote(a)))
+                        : "(none: "
+                            + (ask.Stopped.Length > 0 ? ask.Stopped : "the next request came first, or it was cut off")
+                            + ")")
+                    + (how.Count > 0
+                        ? $"\n\nHow far it got, newest first (everything: {everything}):\n{Brief.Join(how, 4000, "\n")}"
+                        : "")
+                    + (ask.Edits.Count > 0
+                        ? "\n\nChanged: "
+                            + Brief.Folded(
+                                ask.Edits.Select(f => Brief.Short(f, new BriefInput { Item = c })).ToList(),
+                                2000)
+                        : "")
+                    + (ask.Stopped.Length > 0 && ask.Answers.Count > 0
+                        ? $"\n\nIt was {ask.Stopped} at {Brief.At(ask.StoppedUtc)}."
+                        : "")
+                    + (ask.Finished && ask.StepCount > 0
+                        ? $"\n\n(How it was done, with the commands: {everything}.)"
+                        : "");
                 break;
             default:
                 name = "requests";
                 text = $"What the person asked in \"{c.Title}\":\n"
                     + string.Join(
                         "\n",
-                        s.Asks.Select(
-                            a => $"\n{a.Number}. ({Brief.At(a.AtUtc)}{(a.Other ? ", from another conversation" : "")})\n{Brief.Quote(a.Text, 1500)}{(Brief.Came(a, 300) is { Length: > 0 } came ? "\n  " + came : "")}"));
+                        s.Asks.Select(a =>
+                            $"\n{a.Number}. ({Brief.At(a.AtUtc)}"
+                            + (a.Other ? ", from another conversation" : "")
+                            + $")\n{Brief.Quote(a.Text, 1500)}"
+                            + (Brief.Came(a, 300) is { Length: > 0 } came ? "\n  " + came : "")));
                 break;
         }
         text = Paged(Brief.Clean(text), page, $"read {c.Code} {name}");
@@ -257,7 +309,11 @@ internal sealed partial class WorkDesk
         ends.Add(text.Length);
         page = Math.Max(1, Math.Min(page, ends.Count));
         var start = page == 1 ? 0 : ends[page - 2];
-        return $"{(start > 0 && text[start - 1] != '\n' ? "> … " : "")}{text.Substring(start, ends[page - 1] - start).TrimEnd('\n')}\n\n(Page {page} of {ends.Count}{(page < ends.Count ? $". The next: `{again} page {page + 1}`" : ", the last")}.)";
+        return (start > 0 && text[start - 1] != '\n' ? "> … " : "")
+            + $"{text.Substring(start, ends[page - 1] - start).TrimEnd('\n')}\n\n"
+            + $"(Page {page} of {ends.Count}"
+            + (page < ends.Count ? $". The next: `{again} page {page + 1}`" : ", the last")
+            + ".)";
     }
 
     /// <summary>
@@ -307,10 +363,12 @@ internal sealed partial class WorkDesk
             });
         }
         return lines.Count > 0
-            ? "Pictures from the conversation, as files. Open only the ones you need; Twinstance deletes them after a week, or when it starts again.\n"
+            ? "Pictures from the conversation, as files. Open only the ones you need; "
+                + "Twinstance deletes them after a week, or when it starts again.\n"
                 + string.Join("\n", lines)
                 + (older.Count > 0
-                    ? $"\nOlder ones came with request {Brief.Join(older.Select(a => $"{a.Number}"), 200, ", ")}: `read {c.Code} pictures {older[older.Count - 1].Number}` gets those of one request."
+                    ? $"\nOlder ones came with request {Brief.Join(older.Select(a => $"{a.Number}"), 200, ", ")}"
+                        + $": `read {c.Code} pictures {older[older.Count - 1].Number}` gets those of one request."
                     : "")
             : "No pictures were found with those requests.";
     }
@@ -356,7 +414,8 @@ internal sealed partial class WorkDesk
     }
 
     private static readonly HashSet<string> Filler = new(
-        "a about an and are at be did do for from how i in is it its of on or that the this to was we were what when where which who with you".Split(' '),
+        ("a about an and are at be did do for from how i in is it its of on or that the this to was we were "
+            + "what when where which who with you").Split(' '),
         StringComparer.OrdinalIgnoreCase);
 
     private string Find(Asker me, List<Conversation> all, string words)
@@ -419,19 +478,39 @@ internal sealed partial class WorkDesk
                     var from = Math.Max(0, line.IndexOf(wanted[0], StringComparison.OrdinalIgnoreCase) - 120);
                     more |= hits.Count >= Most;
                     if (hits.Count < Most)
-                        hits.Add($"- `{c.Code}` {where} ({Brief.At(at)}): \"{(from > 0 ? "… " : "")}{Words.Cut(Words.OneLine(line.Substring(from)), 300)}\"");
+                    {
+                        hits.Add(
+                            $"- `{c.Code}` {where} ({Brief.At(at)}): \"{(from > 0 ? "… " : "")}"
+                                + $"{Words.Cut(Words.OneLine(line.Substring(from)), 300)}\"");
+                    }
                 }
             }
         }
         if (looked == 0 && hidden > 0)
-            return $"Nothing was searched: {(hidden == 1 ? "the one other conversation" : $"none of the {hidden} other conversations")} in this project is shared with this account. `list` shows what there is; `continue CODE` asks the person.";
+        {
+            return "Nothing was searched: "
+                + (hidden == 1 ? "the one other conversation" : $"none of the {hidden} other conversations")
+                + " in this project is shared with this account. `list` shows what there is; "
+                + "`continue CODE` asks the person.";
+        }
         return Brief.Clean(
             (hits.Count > 0
                 ? $"Found in {me.Project}:\n{string.Join("\n", hits)}\n`read CODE turn N` shows the whole answer."
-                : $"Nothing found for {string.Join(", ", wanted.Select(w => $"\"{w}\""))} in {looked} conversation{(looked == 1 ? "" : "s")} of this project.")
+                : "Nothing found for "
+                    + string.Join(", ", wanted.Select(w => $"\"{w}\""))
+                    + $" in {looked} conversation"
+                    + (looked == 1 ? "" : "s")
+                    + " of this project.")
                 + (more ? "\nNot every place is shown: more exact words, or a \"phrase\" in quotes, find fewer." : "")
                 + (unseen > 0
-                    ? $"\n{unseen} more conversation{(unseen == 1 ? " was" : "s were")} not searched{(hits.Count >= Most ? $", since {Most} places had been found" : DateTime.UtcNow > until ? ", since it took too long; ask again" : "")}."
+                    ? $"\n{unseen} more conversation"
+                        + (unseen == 1 ? " was" : "s were")
+                        + " not searched"
+                        + (hits.Count >= Most
+                            ? $", since {Most} places had been found"
+                            : DateTime.UtcNow > until ? ", since it took too long; ask again"
+                            : "")
+                        + "."
                     : "")
                 + (lost > 0 && hits.Count == 0 ? $"\nThe text of {lost} more is not on this PC." : "")
                 + (hidden > 0 ? $"\n{hidden} more {(hidden == 1 ? "is" : "are")} not shared with this account." : ""));

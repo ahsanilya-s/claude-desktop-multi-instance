@@ -100,7 +100,10 @@ internal sealed class MainWindow : Window
         foot.SetResourceReference(StyleProperty, "Small");
         foot.Margin = new Thickness(12, 4, 12, 5);
         foot.Text = Source;
-        foot.ToolTip = "Claude writes these figures to its own files now and then, mostly while its usage page or tray menu is open. Twinstance reads them; it never contacts Anthropic. For the live figure, open Settings > Usage in Claude.";
+        foot.ToolTip =
+            "Claude writes these figures to its own files now and then, mostly while its usage page or tray menu "
+                + "is open. Twinstance reads them; it never contacts Anthropic. "
+                + "For the live figure, open Settings > Usage in Claude.";
         var line = new Border { BorderThickness = new Thickness(0, 1, 0, 0), Child = heads };
         line.SetResourceReference(Border.BorderBrushProperty, "Line");
         var scroll = new ScrollViewer
@@ -175,7 +178,8 @@ internal sealed class MainWindow : Window
         {
             list.Children.Add(
                 Note(
-                    $"Claude {claude.Version} has a fault that opens your normal account in every window. Update Claude before opening another one.",
+                    $"Claude {claude.Version} has a fault that opens your normal account in every window. "
+                        + "Update Claude before opening another one.",
                     null,
                     null));
         }
@@ -192,7 +196,8 @@ internal sealed class MainWindow : Window
         {
             list.Children.Add(
                 Note(
-                    "Use a second Claude account at the same time, in its own window. Your normal Claude stays as it is.",
+                    "Use a second Claude account at the same time, in its own window. "
+                        + "Your normal Claude stays as it is.",
                     "Set up Claude 2",
                     () => app.Try(() => Begin(hub.Add("", true)))));
         }

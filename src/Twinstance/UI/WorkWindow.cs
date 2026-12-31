@@ -344,7 +344,8 @@ internal sealed class WorkWindow : Window
                         "allowed " + Wording.Ago(g.AtUtc, now),
                         last == null ? "not used yet" : "read " + Wording.Ago(last.AtUtc, now)
                     },
-                    Tip = $"{work.Full(g.Reader)} may read work of {work.Full(g.Owner)}{(g.Project.Length > 0 ? "\n" + g.Project : "")}"
+                    Tip = $"{work.Full(g.Reader)} may read work of {work.Full(g.Owner)}"
+                        + (g.Project.Length > 0 ? "\n" + g.Project : "")
                 };
             }
             if (reads.Count > 0)
@@ -539,7 +540,8 @@ internal sealed class WorkWindow : Window
                 : list.Items.Count == 0
                     ? find.Text.Length > 0
                         ? "Nothing fits."
-                        : "No conversations of the Code tab or Cowork on this PC yet. Chats in the Chat tab are stored at Anthropic, not here."
+                        : "No conversations of the Code tab or Cowork on this PC yet. "
+                            + "Chats in the Chat tab are stored at Anthropic, not here."
                 : "Nothing is shared until you allow it. Twinstance reads Claude's files on this PC and sends nothing.";
         }
         else if (view == View.Shared)
@@ -596,7 +598,8 @@ internal sealed class WorkWindow : Window
         if (DateTime.UtcNow > sayUntil)
         {
             foot.Text = hub.Work.Sharing.Unread.Length > 0
-                ? "Twinstance cannot read its permissions, notes and tasks right now, because another program holds their file. Until it can, nothing counts as shared."
+                ? "Twinstance cannot read its permissions, notes and tasks right now, because another program "
+                    + "holds their file. Until it can, nothing counts as shared."
                 : rest;
         }
     }
@@ -637,7 +640,9 @@ internal sealed class WorkWindow : Window
         {
             var m = new MenuItem
             {
-                Header = $"{s.Instance.Title.Replace("_", "__")}{(s.Email.Length > 0 ? $" ({s.Email.Replace("_", "__")})" : "")}{(!s.SignedIn ? ", signed out" : s.Account!.Key == c.Owner ? ", the same account" : "")}",
+                Header = s.Instance.Title.Replace("_", "__")
+                    + (s.Email.Length > 0 ? $" ({s.Email.Replace("_", "__")})" : "")
+                    + (!s.SignedIn ? ", signed out" : s.Account!.Key == c.Owner ? ", the same account" : ""),
                 IsEnabled = s.SignedIn
             };
             m.Click += (_, _) => Hand(c, s);
@@ -680,6 +685,10 @@ internal sealed class WorkWindow : Window
             return;
         }
         if (app.Try(() => hub.Hand(to.Instance, link)))
-            Say($"{to.Instance.Title} opens a new conversation with the request filled in. Confirm the folder if it asks, then press Enter there.");
+        {
+            Say(
+                $"{to.Instance.Title} opens a new conversation with the request filled in. "
+                    + "Confirm the folder if it asks, then press Enter there.");
+        }
     }
 }

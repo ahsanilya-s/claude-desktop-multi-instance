@@ -25,11 +25,15 @@ internal sealed partial class WorkDesk
     {
         question = null;
         if (me.Key.Length == 0)
-            return "Twinstance could not tell which account this conversation belongs to, so it cannot share it. It works in the Code tab of Claude Desktop.";
+        {
+            return "Twinstance could not tell which account this conversation belongs to, so it cannot share it. "
+                + "It works in the Code tab of Claude Desktop.";
+        }
         var readers = Accounts(all).Where(k => k != me.Key).ToList();
         if (readers.Count == 0)
         {
-            return "Twinstance knows no other account on this PC yet. Add a Claude in Twinstance and sign in there first.";
+            return "Twinstance knows no other account on this PC yet. "
+                + "Add a Claude in Twinstance and sign in there first.";
         }
         if (m.Who.Length > 0)
         {
@@ -50,10 +54,19 @@ internal sealed partial class WorkDesk
                         ref doubt,
                         out question);
                 }
-                return $"This conversation is in {to[0].Name} itself, so there is nothing to allow, and nothing was changed. `share project with NAME` lets another account read this work; `continue from NAME` goes on here with work of another one.";
+                return $"This conversation is in {to[0].Name} itself, so there is nothing to allow, and nothing was "
+                    + "changed. `share project with NAME` lets another account read this work; "
+                    + "`continue from NAME` goes on here with work of another one.";
             }
             if (to.Count > 1 || (to[0].All && to[0].Keys.Count > 1))
-                return $"Twinstance asks the person about one account at a time, so nothing was changed. Ask once for each: {string.Join(", ", to.SelectMany(x => x.Keys).Distinct().Select(k => $"`share project with {Name(k)}`"))}.";
+            {
+                return "Twinstance asks the person about one account at a time, so nothing was changed. "
+                    + "Ask once for each: "
+                    + string.Join(
+                        ", ",
+                        to.SelectMany(x => x.Keys).Distinct().Select(k => $"`share project with {Name(k)}`"))
+                    + ".";
+            }
             if (to[0].Keys.Count == 0)
                 return $"{to[0].Name} is not signed in to another account, so there is nobody to share with.";
             readers = to[0].Keys.ToList();
@@ -72,7 +85,10 @@ internal sealed partial class WorkDesk
         };
         if (me.In.Length > 0) q.From.Add(me.In);
         if (q.Given == Reach.Conversation && q.Item == null)
-            return "Twinstance does not know this conversation yet, so nothing was shared. Ask again after its first answer, or say `share project`.";
+        {
+            return "Twinstance does not know this conversation yet, so nothing was shared. "
+                + "Ask again after its first answer, or say `share project`.";
+        }
         if (q.Reader.Length > 0
             && Sharing.Grants.Any(g =>
                 g.Owner == q.Owner
@@ -82,7 +98,8 @@ internal sealed partial class WorkDesk
                     : g.Project.Length == 0
                         || q.Given != Reach.Everything && List.Projects.Covers(g.Project, q.Project))))
         {
-            return $"{Name(q.Reader)} may already read {Given(q)}, so there was nothing to ask. There, `/twinstance continue` goes on with it.{Others(q)} Tell the person in one line.";
+            return $"{Name(q.Reader)} may already read {Given(q)}, so there was nothing to ask. "
+                + $"There, `/twinstance continue` goes on with it.{Others(q)} Tell the person in one line.";
         }
         question = q;
         return "";
@@ -106,7 +123,10 @@ internal sealed partial class WorkDesk
                 && (m.Direct
                     || Regex.IsMatch(
                         m.Text,
-                        $@"^\w+(?: out)? {Regex.Escape(who)}(?![\w-])|(?:\b(?:of|for|access to|permissions? to|rights? to)|^(?!hide\b).*\bfrom) {Regex.Escape(who)}(?: any ?more| any longer| at all| again| now| only| alone)*(?: for (?:me|us))?$",
+                        $@"^\w+(?: out)? {Regex.Escape(who)}(?![\w-])|"
+                            + @"(?:\b(?:of|for|access to|permissions? to|rights? to)|^(?!hide\b).*\bfrom)"
+                            + $@" {Regex.Escape(who)}(?: any ?more| any longer| at all| again| now| only| alone)*"
+                            + @"(?: for (?:me|us))?$",
                         RegexOptions.IgnoreCase))))
         {
             return found;
@@ -119,12 +139,18 @@ internal sealed partial class WorkDesk
         }
         doubt = Meaning.HasLimit(who)
             ? $"a permission has no exceptions, conditions or time limits, as in \"{Words.First(who, 80)}\""
-            : $"\"{Words.First(who, 80)}\" is not the name of an account that Twinstance knows here. It knows {string.Join(", ", known.Select(Name))}";
+            : $"\"{Words.First(who, 80)}\" is not the name of an account that Twinstance knows here. "
+                + $"It knows {string.Join(", ", known.Select(Name))}";
         return null;
     }
 
     private static readonly HashSet<string> Ordinary = new(
-        "a all am and anything are at been codebase computer context current data decisions did directory do doing done entire everything everywhere far files folder for from full have here history i in it its just laptop me mine my notes of on only our pc place progress project projects repo repository s so state stuff tasks that the them these things this those to together up was we were what whole work worked working workspace you your every each conversations chats sessions threads convos".Split(' '),
+        ("a all am and anything are at been codebase computer context current data decisions did directory do "
+            + "doing done entire everything everywhere far files folder for from full have here history i in it "
+            + "its just laptop me mine my notes of on only our pc place progress project projects repo repository "
+            + "s so state stuff tasks that the them these things this those to together up was we were what whole "
+            + "work worked working workspace you your every each conversations chats sessions threads convos").Split(
+            ' '),
         StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
@@ -132,7 +158,9 @@ internal sealed partial class WorkDesk
     /// word has to be in its title.
     /// </summary>
     private static readonly HashSet<string> Around = new(
-        "a about all an any are at been called chat conversation convo did do done everything for from had have i in is it its just my named of on only our s session stuff that the thing things this thread titled to was we were what which with work worked you".Split(' '),
+        ("a about all an any are at been called chat conversation convo did do done everything for from had "
+            + "have i in is it its just my named of on only our s session stuff that the thing things this thread "
+            + "titled to was we were what which with work worked you").Split(' '),
         StringComparer.OrdinalIgnoreCase);
 
     /// <summary>The words are the whole title, whatever is in it: "Claude 2 does not start".</summary>
@@ -144,7 +172,8 @@ internal sealed partial class WorkDesk
             && (said == title
                 || Regex.Replace(
                     said,
-                    @"^(?:(?:the|my|our|this) )?(?:(?:conversation|chat|session|thread) )?(?:(?:called|named|titled|about) )?",
+                    @"^(?:(?:the|my|our|this) )?(?:(?:conversation|chat|session|thread) )?"
+                        + @"(?:(?:called|named|titled|about) )?",
                     "") == title);
     }
 
@@ -184,7 +213,8 @@ internal sealed partial class WorkDesk
         // "The work of this account" and "Claude 1's work", said in Claude 1, are its own.
         var left = Regex.Replace(
             what,
-            $@"\b(?:of|by{(give ? "|from" : "")}) this (?:account|claude|instance)\b(?:'s)?|\bthis (?:account|claude|instance)'s\b",
+            $@"\b(?:of|by{(give ? "|from" : "")}) this (?:account|claude|instance)\b(?:'s)?|"
+                + @"\bthis (?:account|claude|instance)'s\b",
             " ",
             RegexOptions.IgnoreCase);
         Meant? other;
@@ -257,7 +287,8 @@ internal sealed partial class WorkDesk
                 // folder with work of this account.
                 if (Regex.IsMatch(
                     what,
-                    @"^(?:(?:the|my|our) )?(?:last|latest|previous|newest|most recent) (?:conversation|chat|session|thread|convo)$",
+                    @"^(?:(?:the|my|our) )?(?:last|latest|previous|newest|most recent)"
+                        + @" (?:conversation|chat|session|thread|convo)$",
                     RegexOptions.IgnoreCase)
                     && own.Where(c => c != me.Item && c.Id != me.In && List.Projects.Same(c.Root, me.Project))
                         .OrderByDescending(c => c.LastUtc)
@@ -301,13 +332,21 @@ internal sealed partial class WorkDesk
             if (fits.Count == 0 && called) return (Reach.Project, me.Item);
             no =
                 fits.Count > 1
-                    ? $"{said} can be {string.Join(" or ", fits.OrderByDescending(c => c.LastUtc).Take(4).Select(c => $"`{c.Code}` \"{c.Title}\" ({Ago(c.LastUtc, DateTime.UtcNow)})"))}{(fits.Count > 4 ? $" or {fits.Count - 4} more" : "")}"
+                    ? $"{said} can be "
+                        + string.Join(
+                            " or ",
+                            fits.OrderByDescending(c => c.LastUtc)
+                                .Take(4)
+                                .Select(c => $"`{c.Code}` \"{c.Title}\" ({Ago(c.LastUtc, DateTime.UtcNow)})"))
+                        + (fits.Count > 4 ? $" or {fits.Count - 4} more" : "")
                 : Regex.IsMatch(
                     what,
-                    @"\b(?:today|yesterday|\w+day|(?:this|last|past) (?:morning|afternoon|evening|night|week|month|year))\b",
+                    @"\b(?:today|yesterday|\w+day|(?:this|last|past)"
+                        + @" (?:morning|afternoon|evening|night|week|month|year))\b",
                     RegexOptions.IgnoreCase)
                     ? $"a permission has no exceptions, conditions or time limits, as in {said}"
-                : $"no conversation of this account is called {said}, and a permission is for one conversation, one project or everything";
+                : $"no conversation of this account is called {said}, and a permission is for one conversation, "
+                    + "one project or everything";
         }
         if (doubt.Length == 0 || doubt.StartsWith(Odd, StringComparison.Ordinal)) doubt = no;
         return null;
@@ -322,8 +361,11 @@ internal sealed partial class WorkDesk
         : q.Given == Reach.Project ? $"the work in {q.Project}"
         : "all work of this account in the Code tab and Cowork";
 
-    private string Shared(
-        Consent q) => $"Done: {Name(q.Reader)} may now read {Given(q)}{(q.BothWays && q.Given != Reach.Conversation ? ", and the other way round" : "")}. There, `/twinstance continue` goes on with it. `/twinstance stop` ends it.{Others(q)} Tell the person in one line.";
+    private string Shared(Consent q) =>
+        $"Done: {Name(q.Reader)} may now read {Given(q)}"
+        + (q.BothWays && q.Given != Reach.Conversation ? ", and the other way round" : "")
+        + $". There, `/twinstance continue` goes on with it. `/twinstance stop` ends it.{Others(q)} Tell the "
+        + "person in one line.";
 
     /// <summary>"Only Claude 2" ends nothing by itself, so the person has to know who else may read it.</summary>
     private string Others(Consent q)
@@ -344,7 +386,10 @@ internal sealed partial class WorkDesk
             .ToList();
         return others.Count == 0
             ? ""
-            : $" But it is not the only one: {string.Join(" and ", others)} may read this or a part of it too, and that was not changed. {string.Join(", ", others.Select(o => $"`stop with {o}`"))} ends it.";
+            : $" But it is not the only one: {string.Join(" and ", others)} may read this or a part of it too, "
+                + "and that was not changed. "
+                + string.Join(", ", others.Select(o => $"`stop with {o}`"))
+                + " ends it.";
     }
 
     /// <summary>
@@ -353,7 +398,10 @@ internal sealed partial class WorkDesk
     private string? Stop(Asker me, List<Conversation> all, Names names, Meaning m, ref string doubt)
     {
         if (me.Key.Length == 0)
-            return "Twinstance could not tell which account this conversation belongs to. Sharing can be ended in the Twinstance window, under Shared work.";
+        {
+            return "Twinstance could not tell which account this conversation belongs to. "
+                + "Sharing can be ended in the Twinstance window, under Shared work.";
+        }
         string who = m.Who, what = m.What;
         var both = Regex.IsMatch(what, "^(?:in |for )?both(?: ways| directions| sides)?$", RegexOptions.IgnoreCase);
         if (both) what = "";
@@ -396,11 +444,17 @@ internal sealed partial class WorkDesk
                 if (x.Own)
                 {
                     if (doubt.Length == 0)
-                        doubt = $"{x.Name} is the account of this conversation itself, so it is not plain whose sharing should end";
+                    {
+                        doubt = $"{x.Name} is the account of this conversation itself, so it is not plain whose "
+                            + "sharing should end";
+                    }
                     return null;
                 }
                 if (!x.All && x.Keys.Count == 0)
-                    return $"{x.Name} is not signed in to an account that Twinstance knows here, so nothing was changed. {Grants(me)}";
+                {
+                    return $"{x.Name} is not signed in to an account that Twinstance knows here, so nothing was "
+                        + $"changed. {Grants(me)}";
+                }
 
                 // Two accounts can have the same name. Then it is the one that may read something, if only one may.
                 var some = x.All || x.Keys.Count == 1 ? x.Keys : x.Keys.Where(reads.Contains);
@@ -484,8 +538,23 @@ internal sealed partial class WorkDesk
         // The title is named, as the person may have written it in another way.
         var named = reach == Reach.Conversation && item != null && !everywhere ? $"\"{item.Title}\"" : "";
         return (ended.Count > 0
-            ? $"Stopped {(back ? "reading from" : "for")} {With(ended)}: from now on nothing more of {(named.Length > 0 ? named : "it")} can be read through Twinstance. What was read before stays in those conversations.{(wide == null ? "" : $" The permission was {(named.Length > 0 ? $"not only for {named} but " : "")}for {(wide.Project.Length == 0 ? "all projects" : "all work in " + wide.Project)} and ended as a whole, as no part can be taken out of it.")}"
-            : $"Nothing {(back ? "is shared with this account" : "of this account was shared")} here{(keys is { Count: > 0 } && !back ? " with " + string.Join(" and ", keys.Select(Name)) : "")}.")
+            ? "Stopped "
+                + (back ? "reading from" : "for")
+                + $" {With(ended)}: from now on nothing more of "
+                + (named.Length > 0 ? named : "it")
+                + " can be read through Twinstance. What was read before stays in those conversations."
+                + (wide == null
+                    ? ""
+                    : " The permission was "
+                        + (named.Length > 0 ? $"not only for {named} but " : "")
+                        + "for "
+                        + (wide.Project.Length == 0 ? "all projects" : "all work in " + wide.Project)
+                        + " and ended as a whole, as no part can be taken out of it.")
+            : "Nothing "
+                + (back ? "is shared with this account" : "of this account was shared")
+                + " here"
+                + (keys is { Count: > 0 } && !back ? " with " + string.Join(" and ", keys.Select(Name)) : "")
+                + ".")
             + (asked > 0 ? " The window that still asked the person about it was closed." : "")
             + (left.Count > 0 && !back
                 ? $" Other sharing by this account goes on, with {With(left)}; `stop everything` ends that too."

@@ -115,7 +115,12 @@ internal static partial class Brief
         if (last != null)
         {
             Add(
-                $"{(last.Other ? "Task it got from another conversation" : done ? "Last request" : last.Stopped == Ask.ByPerson ? "Request that the person stopped" : "Request that is not finished")} ({At(open[0].AtUtc)})",
+                (last.Other
+                    ? "Task it got from another conversation"
+                    : done ? "Last request"
+                    : last.Stopped == Ask.ByPerson ? "Request that the person stopped"
+                    : "Request that is not finished")
+                    + $" ({At(open[0].AtUtc)})",
                 1,
                 500,
                 2600,
@@ -210,15 +215,31 @@ internal static partial class Brief
         var gone = s.Withdrawn.Where(a => a.AtUtc <= sinceUtc && a.StoppedUtc > sinceUtc).ToList();
         if (asks.Count + gone.Count == 0)
         {
-            return Clean($"Nothing new in \"{i.Item.Title}\" ({i.Owner}) since you read it at {At(sinceUtc)}. {state} The whole brief again: `continue {i.Item.Code} again`.{(i.Note.Length > 0 ? "\n" + i.Note : "")}");
+            return Clean(
+                $"Nothing new in \"{i.Item.Title}\" ({i.Owner}) since you read it at {At(sinceUtc)}. "
+                    + $"{state} The whole brief again: `continue {i.Item.Code} again`."
+                    + (i.Note.Length > 0 ? "\n" + i.Note : ""));
         }
-        var b = new StringBuilder($"# New in \"{i.Item.Title}\" since you read it at {At(sinceUtc)}\n{i.Owner}. {state}{(i.Note.Length > 0 ? "\n" + i.Note : "")}");
+        var b = new StringBuilder(
+            $"# New in \"{i.Item.Title}\" since you read it at {At(sinceUtc)}\n"
+                + $"{i.Owner}. {state}"
+                + (i.Note.Length > 0 ? "\n" + i.Note : ""));
         var room = (int)(i.Tokens * Words.PerToken * 0.85) - b.Length;
         if (gone.Count > 4)
-            b.Append($"\n\nThe person took back {gone.Count - 4} earlier request{(gone.Count == 5 ? "" : "s")} as well, before anything was done for {(gone.Count == 5 ? "it" : "them")}.");
+        {
+            b.Append(
+                $"\n\nThe person took back {gone.Count - 4} earlier request"
+                    + (gone.Count == 5 ? "" : "s")
+                    + " as well, before anything was done for "
+                    + (gone.Count == 5 ? "it" : "them")
+                    + ".");
+        }
         foreach (var a in gone.Skip(Math.Max(0, gone.Count - 4)))
         {
-            var text = $"\n\n## Taken back by the person at {At(a.StoppedUtc)}\nThey went back to a point before this and asked something else, so it does not count any more. Nothing had been done for it:\n{Quote(a.Text, 400)}";
+            var text = $"\n\n## Taken back by the person at {At(a.StoppedUtc)}\n"
+                + "They went back to a point before this and asked something else, so it does not count any more. "
+                + "Nothing had been done for it:\n"
+                + Quote(a.Text, 400);
             b.Append(text);
             room -= text.Length;
         }
@@ -244,11 +265,20 @@ internal static partial class Brief
             var a = asks[n];
             var known = a.AtUtc <= sinceUtc;
             var mine = Math.Max(Least, room - (n - older.Count) * Least) - 120;
-            var text = $"\n\n## {(a.Other ? "Message from another conversation" : "Request")} {a.Number} ({At(a.AtUtc)}){(known ? ", which you know" : "")}\n{Quote(a.Text, Math.Min(known ? 300 : 2600, mine * 3 / 5))}\n\n";
+            var text = "\n\n## "
+                + (a.Other ? "Message from another conversation" : "Request")
+                + $" {a.Number} ({At(a.AtUtc)})"
+                + (known ? ", which you know" : "")
+                + $"\n{Quote(a.Text, Math.Min(known ? 300 : 2600, mine * 3 / 5))}\n\n";
             if (a.Dropped)
-                text += $"The person took this back at {At(a.StoppedUtc)}: they went back to a point before it. What was done for it until then can still be there.\n";
+            {
+                text += $"The person took this back at {At(a.StoppedUtc)}: they went back to a point before it. "
+                    + "What was done for it until then can still be there.\n";
+            }
             else if (a.Stopped.Length > 0)
+            {
                 text += $"This was {a.Stopped} at {At(a.StoppedUtc)}.\n";
+            }
             var most = Math.Max(120, Math.Min(2500, mine - text.Length + 60));
             text += a.Finished
                 ? (a.Answers.Count < 2 ? "What came of it:\n" : "") + Result(a, most)

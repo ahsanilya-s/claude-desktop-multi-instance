@@ -34,11 +34,10 @@ public static class UsageTests
         return r;
     }
 
-    private static string Hit(
-        DateTime at,
-        DateTime reset,
-        string type = "five_hour",
-        string status = "rejected") => $"{{\"type\":\"assistant\",\"timestamp\":\"{at:yyyy-MM-ddTHH:mm:ss.fffZ}\",\"apiErrorParams\":{{\"rate_limit_info\":{{\"status\":\"{status}\",\"resetsAt\":{Json.ToUnix(reset):0},\"rateLimitType\":\"{type}\"}}}}}}";
+    private static string Hit(DateTime at, DateTime reset, string type = "five_hour", string status = "rejected") =>
+        $"{{\"type\":\"assistant\",\"timestamp\":\"{at:yyyy-MM-ddTHH:mm:ss.fffZ}"
+        + $"\",\"apiErrorParams\":{{\"rate_limit_info\":{{\"status\":\"{status}\",\"resetsAt\":"
+        + $"{Json.ToUnix(reset):0},\"rateLimitType\":\"{type}\"}}}}}}";
 
     public static void Reads_only_the_signed_in_accounts_figures()
     {
@@ -48,7 +47,13 @@ public static class UsageTests
             "{\"lastKnownAccountUuid\":\"acc\",\"lastActiveOrgUuid\":\"org\",\"oauth:tokenCacheV2\":\"x\"}");
         Check.Write(
             Path.Combine(dir, "plan-usage-history.json"),
-            $"{{\"version\":2,\"samples\":[{{\"t\":{Ms(Now.AddHours(-1))},\"org\":\"org\",\"u\":{{\"fh\":12,\"sd\":40}}}},{{\"t\":{Ms(Now.AddMinutes(-5))},\"org\":\"other\",\"u\":{{\"fh\":99}}}},{{\"t\":{Ms(Now.AddDays(3))},\"org\":\"org\",\"u\":{{\"fh\":1}}}},{{\"t\":\"bad\",\"org\":\"org\"}},{{\"t\":5,\"org\":\"org\",\"u\":{{\"fh\":3}}}},null]}}");
+            "{\"version\":2,\"samples\":["
+                + $"{{\"t\":{Ms(Now.AddHours(-1))},\"org\":\"org\",\"u\":{{\"fh\":12,\"sd\":40}}}},"
+                + $"{{\"t\":{Ms(Now.AddMinutes(-5))},\"org\":\"other\",\"u\":{{\"fh\":99}}}},"
+                + $"{{\"t\":{Ms(Now.AddDays(3))},\"org\":\"org\",\"u\":{{\"fh\":1}}}},"
+                + "{\"t\":\"bad\",\"org\":\"org\"},"
+                + "{\"t\":5,\"org\":\"org\",\"u\":{\"fh\":3}},"
+                + "null]}");
         var reader = new UsageReader(AppEnv.Sandbox(Runner.Root));
         var a = reader.ReadAccount(dir)!;
         Check.True(a.SignedIn && a.Id == "acc", "account");

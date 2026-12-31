@@ -46,7 +46,9 @@ public sealed class App : Application
     {
         base.OnStartup(e);
         if (firstMessage == ForTests) return;
-        Log.Write($"Twinstance {Program.Version} started; Claude {ClaudeInstall.Find(hub.Env)?.Version.ToString() ?? "not found"}");
+        Log.Write(
+            $"Twinstance {Program.Version} started; Claude "
+                + (ClaudeInstall.Find(hub.Env)?.Version.ToString() ?? "not found"));
         Theme.Apply(this, hub.Store.Settings.Theme);
         SystemEvents.UserPreferenceChanged += OnPreferenceChanged;
         _ = Pipe.ListenAsync(

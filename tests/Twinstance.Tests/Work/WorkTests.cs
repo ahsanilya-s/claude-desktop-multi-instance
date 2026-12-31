@@ -153,7 +153,10 @@ public static partial class WorkTests
 
         /// <summary>A request to Twinstance as it is typed. Claude Code adds a line with the skill's text.</summary>
         public Talk Slash(string words) =>
-            Person($"<command-message>twinstance</command-message>\n<command-name>/twinstance</command-name>\n<command-args>{words}</command-args>")
+            Person(
+                "<command-message>twinstance</command-message>\n"
+                    + "<command-name>/twinstance</command-name>\n"
+                    + $"<command-args>{words}</command-args>")
                 .Raw(new
                 {
                     type = "user",
@@ -184,7 +187,9 @@ public static partial class WorkTests
             message = new
             {
                 role = "user",
-                content = $"<task-notification>\n<task-id>{job}</task-id>\n<status>{status}</status>\n<summary>x</summary>\n</task-notification>"
+                content = $"<task-notification>\n<task-id>{job}</task-id>\n"
+                    + $"<status>{status}</status>\n"
+                    + "<summary>x</summary>\n</task-notification>"
             },
             origin = new { kind = "task-notification" },
             timestamp = Next()

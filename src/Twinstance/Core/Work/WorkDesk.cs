@@ -58,12 +58,16 @@ internal sealed partial class WorkDesk
             Sharing.Retry();
             if (owed.Count > 0) CleanUp(TimeSpan.FromDays(7));
             if (Sharing.Unread.Length > 0 && r.Kind != "panel")
-                return "Twinstance cannot read its own list of permissions, notes and tasks right now, because another program holds the file. Nothing was read, shared or changed. Try again in a moment.";
+            {
+                return "Twinstance cannot read its own list of permissions, notes and tasks right now, because "
+                    + "another program holds the file. Nothing was read, shared or changed. Try again in a moment.";
+            }
             var text = await AskAsync(r).ConfigureAwait(false);
             return r.Kind == "panel" || Sharing.Unsaved.Length == 0
                 ? text
                 : text
-                    + $"\n\nBut Twinstance could not save its permissions, notes and tasks ({Sharing.Unsaved}). Until it can, this change is lost when Twinstance closes. Tell the person.";
+                    + $"\n\nBut Twinstance could not save its permissions, notes and tasks ({Sharing.Unsaved}). "
+                    + "Until it can, this change is lost when Twinstance closes. Tell the person.";
         }
         catch (Exception e)
         {
@@ -150,7 +154,8 @@ internal sealed partial class WorkDesk
         }
         if (answer == null || await Task.WhenAny(answer, Task.Delay(patience * 1000)).ConfigureAwait(false) != answer)
         {
-            return "Twinstance is asking the person for permission in a window of its own, and they have not answered yet. Tell them to look for that window. "
+            return "Twinstance is asking the person for permission in a window of its own, and they have not "
+                + "answered yet. Tell them to look for that window. "
                 + (question.Offered
                     ? "It is shared as soon as they click Allow there; nothing has to be repeated."
                     : "After they click Allow, run the same request again.");
@@ -160,7 +165,8 @@ internal sealed partial class WorkDesk
         return shown.Stopped
             ? $"Sharing was stopped while the question was open, so it was taken back and nothing was {nothing}."
             : shown.Gone.IsCancellationRequested
-                ? $"This conversation asked something else after this, so that question was taken back and nothing was {nothing}."
+                ? "This conversation asked something else after this, so that question was taken back and "
+                    + $"nothing was {nothing}."
             : $"The person did not allow it, so nothing was {nothing}. Do not ask again unless they bring it up.";
     }
 
@@ -417,9 +423,17 @@ internal sealed partial class WorkDesk
 
     private static string Help(string why) =>
         why
-        + "These are the requests it knows; use the one that fits what the person wants, and if that is not plain, ask them:\n"
-        + "- `continue [from Claude 1] [words of the title]`: go on here with work of another account in this project\n- `list`, `status`: the work in this project, and who is working now\n- `read CODE [turn 3 | turn 3 steps | requests | decisions | summary | files | pictures]`, `find \"words\"`: look something up in it\n"
-        + "- `share [conversation | project | everything | CODE] [with Claude 2]`, `stop [with Claude 2]`: let another account read this work, or end that\n- `note TEXT`, `notes`, `forget 2`: what every account should know about this project\n- `tasks`, `add TEXT`, `take 2`, `done 2 RESULT`, `drop 2`: split work between conversations";
+        + "These are the requests it knows; use the one that fits what the person wants, and if that is not "
+        + "plain, ask them:\n"
+        + "- `continue [from Claude 1] [words of the title]`: "
+        + "go on here with work of another account in this project\n"
+        + "- `list`, `status`: the work in this project, and who is working now\n"
+        + "- `read CODE [turn 3 | turn 3 steps | requests | decisions | summary | files | pictures]`, `find "
+        + "\"words\"`: look something up in it\n"
+        + "- `share [conversation | project | everything | CODE] [with Claude 2]`, `stop [with Claude 2]`: "
+        + "let another account read this work, or end that\n"
+        + "- `note TEXT`, `notes`, `forget 2`: what every account should know about this project\n"
+        + "- `tasks`, `add TEXT`, `take 2`, `done 2 RESULT`, `drop 2`: split work between conversations";
 
     /// <summary>The project's conversations except the one that asks, most recent first.</summary>
     private List<Conversation> Here(Asker me, List<Conversation> all) =>

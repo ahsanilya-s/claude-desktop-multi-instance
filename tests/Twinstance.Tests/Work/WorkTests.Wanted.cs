@@ -66,7 +66,9 @@ public static partial class WorkTests
             .Claude("The export is faster. The browser tests still run.");
         var text = Of(t);
         Check.True(
-            text.Contains("that was not the end: one thing it had started in the background had not reported back (Run the browser tests, since")
+            text.Contains(
+                "that was not the end: one thing it had started in the background had not reported back (Run the "
+                    + "browser tests, since")
                 && text.Contains("look how that ended and finish it")
                 && !text.Contains("is finished"),
             text);
@@ -301,7 +303,8 @@ public static partial class WorkTests
             other.Contains("Its last request is finished.")
                 && Regex.IsMatch(
                     other,
-                    @"## Last request [^\n]*\n> Leave that\. Fix the login page\nBefore that, at [^\n]*They stopped it themself at [^\n]*\n> Rebuild the invoice export"),
+                    @"## Last request [^\n]*\n> Leave that\. Fix the login page\nBefore that, at [^\n]*They "
+                        + @"stopped it themself at [^\n]*\n> Rebuild the invoice export"),
             "what they stopped themself is not open: " + other);
         var stopped = Of(Busy().Esc().Slash("share with Claude 2").Claude("Done."));
         Check.True(
@@ -455,7 +458,8 @@ public static partial class WorkTests
         Check.True(
             Regex.IsMatch(
                 text,
-                @"## Last request [^\n]*\n> Write the price list\nBefore that, at [^\n]*, they had asked this\. It was stopped by a usage limit at [^\n]*:\n> Rebuild the invoice export")
+                @"## Last request [^\n]*\n> Write the price list\nBefore that, at [^\n]*, they had asked "
+                    + @"this\. It was stopped by a usage limit at [^\n]*:\n> Rebuild the invoice export")
                 && text.Contains("## What came of it\n> The price list is there."),
             "the last one comes first: " + text);
 
@@ -472,7 +476,8 @@ public static partial class WorkTests
             text.Contains(Ask)
                 && Regex.IsMatch(
                     text,
-                    @"## Last work before the last question [^\n]*\n> Write the price list\nWhat came of it:\n> The price list is there\.")
+                    @"## Last work before the last question [^\n]*\n> Write the price list\nWhat came of "
+                        + @"it:\n> The price list is there\.")
                 && Regex.IsMatch(text, @"## Last request [^\n]*\n(?:Claude had said[^\n]*\n)?> Is it in rupees\?")
                 && text.Contains("> Rebuild the invoice export"),
             "all three: " + text);
@@ -500,7 +505,9 @@ public static partial class WorkTests
             text.Contains("Its last request is finished. " + Both)
                 && Regex.IsMatch(
                     text,
-                    @"## Last request [^\n]*\n(?:Claude had said[^\n]*\n)?> Rebuild the invoice export[^\n]*\nSent at [^\n]*, while Claude was at it, and Claude went on from there:\n> Use the blue theme\n")
+                    @"## Last request [^\n]*\n(?:Claude had said[^\n]*\n)?"
+                        + @"> Rebuild the invoice export[^\n]*\nSent at [^\n]*, while Claude was at it, and Claude "
+                        + @"went on from there:\n> Use the blue theme\n")
                 && text.Contains("## What came of it\n> The export is there, in blue."),
             "taken along: " + text);
         text = Of(Steps(Busy().Person(Added), 2).Limit(reset));
@@ -509,7 +516,8 @@ public static partial class WorkTests
                 && !text.Contains("One before it")
                 && Regex.IsMatch(
                     text,
-                    @"## Request that is not finished [^\n]*\n(?:Claude had said[^\n]*\n)?> Rebuild the invoice export[^\n]*\nSent at [^\n]*\n> Use the blue theme\n"),
+                    @"## Request that is not finished [^\n]*\n(?:Claude had said[^\n]*\n)?"
+                        + @"> Rebuild the invoice export[^\n]*\nSent at [^\n]*\n> Use the blue theme\n"),
             "both are open: " + text);
         text = Of(Steps(Steps(Busy().Person(Added), 2).Person("And make it wide"), 9).Claude("Blue and wide."));
         Check.True(
@@ -530,10 +538,12 @@ public static partial class WorkTests
             Check.True(
                 Regex.IsMatch(
                     text,
-                    @"Its last request has an answer, but one before it stops in the middle at [^\n]*, where the person's next message came in, and nothing says that it was finished after that\.")
+                    @"Its last request has an answer, but one before it stops in the middle at [^\n]*, where "
+                        + @"the person's next message came in, and nothing says that it was finished after that\.")
                     && Regex.IsMatch(
                         text,
-                        @"## Request that is not finished [^\n]*\n(?:Claude had said[^\n]*\n)?> Rebuild the invoice export")
+                        @"## Request that is not finished [^\n]*\n(?:Claude had said[^\n]*\n)?"
+                            + @"> Rebuild the invoice export")
                     && !text.Contains(Both),
                 "still open: " + text);
         }
@@ -635,7 +645,8 @@ public static partial class WorkTests
         Check.True(
             Regex.IsMatch(
                 text,
-                @"## Request that is not finished [^\n]*\n> Make the login page\nBefore that, at [^\n]*They stopped it themself at [^\n]*\n> Delete all old customer records")
+                @"## Request that is not finished [^\n]*\n> Make the login page\nBefore that, at [^\n]*They "
+                    + @"stopped it themself at [^\n]*\n> Delete all old customer records")
                 && text.Contains(
                     "What they had stopped themself before it counts only as far as these words refer to it.")
                 && !text.Contains("still to be done as well")
@@ -648,8 +659,9 @@ public static partial class WorkTests
         string Long(string what) => string.Join(
             " ",
             Enumerable.Range(1, 20)
-                .Select(
-                    n => $"{n}. {what} point {n} has to be done exactly as written here, with all of its small details, and tested."));
+                .Select(n =>
+                    $"{n}. {what} point {n} has to be done exactly as written here, with all of its small "
+                    + "details, and tested."));
 
         foreach (var limit in new[] { false, true })
         {
@@ -689,7 +701,8 @@ public static partial class WorkTests
             text.Contains("> Is it fast?")
                 && Regex.IsMatch(
                     text,
-                    @"## Last work before the last question [^\n]*\n> Build the price table with a filter\nWhat came of it:\n> The price table is ready"),
+                    @"## Last work before the last question [^\n]*\n> Build the price table with a "
+                        + @"filter\nWhat came of it:\n> The price table is ready"),
             text);
     }
 
@@ -770,7 +783,10 @@ public static partial class WorkTests
         }
 
         // The same after a first part that is finished: the whole order, with its rules.
-        const string Order = "Rebuild the invoice export in three parts. Part 1: the list with a filter for the month and one for the customer, 50 on a page. Part 2: one PDF for each customer with our logo. Part 3: a mail to the customer with the PDF. Never send a mail to a real customer while you test, and do not touch the table payments.";
+        const string Order = "Rebuild the invoice export in three parts. Part 1: "
+            + "the list with a filter for the month and one for the customer, 50 on a page. Part 2: "
+            + "one PDF for each customer with our logo. Part 3: a mail to the customer with the PDF. "
+            + "Never send a mail to a real customer while you test, and do not touch the table payments.";
         text = Of(
             Fix(Fix(Fix(Fix(Ago(3).Person("Set up the shop").Claude("Done.").Person(Order)))))
                 .Claude("Part 1 is ready: the list with both filters.\n\nShall I go on with part 2?")
@@ -839,7 +855,8 @@ public static partial class WorkTests
         Check.True(
             Regex.IsMatch(
                 Part(text, "Request that is not finished"),
-                $"> {Regex.Escape(Real)}\nAfter it was stopped by a usage limit, the person said at [^\n]*\n> Continue with the invoice export$"),
+                $"> {Regex.Escape(Real)}\nAfter it was stopped by a usage limit, the person said at [^\n"
+                    + "]*\n> Continue with the invoice export$"),
             "by its name: " + text);
         foreach (var (say, go, about) in new[]
         {

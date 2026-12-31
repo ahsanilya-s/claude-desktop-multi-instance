@@ -61,10 +61,13 @@ internal sealed class Names
         Noun = "(?: (?:account|claude|instance|window|one|side))?";
 
     private const string Order = "first|second|third|fourth|fifth|sixth|1st|2nd|3rd|4th|5th|6th",
-        Other = "other(?: (?:claude|account|instance|window|side|one|person)(?: account)?)?|another (?:claude|account|instance|one)";
+        Other = "other(?: (?:claude|account|instance|window|side|one|person)(?: "
+            + "account)?)?|another (?:claude|account|instance|one)";
 
     /// <summary>"What I did with Claude 2 days ago" is not about Claude 2.</summary>
-    private const string NoCount = @"(?![\d.,]*\d|\s*(?:%|(?:sec(?:ond)?s?|min(?:ute)?s?|hours?|days?|weeks?|months?|years?|times?|tasks?|files?|pages?|turns?|steps?|notes?|am|pm|o'clock)\b))";
+    private const string NoCount =
+        @"(?![\d.,]*\d|\s*(?:%|(?:sec(?:ond)?s?|min(?:ute)?s?|hours?|days?|weeks?|months?|years?|times?|"
+            + @"tasks?|files?|pages?|turns?|steps?|notes?|am|pm|o'clock)\b))";
 
     /// <summary>A label that is also an everyday word, without "account" or "Claude" beside it: "my work".</summary>
     public static bool Loose(string words) =>
@@ -216,7 +219,10 @@ internal sealed class Names
         if (Find(w, $"^{The}(?:{Other})$").Success) return Rest("the other account", false);
         if (Find(
             w,
-            $"^(?:everyone|everybody|anyone|anybody|all|both|each|any|every)(?: else)?(?: of (?:them|the|my))?(?: (?:my|the))?(?: other)?(?: (?:accounts?|claudes?|instances?|others|ones?))?$|^{The}(?:others|other (?:claude )?(?:accounts|claudes|instances|ones|people))$").Success)
+            "^(?:everyone|everybody|anyone|anybody|all|both|each|any|every)(?: else)?(?: "
+                + "of (?:them|the|my))?(?: (?:my|the))?(?: other)?(?: "
+                + $"(?:accounts?|claudes?|instances?|others|ones?))?$|^{The}(?:others|other (?:claude "
+                + ")?(?:accounts|claudes|instances|ones|people))$").Success)
         {
             return Rest("every other account", true);
         }
@@ -263,7 +269,8 @@ internal sealed class Names
                 Number(Ordinal(m.Groups["o"].Value))));
         forms.Add(
             (
-                $@"(?<![\w-]){The}(?:{Other})\b(?! (?:chat|conversation|session|thread|convo|project|folder|page|task|part|thing|half|day|way)s?\b)",
+                $@"(?<![\w-]){The}(?:{Other})\b(?! (?:chat|conversation|session|thread|convo|project|folder|"
+                    + @"page|task|part|thing|half|day|way)s?\b)",
                 _ => Rest("the other account", false)));
         foreach (var (form, find) in forms)
             if (Find(words, Before + form + After) is { Success: true } m) return Take(ref words, m, find(m));
@@ -276,20 +283,26 @@ internal sealed class Names
                 .Distinct(StringComparer.OrdinalIgnoreCase)
                 .OrderByDescending(n => n.Length))
         {
-            var word = Regex.Escape(name);
+            var word = $@"(?<![\w.-]){Regex.Escape(name)}";
+
+            // An everyday word such as "work" is taken for a name in fewer places than "Sara".
             var plain = Everyday.Contains(name);
-            if (Find(
-                words,
-                $@"\b(?<before>from|with{(plain ? "" : "|of|by|in")})\s+{The}(?<![\w.-]){word}(?![\w-])(?:'s?(?!\w))?(?:\s+(?:account|claude|instance))?\s*(?=$|[,.;:!?]|\b(?:and|to|again|now|please|so|because|then|but|for|unless|until|till|if|when|while|without|except|or|only|too{(plain ? "" : "|just|also|in|on|at|about|from|with|as|since|that|which|where|after|before|during")})\b)") is { Success: true } a)
-            {
-                return Take(ref words, a, Called(name)!);
-            }
-            if (Find(
-                words,
-                $@"(?:\b(?<before>from|of|by|with|in|to|on)\s+)?{The}(?<![\w.-]){word}(?:\s+(?:account|claude|instance)\b(?:'s?(?!\w))?|'s\s+(?:account|claude|instance)\b{(plain ? "" : @"|'s(?=\s)|\s+(?=did\b|was\b|had\b|has\b|left\b|started\b)")})|\b(?<before>from|of|by|with|in|to|on)?\s*\b(?:claude|account|instance)\s+{word}(?![\w-])") is { Success: true } b)
-            {
-                return Take(ref words, b, Called(name)!);
-            }
+            var before = plain ? "from|with" : "from|with|of|by|in";
+            var after = @"and|to|again|now|please|so|because|then|but|for|unless|until|till|if|when|while|without|"
+                + "except|or|only|too"
+                + (plain ? "" : "|just|also|in|on|at|about|from|with|as|since|that|which|where|after|before|during");
+            var owner = plain ? "" : @"|'s(?=\s)|\s+(?=did\b|was\b|had\b|has\b|left\b|started\b)";
+
+            // "from work", "with Sara, please"
+            var alone = $@"\b(?<before>{before})\s+{The}{word}(?![\w-])(?:'s?(?!\w))?"
+                + $@"(?:\s+(?:account|claude|instance))?\s*(?=$|[,.;:!?]|\b(?:{after})\b)";
+            if (Find(words, alone) is { Success: true } a) return Take(ref words, a, Called(name)!);
+
+            // "my work account", "Sara's work", "the account Sara"
+            var called = $@"(?:\b(?<before>from|of|by|with|in|to|on)\s+)?{The}{word}"
+                + $@"(?:\s+(?:account|claude|instance)\b(?:'s?(?!\w))?|'s\s+(?:account|claude|instance)\b{owner})"
+                + $@"|\b(?<before>from|of|by|with|in|to|on)?\s*\b(?:claude|account|instance)\s+{Regex.Escape(name)}(?![\w-])";
+            if (Find(words, called) is { Success: true } b) return Take(ref words, b, Called(name)!);
         }
         return null;
     }

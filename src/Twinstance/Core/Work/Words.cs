@@ -139,7 +139,9 @@ internal static class Words
             && !Regex.IsMatch(line, @"[{};]\s*$|=>")
             && Regex.IsMatch(
                 line,
-                @"(?i)\b(\d+ (passed|failed|tests?|errors?|warnings?|files?)|pass(ed)?|fail(ed|ure|s)?|errors?|warnings?|ok|success(ful(ly)?)?|succeeded|complete[d]?|installed|published|created|merged|pushed|deployed|finished|not found|denied)\b")
+                @"(?i)\b(\d+ (passed|failed|tests?|errors?|warnings?|files?)|pass(ed)?|fail(ed|ure|s)?|"
+                    + @"errors?|warnings?|ok|success(ful(ly)?)?|succeeded|complete[d]?|installed|published|created|"
+                    + @"merged|pushed|deployed|finished|not found|denied)\b")
             ? line
             : "";
     }
@@ -192,17 +194,28 @@ internal static class Words
     private static readonly (Regex Find, string Put)[] Secret = new (string, string)[]
     {
         (@"-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----|$)", "[private key left out]"),
-        (@"\b(?:sk-[A-Za-z0-9_-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|glpat-[A-Za-z0-9_-]{16,}|xox[abeprs]-[A-Za-z0-9-]{10,}|A(?:KIA|SIA)[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{30,}|npm_[A-Za-z0-9]{30,}|hf_[A-Za-z0-9]{20,}|SG\.[\w-]{16,}\.[\w-]{16,}|ya29\.[\w-]{20,}|[rs]k_(?:live|test)_[A-Za-z0-9]{16,})", "[key left out]"),
+        (
+            @"\b(?:sk-[A-Za-z0-9_-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|"
+                + @"glpat-[A-Za-z0-9_-]{16,}|xox[abeprs]-[A-Za-z0-9-]{10,}|A(?:KIA|SIA)[0-9A-Z]{16}|"
+                + @"AIza[0-9A-Za-z_-]{30,}|npm_[A-Za-z0-9]{30,}|hf_[A-Za-z0-9]{20,}|SG\.[\w-]{16,}\.[\w-]{16,}|"
+                + @"ya29\.[\w-]{20,}|[rs]k_(?:live|test)_[A-Za-z0-9]{16,})",
+            "[key left out]"),
         (@"(?<![A-Za-z0-9_-])eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}(?:\.[A-Za-z0-9_-]*)?", "[token left out]"),
         (@"(?i)\b(Bearer|Basic)\s+(?=\S*\d)[A-Za-z0-9+/_.=-]{16,}", "$1 [left out]"),
-        (@"(?i)\b(AccountKey|SharedAccessKey|SharedAccessSignature|sig|code|access_token|refresh_token|id_token)=[A-Za-z0-9%+/=._~-]{12,}", "$1=[left out]"),
+        (
+            @"(?i)\b(AccountKey|SharedAccessKey|SharedAccessSignature|sig|code|access_token|refresh_token|"
+                + @"id_token)=[A-Za-z0-9%+/=._~-]{12,}",
+            "$1=[left out]"),
         (@"(?<=[a-z0-9])(://[^\s:/@]{1,200}:)[^\s@/]{3,}(?=@)", "$1[left out]"),
         (
-            @"(?i)(?<![a-z0-9])((?:pass(?:word|wd|phrase|code)?|pwd|pin|secret|api[_-]?key|access[_-]?key|private[_-]?key|(?:auth|access|refresh|bot|api)[_-]?token)(?>(?:[_-][a-z0-9]{1,40}){0,6}))(""?\s*(?:[:=]|\bis\b)\s*)"
+            @"(?i)(?<![a-z0-9])((?:pass(?:word|wd|phrase|code)?|pwd|pin|secret|api[_-]?key|access[_-]?key|"
+                + @"private[_-]?key|(?:auth|access|refresh|bot|api)[_-]?token)(?>(?:[_-][a-z0-9]{1,40}){0,6}))"
+                + @"(""?\s*(?:[:=]|\bis\b)\s*)"
                 + Value,
             "$1$2[left out]"),
         (
-            @"(Password|Passwd|Passphrase|Secret|ApiKey|AccessKey|PrivateKey|(?:Auth|Access|Refresh|Bot|Api)Token)(?<=(?<![A-Za-z0-9])[a-z][A-Za-z0-9]{1,60})(""?\s*[:=]\s*)"
+            @"(Password|Passwd|Passphrase|Secret|ApiKey|AccessKey|PrivateKey|"
+                + @"(?:Auth|Access|Refresh|Bot|Api)Token)(?<=(?<![A-Za-z0-9])[a-z][A-Za-z0-9]{1,60})(""?\s*[:=]\s*)"
                 + Value,
             "$1$2[left out]"), // dbPassword
     }

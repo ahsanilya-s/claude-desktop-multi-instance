@@ -43,7 +43,10 @@ internal sealed partial class WorkDesk
     {
         if (!Permitted(me, c, asked, out question, out var no)) return no;
         if (List.Read(c) is not { } story)
-            return $"The text of \"{c.Title}\" is no longer on this PC. Claude deletes old conversation files after a while.";
+        {
+            return $"The text of \"{c.Title}\" is no longer on this PC. "
+                + "Claude deletes old conversation files after a while.";
+        }
         var input = Input(me, c, story, all);
         var before =
             Sharing.Readings.LastOrDefault(x => x.ReaderIn == me.In && x.Conversation == c.Id && x.What == "brief");
@@ -97,8 +100,10 @@ internal sealed partial class WorkDesk
             {
                 i.Before.Add(
                     !Sharing.May(me.Key, o)
-                        ? $"- A conversation of {Name(o.Owner)} that is not shared with this account. `continue {o.Code}` asks the person."
-                        : $"- \"{o.Title}\" of {Name(o.Owner)} (`read {o.Code}`).{(List.Read(o) is { } s ? Brief.Wanted(s, from.AtUtc) : "")}");
+                        ? $"- A conversation of {Name(o.Owner)} that is not shared with this account. "
+                            + $"`continue {o.Code}` asks the person."
+                        : $"- \"{o.Title}\" of {Name(o.Owner)} (`read {o.Code}`)."
+                            + (List.Read(o) is { } s ? Brief.Wanted(s, from.AtUtc) : ""));
             }
         }
         if (earlier.Count > 2) i.Before.Add($"- Before those it went on from {earlier.Count - 2} more.");
@@ -120,8 +125,10 @@ internal sealed partial class WorkDesk
 
         // A title can say a lot, so it is only shown to accounts that may read the conversation.
         return Sharing.May(me.Key, c)
-            ? $"- `{c.Code}` \"{c.Title}\" - {who}, {when}{(c.Detail.Length > 0 ? ": " + Words.Cut(c.Detail, 120) : "")}"
-            : $"- `{c.Code}` a conversation of {who}, {when}, not shared with this account (`continue {c.Code}` asks the person)";
+            ? $"- `{c.Code}` \"{c.Title}\" - {who}, {when}"
+                + (c.Detail.Length > 0 ? ": " + Words.Cut(c.Detail, 120) : "")
+            : $"- `{c.Code}` a conversation of {who}, {when}, not shared with this account (`continue {c.Code}` "
+                + "asks the person)";
     }
 
     private static string Ago(DateTime utc, DateTime now)
@@ -142,7 +149,8 @@ internal sealed partial class WorkDesk
         if (Sharing.May(me.Key, c)) return true;
         if (me.Key.Length == 0)
         {
-            no = "Twinstance could not tell which account this conversation belongs to, so it cannot check the permission and read nothing.";
+            no = "Twinstance could not tell which account this conversation belongs to, so it cannot check the "
+                + "permission and read nothing.";
         }
         else if (asked)
         {

@@ -557,7 +557,9 @@ public static class ScreenTests
             Check.True(
                 All<TextBlock>((DependencyObject)w.Content)
                     .Any(t => string.Concat(t.Inlines.OfType<System.Windows.Documents.Run>().Select(r => r.Text))
-                        .Contains("Claude 2 - Work (you@work.example) wants to read work of Claude 3 - Client (projects@client.example).")),
+                        .Contains(
+                            "Claude 2 - Work (you@work.example) wants to read work of Claude 3 - Client "
+                                + "(projects@client.example).")),
                 "names both accounts in full");
             Until(() => allow.IsEnabled, "Allow");
         });

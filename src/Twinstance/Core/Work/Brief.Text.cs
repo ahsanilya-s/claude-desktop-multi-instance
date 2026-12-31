@@ -49,7 +49,9 @@ internal static partial class Brief
         if (with.Count > 0)
         {
             lines.Add(
-                $"Given by the person with {(last[last.Count - 1].Finished ? "the last request" : "the unfinished request")}: "
+                "Given by the person with "
+                    + (last[last.Count - 1].Finished ? "the last request" : "the unfinished request")
+                    + ": "
                     + Join(with.Select(f => Short(f, i)), most / 2, ", "));
         }
         if (others.Count > 0)
@@ -75,7 +77,9 @@ internal static partial class Brief
         if (here.Count > 0)
         {
             lines.Add(
-                $"Changed for {(last[last.Count - 1].Finished ? "the last request" : "the unfinished request")} ({here.Count}, newest first): "
+                "Changed for "
+                    + (last[last.Count - 1].Finished ? "the last request" : "the unfinished request")
+                    + $" ({here.Count}, newest first): "
                     + Folded(here, (before.Count > 0 ? room * 2 / 3 : room) - 60));
             room -= lines.Last().Length + 1;
         }
@@ -167,13 +171,22 @@ internal static partial class Brief
     }
 
     /// <summary>A step on one line. What a command printed can come from anywhere, so it is in quotes.</summary>
-    internal static string Line(
-        Step s,
-        int text,
-        int output) => $"{Words.Cut(Words.OneLine(s.Text), text)}{(s.Times > 1 ? $" ({s.Times} times)" : "")}{(s.Failed ? " - FAILED" : "")}{(s.State.Length > 0 ? ": " + s.State : s.Output.Length > 0 ? $": \"{Words.Cut(Words.OneLine(s.Output), output)}\"" : "")}";
+    internal static string Line(Step s, int text, int output) =>
+        Words.Cut(Words.OneLine(s.Text), text)
+        + (s.Times > 1 ? $" ({s.Times} times)" : "")
+        + (s.Failed ? " - FAILED" : "")
+        + (s.State.Length > 0
+            ? ": " + s.State
+            : s.Output.Length > 0 ? $": \"{Words.Cut(Words.OneLine(s.Output), output)}\""
+            : "");
 
-    internal static string Line(
-        Job j) => $"- Task {j.Number}: {Words.Cut(Words.OneLine(j.Text), 160)} ({(j.Done ? "done" + (j.Result.Length > 0 ? ": " + Words.Cut(Words.OneLine(j.Result), 120) : "") : j.Taken ? "taken" : "free")})";
+    internal static string Line(Job j) =>
+        $"- Task {j.Number}: {Words.Cut(Words.OneLine(j.Text), 160)} ("
+        + (j.Done
+            ? "done" + (j.Result.Length > 0 ? ": " + Words.Cut(Words.OneLine(j.Result), 120) : "")
+            : j.Taken ? "taken"
+            : "free")
+        + ")";
 
     /// <summary>
     /// Words of the conversation, marked as such on every line. Keys are taken out before the cut: half a key
@@ -226,7 +239,10 @@ internal static partial class Brief
     /// that can not be seen.
     /// </summary>
     private static readonly Regex Marks = new(
-        @"<(?=[\s/?!]*(?:system|function|antml|invoke\b|parameter\b|result\b|tool[_-]|task-notification|scheduled-task|command-|local-command|persisted-output|new-diagnostics|ide_|bash-|user-prompt|hook_|untrusted-|total_tokens|budget:|cross-session|agent-message|teammate-message|side-sessions|ci-monitor|request\b|\|)|[\w\s/:.-]{0,40}[\u00AD\u034F\u061C\u180E\u200C-\u200F])",
+        @"<(?=[\s/?!]*(?:system|function|antml|invoke\b|parameter\b|result\b|tool[_-]|task-notification|"
+            + @"scheduled-task|command-|local-command|persisted-output|new-diagnostics|ide_|bash-|user-prompt|hook_|"
+            + @"untrusted-|total_tokens|budget:|cross-session|agent-message|teammate-message|side-sessions|"
+            + @"ci-monitor|request\b|\|)|[\w\s/:.-]{0,40}[\u00AD\u034F\u061C\u180E\u200C-\u200F])",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
     /// <summary>

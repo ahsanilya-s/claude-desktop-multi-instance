@@ -71,7 +71,11 @@ public static class Runner
                 {
                     test.Invoke(null, null);
                     passed++;
-                    Console.WriteLine($"PASS {test.Name.Replace('_', ' ')}{(watch.ElapsedMilliseconds > 700 ? $" ({watch.ElapsedMilliseconds / 1000.0:0.0} s)" : "")}");
+                    Console.WriteLine(
+                        $"PASS {test.Name.Replace('_', ' ')}"
+                            + (watch.ElapsedMilliseconds > 700
+                                ? $" ({watch.ElapsedMilliseconds / 1000.0:0.0} s)"
+                                : ""));
                 }
                 catch (TargetInvocationException e)
                 {

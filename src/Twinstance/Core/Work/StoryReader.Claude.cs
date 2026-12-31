@@ -528,7 +528,8 @@ internal sealed partial class StoryReader
         text = Regex.Replace(text, @"<system-reminder>[\s\S]*?</system-reminder>", "");
         var tail = Regex.Match(
             text,
-            @"\n(If you need specific details from before compaction|Continue the conversation from where it left off|Please continue the conversation from where)",
+            @"\n(If you need specific details from before compaction|"
+                + @"Continue the conversation from where it left off|Please continue the conversation from where)",
             RegexOptions.RightToLeft);
         return (tail.Success ? text.Substring(0, tail.Index) : text).Trim();
     }

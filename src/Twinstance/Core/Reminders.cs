@@ -54,7 +54,9 @@ public static class Reminders
                     $"reset|{account.Key}|{hit.Kind}|{Stamp(hit.ResetUtc)}",
                     early ? "Limit resets soon" : "Limit has reset",
                     nowUtc - hit.ResetUtc < TimeSpan.FromHours(2),
-                    $"{instance.Title}: the {Name(hit.Kind)} limit {(early ? "resets" : "reset")} at {hit.ResetUtc.ToLocalTime():t}.{still}");
+                    $"{instance.Title}: the {Name(hit.Kind)} limit "
+                        + (early ? "resets" : "reset")
+                        + $" at {hit.ResetUtc.ToLocalTime():t}.{still}");
             }
             foreach (var kind in new[] { LimitKind.FiveHour, LimitKind.Weekly })
             {
@@ -72,7 +74,8 @@ public static class Reminders
                         $"high|{account.Key}|{kind}|{Stamp(nowUtc)}",
                         view.Percent >= 100 ? "Limit reached" : "Close to a limit",
                         true,
-                        $"{instance.Title}: {view.Percent:0}% of the {Name(kind)} limit was used at {view.TakenUtc.ToLocalTime():t}.");
+                        $"{instance.Title}: {view.Percent:0}% of the {Name(kind)} limit was used at "
+                            + $"{view.TakenUtc.ToLocalTime():t}.");
                 }
             }
 
@@ -88,7 +91,8 @@ public static class Reminders
                     $"bound|{account.Key}|{Stamp(last.TakenUtc)}",
                     "A five-hour window has ended",
                     nowUtc - last.TakenUtc.AddHours(5) < TimeSpan.FromHours(1),
-                    $"{instance.Title}: the window that was {last.FiveHour:0}% used is over. Settings > Usage in Claude shows where you are now.");
+                    $"{instance.Title}: the window that was {last.FiveHour:0}% used is over. "
+                        + "Settings > Usage in Claude shows where you are now.");
             }
 
             void Add(string key, string title, bool fresh, string text)

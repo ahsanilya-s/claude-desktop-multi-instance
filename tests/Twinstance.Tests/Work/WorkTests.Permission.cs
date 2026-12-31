@@ -486,7 +486,9 @@ public static partial class WorkTests
         var file = Path.Combine(pc.Env.OwnDir, "work", "shared.json");
         Check.Write(
             file,
-            $"{{\"grants\":[{{\"owner\":\"{A}\",\"reader\":\"{B}\"}},{{\"owner\":\"{A}\",\"reader\":\"{B}\",\"project\":null,\"conversation\":\"\"}},{{\"reader\":\"{B}\",\"project\":\"\",\"conversation\":\"\"}}]}}");
+            $"{{\"grants\":[{{\"owner\":\"{A}\",\"reader\":\"{B}\"}},{{\"owner\":\"{A}\",\"reader\":\"{B}"
+                + $"\",\"project\":null,\"conversation\":\"\"}},{{\"reader\":\"{B}"
+                + "\",\"project\":\"\",\"conversation\":\"\"}]}");
         Check.Equal(
             0,
             new Sharing(pc.Env, pc.Desk.List.Projects).Grants.Count,

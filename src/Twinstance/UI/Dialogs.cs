@@ -150,7 +150,8 @@ internal sealed class SetupDialog : Dialog
         ShowInTaskbar = true;
         Say("Run several Claude accounts side by side, each in its own window with its own taskbar icon.");
         Say(
-            "Installs for you only, without administrator rights. Remove it any time under Windows Settings > Apps. Unofficial; not made by Anthropic.",
+            "Installs for you only, without administrator rights. "
+                + "Remove it any time under Windows Settings > Apps. Unofficial; not made by Anthropic.",
             true);
         Button("Run without installing", () =>
         {
@@ -279,11 +280,16 @@ internal sealed class RemoveDialog : Dialog
     public RemoveDialog(App app, Hub hub, InstanceState state) : base($"Remove {state.Instance.Title}", 460)
     {
         var i = state.Instance;
-        Say($"This takes {i.Title} out of the list and removes its shortcuts. Your Claude account and the chats in it are not affected.");
+        Say(
+            $"This takes {i.Title} out of the list and removes its shortcuts. "
+                + "Your Claude account and the chats in it are not affected.");
         var delete = Check("Also delete its data from this PC", false);
         var folders = DataFolders.All(hub.Env, i);
         Say(
-            $"Its sign-in, settings, MCP set-up and local sessions{(i.CodeDir.Length > 0 ? ", and its own Claude Code settings, skills and session history" : "")}. This cannot be undone.\n{string.Join("\n", folders.Length > 0 ? folders : new[] { state.Folder })}",
+            "Its sign-in, settings, MCP set-up and local sessions"
+                + (i.CodeDir.Length > 0 ? ", and its own Claude Code settings, skills and session history" : "")
+                + ". This cannot be undone.\n"
+                + string.Join("\n", folders.Length > 0 ? folders : new[] { state.Folder }),
             true).Margin = new Thickness(22, 0, 0, 0);
         if (state.Open) Say("It is open now and will be closed first.", false, 8);
         var progress = Say("", true);
@@ -352,14 +358,22 @@ internal sealed class SignInDialog : Dialog
             Say($"In the {instance.Title} window:");
             if (linksOn)
             {
-                Say("1.  Sign in with the other account.\n2.  If your browser asks to open Claude or Twinstance, allow it. Twinstance passes the sign-in to this window.");
                 Say(
-                    "If that does not work, continue with your e-mail address and type the code from the e-mail. Links go to this window for 10 minutes; to start again, choose Sign in in the list.",
+                    "1.  Sign in with the other account.\n"
+                        + "2.  If your browser asks to open Claude or Twinstance, allow it. "
+                        + "Twinstance passes the sign-in to this window.");
+                Say(
+                    "If that does not work, continue with your e-mail address and type the code from the "
+                        + "e-mail. Links go to this window for 10 minutes; "
+                        + "to start again, choose Sign in in the list.",
                     true);
             }
             else
             {
-                Say("1.  Choose to continue with your e-mail address, and enter the other account's address.\n2.  Open the e-mail and type its code into that window. Do not click the link on this PC: Windows would open it in your normal Claude.");
+                Say(
+                    "1.  Choose to continue with your e-mail address, and enter the other account's address.\n"
+                        + "2.  Open the e-mail and type its code into that window. Do not click the link on this PC: "
+                        + "Windows would open it in your normal Claude.");
                 Say("To use Google sign-in or e-mail links as well, set up sign-in links once.", true, 4);
                 Button("Set up sign-in links", () =>
                 {
@@ -448,23 +462,32 @@ internal sealed class LinksDialog : Dialog
             Clear();
             if (on)
             {
-                Say("On. Links that open Claude, such as those from sign-in e-mails, go to the window you are signing in to. If that is not clear, you are asked.");
+                Say(
+                    "On. Links that open Claude, such as those from sign-in e-mails, go to the window you are "
+                        + "signing in to. If that is not clear, you are asked.");
                 Say("To turn it off, choose Claude for the link type CLAUDE in Windows Settings.", true);
                 Button("Open Windows Settings", app.SetUpLinks);
             }
             else if (opened)
             {
                 Say("In Windows Settings, for Twinstance:");
-                Say("1.  Choose the entry for the link type CLAUDE. It shows Claude now.\n2.  Choose Twinstance, then Set default.");
                 Say(
-                    "This window changes to On when it worked. If the page shows no such entry, search for CLAUDE under Default apps.",
+                    "1.  Choose the entry for the link type CLAUDE. It shows Claude now.\n"
+                        + "2.  Choose Twinstance, then Set default.");
+                Say(
+                    "This window changes to On when it worked. If the page shows no such entry, search for "
+                        + "CLAUDE under Default apps.",
                     true);
                 Button("Open Windows Settings again", app.SetUpLinks);
             }
             else
             {
-                Say("Windows sends every Claude link to one program: your normal Claude. That is why a sign-in started in Claude 2 lands in the wrong window.");
-                Say("You can choose Twinstance for these links in Windows Settings. The steps stay on screen. Only you can make this choice.");
+                Say(
+                    "Windows sends every Claude link to one program: your normal Claude. "
+                        + "That is why a sign-in started in Claude 2 lands in the wrong window.");
+                Say(
+                    "You can choose Twinstance for these links in Windows Settings. The steps stay on screen. "
+                        + "Only you can make this choice.");
                 Say("Links are passed to Claude on this PC and never stored or sent anywhere.", true);
                 Button(
                     "Open Windows Settings",
@@ -485,7 +508,9 @@ internal sealed class ReminderDialog : Dialog
 {
     public ReminderDialog(Hub hub, Instance instance) : base($"Reset reminder for {instance.Title}", 420)
     {
-        Say("Enter the reset time Claude shows under Settings > Usage. You get a notification then, while Twinstance is running.");
+        Say(
+            "Enter the reset time Claude shows under Settings > Usage. "
+                + "You get a notification then, while Twinstance is running.");
         var days = new WrapPanel();
         var start = (instance.ReminderUtc ?? DateTime.UtcNow.AddHours(5)).ToLocalTime();
         DateTime? day = start.Date;
@@ -637,9 +662,23 @@ internal sealed class HelpDialog : Dialog
     {
         Say($"Twinstance {Program.Version}. Unofficial; not made or endorsed by Anthropic.");
         Head("Good to know");
-        Say("•  Press 1 to 9 to open a Claude from the list.\n•  Each Claude has its own sign-in, settings and connectors. Chats belong to the account, not to the window.\n•  Two windows on the same account share one usage limit.\n•  Shared by all: the Quick Entry shortcut, Claude in Chrome, and Claude's own start-with-Windows setting.\n•  Every open Claude needs its own memory. Quit the ones you do not use.\n•  Your normal Claude is never closed or changed by Twinstance. Only you can add the request /twinstance to it, under Shared work.");
+        Say(
+            "•  Press 1 to 9 to open a Claude from the list.\n"
+                + "•  Each Claude has its own sign-in, settings and connectors. "
+                + "Chats belong to the account, not to the window.\n"
+                + "•  Two windows on the same account share one usage limit.\n"
+                + "•  Shared by all: the Quick Entry shortcut, Claude in Chrome, and Claude's own start-with-Windows "
+                + "setting.\n•  Every open Claude needs its own memory. Quit the ones you do not use.\n"
+                + "•  Your normal Claude is never closed or changed by Twinstance. "
+                + "Only you can add the request /twinstance to it, under Shared work.");
         Head("Privacy");
-        Say("Twinstance makes no network connections. It reads usage figures Claude saved on this PC, and searches recent Claude Code session files for Claude's limit messages. Shared work lists the conversations on this PC and reads one when it is continued, read or searched. It keeps your permissions, notes and tasks and a list of what was read, not the conversations. Twinstance checks whether a sign-in is stored but never uses, copies or sends it. Your accounts' e-mail addresses are kept in its own settings on this PC.");
+        Say(
+            "Twinstance makes no network connections. It reads usage figures Claude saved on this PC, and "
+                + "searches recent Claude Code session files for Claude's limit messages. "
+                + "Shared work lists the conversations on this PC and reads one when it is continued, read or "
+                + "searched. It keeps your permissions, notes and tasks and a list of what was read, not the "
+                + "conversations. Twinstance checks whether a sign-in is stored but never uses, copies or sends it. "
+                + "Your accounts' e-mail addresses are kept in its own settings on this PC.");
         Button("Troubleshooting guide", () => Open(Site + "/blob/main/docs/TROUBLESHOOTING.md"));
         Button("Open log", () => { if (Log.File != null && File.Exists(Log.File)) Open(Log.File); });
         Button("Close", Close, true, true);

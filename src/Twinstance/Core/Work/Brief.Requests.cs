@@ -36,7 +36,8 @@ internal static partial class Brief
             {
                 return $"Before that, at {at}, they had asked this. "
                     + (wish.ByPerson(a)
-                        ? $"They stopped it themself at {At(wish.End(a).StoppedUtc)}, so it counts only as far as their later words ask for it"
+                        ? $"They stopped it themself at {At(wish.End(a).StoppedUtc)}, so it counts only as far "
+                            + "as their later words ask for it"
                         : $"It {Ended(wish.End(a))}")
                     + ":\n";
             }
@@ -85,7 +86,9 @@ internal static partial class Brief
 
         // If the words only agree, all of it counts: what they agreed to stands there.
         return main.Go == Go.Agree || Onward.AgreesAndAdds(main.Text)
-            ? $"Claude had said:\n{Quote(answered.Answers.Last(), Math.Min(1800, free - 60))}\nTo that the person said:\n{whole}"
+            ? $"Claude had said:\n{Quote(answered.Answers.Last(), Math.Min(1800, free - 60))}\n"
+                + "To that the person said:\n"
+                + whole
             : $"Claude had said: \"{LastWords(answered, Math.Min(500, free - 30))}\"\n{whole}";
     }
 
@@ -129,7 +132,9 @@ internal static partial class Brief
         var all = ask.Answers;
         var text = Quote(all[all.Count - 1], most);
         if (all.Count < 2 || most - text.Length < 300) return text;
-        return $"Its answer before the last one:\n{Quote(all[all.Count - 2], most - text.Length - 50)}\nThe last one:\n{text}";
+        return "Its answer before the last one:\n"
+            + $"{Quote(all[all.Count - 2], most - text.Length - 50)}\n"
+            + $"The last one:\n{text}";
     }
 
     private static string SoFar(Story s, List<Ask> now, int most, DateTime since = default)
@@ -149,7 +154,8 @@ internal static partial class Brief
         {
             b.Append(
                 answered.Stopped.Length > 0 && answered.AnsweredUtc > answered.StoppedUtc
-                    ? $"After it was stopped, something in the background ended, and Claude said at {At(answered.AnsweredUtc)}:\n"
+                    ? "After it was stopped, something in the background ended, and Claude said at "
+                        + $"{At(answered.AnsweredUtc)}:\n"
                     : answered.Dropped ? "What it had answered:\n"
                     : "What it had answered before it went on:\n")
                 .Append(Quote(answered.Answers.Last(), most / 2 - 40))
@@ -201,10 +207,11 @@ internal static partial class Brief
     {
         // The nearer to the end, the more it matters: first some words of as many as fit, then what is left
         // of the room for all the words of the newest.
-        static string Line(
-            Ask a,
-            int words,
-            int outcome) => $"{a.Number}. {(a.Other && a.Number > 1 ? $"({(a.From.Length > 0 ? a.From : "another conversation")}) " : "")}\"{Words.Ends(words > 400 ? Words.Squeeze(Short(a.Text)) : Heading(a.Text), words)}\"{Came(a, outcome)}";
+        static string Line(Ask a, int words, int outcome) =>
+            $"{a.Number}. "
+            + (a.Other && a.Number > 1 ? $"({(a.From.Length > 0 ? a.From : "another conversation")}) " : "")
+            + $"\"{Words.Ends(words > 400 ? Words.Squeeze(Short(a.Text)) : Heading(a.Text), words)}\""
+            + Came(a, outcome);
 
         int Usual(int n, Ask a) => told?.Contains(a) == true ? 60 : n < 3 ? 240 : 110;
         var lines = new List<string>();
@@ -272,6 +279,13 @@ internal static partial class Brief
         var now = wish.Open.Where(a => a.Text.Length > 0).ToList();
         var more = now.Count > 0 && now[0] != first;
         var before = wish.Past.Concat(wish.Work).LastOrDefault(a => a.Text.Length > 0 && a != first);
-        return $" It began with: {Say(first, more ? 420 : 900)}.{(more ? $" What the person wanted when this one took over: {Say(now[0], 900)}." : "")}{(now.Count > 1 ? $" And then: {Say(now[now.Count - 1], 240)}." : "")}{(before != null ? $" Before that they had asked: {Say(before, 420)}{(wish.ByPerson(before) ? ", and stopped it themself" : "")}." : "")}";
+        return $" It began with: {Say(first, more ? 420 : 900)}."
+            + (more ? $" What the person wanted when this one took over: {Say(now[0], 900)}." : "")
+            + (now.Count > 1 ? $" And then: {Say(now[now.Count - 1], 240)}." : "")
+            + (before != null
+                ? $" Before that they had asked: {Say(before, 420)}"
+                    + (wish.ByPerson(before) ? ", and stopped it themself" : "")
+                    + "."
+                : "");
     }
 }

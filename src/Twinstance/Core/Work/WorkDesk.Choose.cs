@@ -11,7 +11,25 @@ internal sealed partial class WorkDesk
 {
     /// <summary>Words that say nothing about a title.</summary>
     private static readonly HashSet<string> Small = new(
-        ("a an the this that these those it its is are was were be been being am do does did done doing has have had having will would can could should shall may might must i me my mine we us our ours you your yours he him his she her hers they them their who whom whose what which when where why how here there then now again also too just only still yet already and or but not no nor so as at by for from in into of off on onto over out to up down with within about after before between through than both all any each every some other others another same such own one ones two three once twice first second third last latest newest recent recently previous next new old end begin beginning began start started starting stop stopped stopping left leave let go goes going gone went come came get got give gave take took taken make made put keep kept want wants wanted need needs needed like please thanks thank try tried trying use used using see seen show shown look looked looking tell told ask asked say said says saying know known think find found finding work works worked working piece pieces bit part parts task tasks project projects folder conversation conversations chat chats session sessions thread account accounts claude instance side person stuff thing things something anything everything nothing rest remaining unfinished whole full half complete finish finished finishing continue continued continues continuing resume resumed proceed carry pick picked picking switch move today yesterday tomorrow tonight morning afternoon evening night week weeks month months day days hour hours minute minutes ago earlier later long short share shared sharing access permission exactly right really maybe hit reached yes ok okay turn turns step steps request requests exact words title called named").Split(' '),
+        ("a an the this that these those it its is are was were be been being am do does did done doing has "
+            + "have had having will would can could should shall may might must i me my mine we us our ours you "
+            + "your yours he him his she her hers they them their who whom whose what which when where why how "
+            + "here there then now again also too just only still yet already and or but not no nor so as at by "
+            + "for from in into of off on onto over out to up down with within about after before between through "
+            + "than both all any each every some other others another same such own one ones two three once twice "
+            + "first second third last latest newest recent recently previous next new old end begin beginning "
+            + "began start started starting stop stopped stopping left leave let go goes going gone went come came "
+            + "get got give gave take took taken make made put keep kept want wants wanted need needs needed like "
+            + "please thanks thank try tried trying use used using see seen show shown look looked looking tell "
+            + "told ask asked say said says saying know known think find found finding work works worked working "
+            + "piece pieces bit part parts task tasks project projects folder conversation conversations chat "
+            + "chats session sessions thread account accounts claude instance side person stuff thing things "
+            + "something anything everything nothing rest remaining unfinished whole full half complete finish "
+            + "finished finishing continue continued continues continuing resume resumed proceed carry pick picked "
+            + "picking switch move today yesterday tomorrow tonight morning afternoon evening night week weeks "
+            + "month months day days hour hours minute minutes ago earlier later long short share shared sharing "
+            + "access permission exactly right really maybe hit reached yes ok okay turn turns step steps request "
+            + "requests exact words title called named").Split(' '),
         StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
@@ -22,7 +40,8 @@ internal sealed partial class WorkDesk
         ? Regex.Replace(words, "[\"\u201C\u201D]", " ")
         : Regex.Split(
             words,
-            @"[,;.!?](?=\s|$)|\s[-\u2013\u2014]\s|\b(?:(?<!\blast )but|but(?! one\b)|and|then|so|because|without|until|while|(?<!\bone )before|before(?=\s+\w)|after|when|if|as)\b",
+            @"[,;.!?](?=\s|$)|\s[-\u2013\u2014]\s|\b(?:(?<!\blast )but|but(?! one\b)|and|then|so|because|"
+                + @"without|until|while|(?<!\bone )before|before(?=\s+\w)|after|when|if|as)\b",
             RegexOptions.IgnoreCase)[0];
 
     private static List<string> Tokens(string text) =>
@@ -35,7 +54,10 @@ internal sealed partial class WorkDesk
 
     /// <summary>Words that many titles have. "The checkout page" is about the checkout.</summary>
     private static readonly HashSet<string> Vague = new(
-        "app application bug bugs button buttons change changes code component data error errors feature features file files fix fixes form forms function issue issues list menu module page pages problem problems program screen screens section site system table test tests tool update updates version view web website".Split(' '),
+        ("app application bug bugs button buttons change changes code component data error errors feature "
+            + "features file files fix fixes form forms function issue issues list menu module page pages problem "
+            + "problems program screen screens section site system table test tests tool update updates version "
+            + "view web website").Split(' '),
         StringComparer.OrdinalIgnoreCase);
 
     /// <summary>The words that a title fits well enough to be meant, without anything else that says so.</summary>
@@ -177,13 +199,19 @@ internal sealed partial class WorkDesk
                 if (of.Before is "in" or "into" or "to" or "on" or "onto" || (with && this1 && mine))
                 {
                     return No(
-                        $"A conversation goes on in another account only when the person opens a new one there. In {of.Name}, {string.Format(type, "they type")}. Tell them that; nothing was done yet.",
+                        "A conversation goes on in another account only when the person opens a new one "
+                            + $"there. In {of.Name}, {string.Format(type, "they type")}. Tell them that; "
+                            + "nothing was done yet.",
                         titled != null);
                 }
                 if (with && (this1 || mine))
                 {
                     return No(
-                        $"\"With {of.Name}\" can mean two things, so nothing was done yet. To go on here with work of {of.Name}: `continue from {of.Name}`. To go on there with work of this side, the person opens a new conversation in {of.Name}, {string.Format(type, "and types")}. If this conversation does not show which one they want, ask them.",
+                        $"\"With {of.Name}\" can mean two things, so nothing was done yet. "
+                            + $"To go on here with work of {of.Name}: `continue from {of.Name}`. "
+                            + "To go on there with work of this side, the person opens a new conversation in "
+                            + $"{of.Name}, {string.Format(type, "and types")}. "
+                            + "If this conversation does not show which one they want, ask them.",
                         titled != null);
                 }
             }
@@ -260,7 +288,11 @@ internal sealed partial class WorkDesk
                     .ToList();
 
             // "The one that hit the limit": the newest whose work is not finished.
-            const string Stuck = @"\bunfinished\b|\b(?:that|which) (?:is|was|are|were)(?:n'?t| not| never)(?: yet)? (?:finished|done|ready|complete)\b|\b(?:that|which) (?:was |were |got |has been |had been )?(?:stopped|cut|interrupted)\b|\b(?:that|which) (?:has |had )?(?:hit|reached|ran into) (?:the|its|my|a) (?:\w+ )?limit\b|\b(?:stopped|interrupted|cut off|cut short) (?:one|chat|conversation|session|work)\b";
+            const string Stuck = @"\bunfinished\b|\b(?:that|which) (?:is|was|are|were)(?:n'?t| not| never)(?: yet)?"
+                + @" (?:finished|done|ready|complete)\b|\b(?:that|which) (?:was |were |got |has been |had been )?"
+                + @"(?:stopped|cut|interrupted)\b|\b(?:that|which) (?:has |had )?(?:hit|reached|ran into)"
+                + @" (?:the|its|my|a) (?:\w+ )?limit\b|\b(?:stopped|interrupted|cut off|cut short)"
+                + @" (?:one|chat|conversation|session|work)\b";
             if (here.Count > 1 && title.Count == 0 && Says(Stuck))
             {
                 return here.Take(12)
@@ -291,7 +323,10 @@ internal sealed partial class WorkDesk
                 ? ""
                 : Regex.Match(
                     clause,
-                    @"^\W*(?:number |no\.? ?|#)?\d{1,3}\W*$|\b(?:first|second|third|fourth|fifth|last but one|one before|old|older|oldest|earlier|unfinished|(?:this|last|past) (?:morning|afternoon|evening|night|week|month)|(?:to|yester|mon|tues|wednes|thurs|fri|satur|sun)day)\b",
+                    @"^\W*(?:number |no\.? ?|#)?\d{1,3}\W*$|\b(?:first|second|third|fourth|fifth|last but one|"
+                        + @"one before|old|older|oldest|earlier|unfinished|"
+                        + @"(?:this|last|past) (?:morning|afternoon|evening|night|week|month)|"
+                        + @"(?:to|yester|mon|tues|wednes|thurs|fri|satur|sun)day)\b",
                     RegexOptions.IgnoreCase).Value
                     .Trim()
                     .ToLowerInvariant();
@@ -303,7 +338,9 @@ internal sealed partial class WorkDesk
                     Sure = true,
                     Note = then == newest
                         ? ""
-                        : $"This is the newest {whose}here that ended {(one is "today" or "yesterday" ? "" : "on ")}{char.ToUpperInvariant(one[0]) + one.Substring(1)}; `list` shows the others."
+                        : ($"This is the newest {whose}here that ended "
+                            + (one is "today" or "yesterday" ? "" : "on ")
+                            + $"{char.ToUpperInvariant(one[0]) + one.Substring(1)}; `list` shows the others.")
                             .Replace("Yesterday", "yesterday")
                             .Replace("Today", "today")
                 };
@@ -316,14 +353,17 @@ internal sealed partial class WorkDesk
                 Note =
                     title.Count > 0 ? $"No conversation {whose}here is called \"{said}\"; this is the newest."
                     : one.Length > 0
-                        ? $"Which conversation \"{one}\" means is not plain; this is the newest {whose}here. `list` shows the others."
+                        ? $"Which conversation \"{one}\" means is not plain; this is the newest {whose}here. "
+                            + "`list` shows the others."
                     : ""
             };
         }
         return No(
             whose.Length > 0
                 ? $"No conversation {whose}was found for this project ({me.Folder}). `list` shows what there is."
-                : $"No other conversation was found on this PC for {me.Folder}. Conversations in Claude's Chat tab are not stored here, only those of the Code tab and Cowork.");
+                : $"No other conversation was found on this PC for {me.Folder}. "
+                    + "Conversations in Claude's Chat tab are not stored here, only those of the Code tab and "
+                    + "Cowork.");
     }
 
     /// <summary>

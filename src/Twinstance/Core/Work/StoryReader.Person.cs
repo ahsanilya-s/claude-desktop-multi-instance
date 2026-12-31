@@ -229,7 +229,9 @@ internal sealed partial class StoryReader
         if (turn.Exists) return turn.Is("human");
         return !Regex.IsMatch(
             text,
-            @"^\s*(<(task-notification|system-reminder|local-command|bash-std|teammate-message|cross-session|agent-message|ci-monitor|side-sessions|scheduled-task|user-prompt-submit-hook)|Caveat: |\[SYSTEM NOTIFICATION|This session is being continued)");
+            @"^\s*(<(task-notification|system-reminder|local-command|bash-std|teammate-message|cross-session|"
+                + @"agent-message|ci-monitor|side-sessions|scheduled-task|user-prompt-submit-hook)|Caveat: |"
+                + @"\[SYSTEM NOTIFICATION|This session is being continued)");
     }
 
     private static readonly HashSet<string> Housekeeping = new()
@@ -245,7 +247,8 @@ internal sealed partial class StoryReader
         if (command.Success)
         {
             if (Housekeeping.Contains(command.Groups[1].Value)) return "";
-            return $"/{command.Groups[1].Value} {Regex.Match(text, @"<command-args>([\s\S]*?)</command-args>").Groups[1].Value}".Trim();
+            return ($"/{command.Groups[1].Value} "
+                + Regex.Match(text, @"<command-args>([\s\S]*?)</command-args>").Groups[1].Value).Trim();
         }
         text = Regex.Replace(text, @"</?pasted_content[^>]*>", "");
         text = Regex.Replace(text, @"<bash-input>([\s\S]*?)</bash-input>", "! $1");

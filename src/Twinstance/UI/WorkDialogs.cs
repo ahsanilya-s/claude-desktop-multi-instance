@@ -109,7 +109,8 @@ internal sealed class ConsentDialog : Dialog
         {
             Choice(
                 Reach.Project,
-                $"All its conversations in {name}, also later ones, with its notes and tasks. You are not asked again there.",
+                $"All its conversations in {name}, also later ones, with its notes and tasks. "
+                    + "You are not asked again there.",
                 q.Project);
         }
         Choice(Reach.Everything, "All its conversations on this PC, in every project");
@@ -134,7 +135,9 @@ internal sealed class ConsentDialog : Dialog
             if (!both.IsEnabled) both.IsChecked = false;
             Write(
                 both,
-                $"Also the other way round: {owner} may read {(!both.IsEnabled ? "work" : q.Reach == Reach.Everything ? "all work" : $"the work in {name}")} of {Reader()}");
+                $"Also the other way round: {owner} may read "
+                    + (!both.IsEnabled ? "work" : q.Reach == Reach.Everything ? "all work" : $"the work in {name}")
+                    + $" of {Reader()}");
         });
 
         // Several people can take turns on one PC. Being signed in shows whose work it is; if someone is not,
@@ -148,7 +151,11 @@ internal sealed class ConsentDialog : Dialog
                 .ToList();
             var text = absent.Count == 0
                 ? ""
-                : $"{string.Join(" and ", absent)} {(absent.Count == 1 ? "is" : "are")} not signed in here now. The work is mine, or its owner{(absent.Count == 1 ? "" : "s")} agreed to this.";
+                : $"{string.Join(" and ", absent)} "
+                    + (absent.Count == 1 ? "is" : "are")
+                    + " not signed in here now. The work is mine, or its owner"
+                    + (absent.Count == 1 ? "" : "s")
+                    + " agreed to this.";
             if (text != agreed)
             {
                 own.IsChecked = false;
@@ -170,7 +177,8 @@ internal sealed class ConsentDialog : Dialog
         rest.Add(Enable);
         foreach (var a in rest) a();
         Say(
-            "What it reads becomes part of its conversation, so it goes to Anthropic under that account. You can stop this at any time; what was read stays there.",
+            "What it reads becomes part of its conversation, so it goes to Anthropic under that account. "
+                + "You can stop this at any time; what was read stays there.",
             true,
             2);
 
@@ -211,11 +219,14 @@ internal sealed class PluginDialog : Dialog
         {
             Say(
                 needed
-                    ? "Claude needs one small addition to continue work from here. It teaches the Code tab the request /twinstance. In any conversation, for example:"
+                    ? "Claude needs one small addition to continue work from here. "
+                        + "It teaches the Code tab the request /twinstance. In any conversation, for example:"
                     : "This teaches the Code tab of Claude the request /twinstance. In any conversation, for example:");
             Examples();
             Say(
-                $"It adds one folder of its own, and nothing else in Claude is changed. You can take it out here at any time.\n{string.Join("\n", hub.Plugin.Folders)}",
+                "It adds one folder of its own, and nothing else in Claude is changed. "
+                    + "You can take it out here at any time.\n"
+                    + string.Join("\n", hub.Plugin.Folders),
                 true,
                 4);
             Button("Add to Claude", () => { if (app.Try(hub.Plugin.Place)) Done(); }, true);

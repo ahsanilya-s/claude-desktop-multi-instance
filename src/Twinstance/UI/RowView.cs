@@ -218,7 +218,11 @@ internal sealed class RowView : Border
         account.Text = next.Email.Length > 0 ? next.Email : next.SignedIn ? "Signed in" : "Not signed in";
         account.ToolTip = account.Text;
         if (next.SignedIn && next.Email.Length == 0)
-            account.ToolTip = "Claude has not saved this account's e-mail address on this PC. Give it a name with the ... button to tell accounts apart.";
+        {
+            account.ToolTip =
+                "Claude has not saved this account's e-mail address on this PC. Give it a name with the ... "
+                    + "button to tell accounts apart.";
+        }
         if (next.SameAs != null)
         {
             account.Text += ", same account as Claude " + next.SameAs.Number;
@@ -297,8 +301,11 @@ internal sealed class RowView : Border
                 "\n",
                 recent.AsEnumerable()
                     .Reverse()
-                    .Select(
-                        s => $"{s.TakenUtc.ToLocalTime():ddd d MMM, HH:mm}\t{(s.FiveHour is { } f ? $"five-hour {f:0}%" : "five-hour -")}\t{(s.Weekly is { } w ? $"weekly {w:0}%" : "weekly -")}"));
+                    .Select(s =>
+                        $"{s.TakenUtc.ToLocalTime():ddd d MMM, HH:mm}\t"
+                        + (s.FiveHour is { } f ? $"five-hour {f:0}%" : "five-hour -")
+                        + "\t"
+                        + (s.Weekly is { } w ? $"weekly {w:0}%" : "weekly -")));
             if (tableBox.Content is not TextBlock t || t.Text != text)
                 tableBox.Content = new TextBlock { Text = text, LineHeight = 19 };
         }

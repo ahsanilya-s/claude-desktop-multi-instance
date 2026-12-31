@@ -124,8 +124,11 @@ internal static partial class Brief
         const int Usual = 850;
         var lines = s.Plan
             .Where(p => Story.Open(p) || (p.State == "completed" && p.Ask is not { Dropped: true }))
-            .Select(
-                p => (Step: p, Text: $"- [{(p.State == "completed" ? "x" : p.State == "in_progress" ? ">" : " ")}] {Words.Cut(Words.OneLine(p.Text), 140)}"))
+            .Select(p => (
+                Step: p,
+                Text: "- ["
+                    + (p.State == "completed" ? "x" : p.State == "in_progress" ? ">" : " ")
+                    + $"] {Words.Cut(Words.OneLine(p.Text), 140)}"))
             .ToList();
         var kept = new HashSet<PlanItem>();
         var room = most - (lines.Sum(l => l.Text.Length + 1) > Math.Min(most, Usual) ? 50 : 0);
@@ -163,11 +166,17 @@ internal static partial class Brief
 
         // "From now on ...", "never ..." and "always ..." as an order, "functions never throw" but not "the
         // page never loads", and "one more rule for all of it: ...".
-        const string Rule =
-            @"\b(?:from now on|under no circumstances|at all times|in (?:the )?future|as a rule|(?:keep|bear) (?:this |that |it )?in mind|(?:standing|permanent) (?:[\w-]+ )?(?:rule|principle|requirement|instruction)s?|ab jetzt|hamesha|kabhi (?:nahi|mat))\b"
-                + @"|(?:^|[,;:(\u2013-]\s*|\b(?:please|and|but|or|must|should|may|can|will|you|we|also|to|so|is|are)\s+)(?:never|always)\b"
-                + @"|\b(?!(?:was|were|has|have|had|did|i)\s)\w+\s+never\s+(?!(?:\w+ed|(?:load|work|open|appear|end|finish|start|show|come|save|update|respond|react|match|arrive|get|happen|reach|return|change|stop|close|connect)(?:s|es)?|came|got|been|seen|saw|knew|had|did)\b)\w"
-                + @"|^\W*(?:(?:and|also|one|another|my|our|the|a|two|three|some)\s+)*(?:(?:more|new|standing|general|important|basic|last|second|third)\s+)*rules?\b(?!\s+(?:fail|is broken|break|says|complain))[^.!?]{0,60}:";
+        const string Rule = @"\b(?:from now on|under no circumstances|at all times|in (?:the )?future|as a rule|"
+            + @"(?:keep|bear) (?:this |that |it )?in mind|(?:standing|permanent) (?:[\w-]+ )?"
+            + @"(?:rule|principle|requirement|instruction)s?|ab jetzt|hamesha|kabhi (?:nahi|mat))\b"
+            + @"|(?:^|[,;:(\u2013-]\s*|\b(?:please|and|but|or|must|should|may|can|will|you|we|also|to|so|is|"
+            + @"are)\s+)(?:never|always)\b"
+            + @"|\b(?!(?:was|were|has|have|had|did|i)\s)\w+\s+never\s+(?!(?:\w+ed|"
+            + @"(?:load|work|open|appear|end|finish|start|show|come|save|update|respond|react|match|arrive|"
+            + @"get|happen|reach|return|change|stop|close|connect)(?:s|es)?|came|got|been|seen|saw|knew|had|did)\b)\w"
+            + @"|^\W*(?:(?:and|also|one|another|my|our|the|a|two|three|some)\s+)*"
+            + @"(?:(?:more|new|standing|general|important|basic|last|second|third)\s+)*"
+            + @"rules?\b(?!\s+(?:fail|is broken|break|says|complain))[^.!?]{0,60}:";
         var found = new List<(Ask, List<string>)>();
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var a in s.Asks

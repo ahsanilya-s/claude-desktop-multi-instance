@@ -130,7 +130,10 @@ public static partial class WorkTests
 
     public static void A_key_of_several_lines_is_not_found_by_searching()
     {
-        var pem = "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEAu1SU1LfVLPHCozMxH2Mo4lgOEePzNm0tRgeLezV6ffAt0gun\nVTLw7onLRnrq0IzWLxoS2tFczGkPLPgizskuemMghRniWaoLcyehkd3qqGElvW\n-----END RSA PRIVATE KEY-----";
+        var pem = "-----BEGIN RSA PRIVATE KEY-----\n"
+            + "MIIEowIBAAKCAQEAu1SU1LfVLPHCozMxH2Mo4lgOEePzNm0tRgeLezV6ffAt0gun\n"
+            + "VTLw7onLRnrq0IzWLxoS2tFczGkPLPgizskuemMghRniWaoLcyehkd3qqGElvW\n"
+            + "-----END RSA PRIVATE KEY-----";
         var pc = new Pc();
         pc.Add(
             1,

@@ -414,6 +414,8 @@ internal sealed partial class StoryReader
             @"^(?:(?!-----BEGIN )[\s\S])*?-----END [A-Z ]*PRIVATE KEY-----",
             "[private key left out]");
         all = all.Substring(0, most * 2 / 3);
-        return $"{all.Substring(0, Math.Max(all.LastIndexOfAny(new[] { ' ', '\n' }), most / 3))} …\n(a part in the middle is not read, because the text is longer than {most:N0} characters)\n{end.TrimStart()}";
+        return $"{all.Substring(0, Math.Max(all.LastIndexOfAny(new[] { ' ', '\n' }), most / 3))} …\n"
+            + $"(a part in the middle is not read, because the text is longer than {most:N0} characters)\n"
+            + end.TrimStart();
     }
 }

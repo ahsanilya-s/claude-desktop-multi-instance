@@ -174,7 +174,9 @@ public static class Program
     {
         if (!quiet
             && System.Windows.Forms.MessageBox.Show(
-                "Remove Twinstance and its shortcuts?\n\nThe data of your other Claudes stays on this PC. To delete it, use Remove in Twinstance first.",
+                "Remove Twinstance and its shortcuts?\n\n"
+                    + "The data of your other Claudes stays on this PC. "
+                    + "To delete it, use Remove in Twinstance first.",
                 "Twinstance",
                 System.Windows.Forms.MessageBoxButtons.OKCancel) != System.Windows.Forms.DialogResult.OK)
         {

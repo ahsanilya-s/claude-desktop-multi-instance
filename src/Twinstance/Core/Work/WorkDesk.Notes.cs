@@ -23,7 +23,10 @@ internal sealed partial class WorkDesk
             if (seen.FirstOrDefault(x => x.Number == m.Number) is not { } gone)
                 return "Which note? `notes` lists them with their numbers.";
             if (gone.Owner != me.Key)
-                return $"Note {gone.Number} belongs to {Name(gone.Owner)}, so it is not removed from here. The person can do that in Twinstance, under Shared work.";
+            {
+                return $"Note {gone.Number} belongs to {Name(gone.Owner)}, so it is not removed from here. "
+                    + "The person can do that in Twinstance, under Shared work.";
+            }
             Sharing.Remove(gone);
             return $"Note {gone.Number} is removed.";
         }
@@ -35,18 +38,25 @@ internal sealed partial class WorkDesk
                     "Notes for this project:\n"
                         + string.Join(
                             "\n",
-                            seen.Select(
-                                x => $"{x.Number}. {x.Text} ({(x.Owner == me.Key ? "this account" : Name(x.Owner))}, {Brief.At(x.AtUtc)})")));
+                            seen.Select(x =>
+                                $"{x.Number}. {x.Text} ("
+                                + (x.Owner == me.Key ? "this account" : Name(x.Owner))
+                                + $", {Brief.At(x.AtUtc)})")));
         }
         if (seen.Any(x => string.Equals(x.Text, m.Rest, StringComparison.OrdinalIgnoreCase)))
             return "That note is already there.";
         var note = Sharing.AddNote(me.Key, me.Project, Brief.Clean(Words.Cut(m.Rest, 1000)));
-        return $"Noted as {note.Number}.{Kept(m.Rest, 1000)} Every account that may read this project's work of this account gets it with the brief.";
+        return $"Noted as {note.Number}.{Kept(m.Rest, 1000)} Every account that may read this project's work of this "
+            + "account gets it with the brief.";
     }
 
-    private string Line(
-        Asker me,
-        Job j) => $"{Brief.Line(j)}{(j.TakenIn.Length == 0 ? "" : j.TakenIn == me.In ? ", by this conversation" : j.TakenBy == me.Key ? ", by another conversation of this account" : ", by " + Name(j.TakenBy))}";
+    private string Line(Asker me, Job j) =>
+        Brief.Line(j)
+        + (j.TakenIn.Length == 0
+            ? ""
+            : j.TakenIn == me.In ? ", by this conversation"
+            : j.TakenBy == me.Key ? ", by another conversation of this account"
+            : ", by " + Name(j.TakenBy));
 
     private string Tasks(Asker me, Meaning m)
     {
@@ -68,14 +78,19 @@ internal sealed partial class WorkDesk
                                 .ThenBy(j => j.Number)
                                 .Select(j => Line(me, j)))
                         + (jobs.Count > 30
-                            ? $"\n(and {jobs.Count - 30} more{(jobs.Count(j => !j.Done) is var left && left > 30 ? $", {left - 30} of them not done" : ", all done")})"
+                            ? $"\n(and {jobs.Count - 30} more"
+                                + (jobs.Count(j => !j.Done) is var left && left > 30
+                                    ? $", {left - 30} of them not done"
+                                    : ", all done")
+                                + ")"
                             : ""));
         }
         if (m.Act == Act.Add)
         {
             if (m.Rest.Length == 0) return "What is the task? `add TEXT`.";
             var made = Sharing.AddJob(me.Key, me.Project, Brief.Clean(Words.Cut(m.Rest, 1500)));
-            return $"Added as task {made.Number}.{Kept(m.Rest, 1500)} In any conversation about this project that may see it, `take {made.Number}` takes it.";
+            return $"Added as task {made.Number}.{Kept(m.Rest, 1500)} In any conversation about this project that "
+                + $"may see it, `take {made.Number}` takes it.";
         }
         if (jobs.FirstOrDefault(j => j.Number == m.Number) is not { } job)
         {
@@ -88,15 +103,31 @@ internal sealed partial class WorkDesk
                 if (job.Done)
                     return $"Task {job.Number} is already done{(job.Result.Length > 0 ? ": " + job.Result : "")}.";
                 if (!Sharing.Take(job, me.Key, me.In.Length > 0 ? me.In : me.Key))
-                    return $"Task {job.Number} is taken by {(job.TakenBy == me.Key ? "another conversation of this account" : Name(job.TakenBy))} since {Brief.At(job.TakenUtc)}. Do not work on it here. If that one stopped, the person can free it: `drop {job.Number}`.";
-                return Brief.Clean($"Task {job.Number} is yours: {job.Text}\nOther conversations now leave it alone. When it is finished: `done {job.Number} RESULT`.");
+                {
+                    return $"Task {job.Number} is taken by "
+                        + (job.TakenBy == me.Key ? "another conversation of this account" : Name(job.TakenBy))
+                        + $" since {Brief.At(job.TakenUtc)}. Do not work on it here. "
+                        + $"If that one stopped, the person can free it: `drop {job.Number}`.";
+                }
+                return Brief.Clean(
+                    $"Task {job.Number} is yours: {job.Text}\n"
+                        + $"Other conversations now leave it alone. When it is finished: `done {job.Number} RESULT`.");
             case Act.Done:
                 if (job.Done)
-                    return $"Task {job.Number} was already done{(job.Result.Length > 0 ? ": " + Words.OneLine(job.Result) : "")}.";
+                {
+                    return $"Task {job.Number} was already done"
+                        + (job.Result.Length > 0 ? ": " + Words.OneLine(job.Result) : "")
+                        + ".";
+                }
                 if (job.Taken && job.TakenIn != (me.In.Length > 0 ? me.In : me.Key))
-                    return $"Task {job.Number} is taken by {(job.TakenBy == me.Key ? "another conversation of this account" : Name(job.TakenBy))}, which says when it is done. If that one stopped, `drop {job.Number}` frees it first.";
+                {
+                    return $"Task {job.Number} is taken by "
+                        + (job.TakenBy == me.Key ? "another conversation of this account" : Name(job.TakenBy))
+                        + $", which says when it is done. If that one stopped, `drop {job.Number}` frees it first.";
+                }
                 Sharing.Finish(job, me.Key, me.In.Length > 0 ? me.In : me.Key, Brief.Clean(Words.Cut(m.Rest, 600)));
-                return $"Task {job.Number} is marked as done.{(m.Rest.Length > 600 ? " Only the first 600 characters of the result fit." : "")}";
+                return $"Task {job.Number} is marked as done."
+                    + (m.Rest.Length > 600 ? " Only the first 600 characters of the result fit." : "");
             default:
                 if (job.Done)
                     return $"Task {job.Number} is done, so it stays as it is. `add TEXT` makes a new one.";

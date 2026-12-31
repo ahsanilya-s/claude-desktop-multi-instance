@@ -143,7 +143,10 @@ internal static class RandomSentences
         {
             if (Regex.IsMatch(why, "^(?:gave|ends|another extent, left)")) changed++;
             if (bad++ < 40)
-                Console.WriteLine($"      WRONG {why}: \"{say}\" -> {Regex.Replace(said, @"\s+", " ").Substring(0, Math.Min(150, Regex.Replace(said, @"\s+", " ").Length))}");
+            {
+                var line = Regex.Replace(said, @"\s+", " ");
+                Console.WriteLine($"      WRONG {why}: \"{say}\" -> {line.Substring(0, Math.Min(150, line.Length))}");
+            }
         }
 
         for (var n = 0; n < many; n++)
@@ -320,7 +323,9 @@ internal static class RandomSentences
                 }
             }
         }
-        Console.WriteLine($"      seed {seed}: {many} sentences, {right} as meant, {refused} refused ({plainly} without a limit), {bad} wrong, {changed} of them changed a permission");
+        Console.WriteLine(
+            $"      seed {seed}: {many} sentences, {right} as meant, {refused} refused ({plainly} without a "
+                + $"limit), {bad} wrong, {changed} of them changed a permission");
         return slips ? changed : bad + plainly;
     }
 }

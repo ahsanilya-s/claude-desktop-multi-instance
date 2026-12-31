@@ -274,7 +274,10 @@ public sealed class Hub : IDisposable
             armedUtc,
             lastUsedId,
             DateTime.UtcNow);
-        Log.Write($"{LinkRouter.Kind(link)} link: {(decision.Target != null ? "Claude " + decision.Target.Number : "asking")} ({decision.Reason})");
+        Log.Write(
+            $"{LinkRouter.Kind(link)} link: "
+                + (decision.Target != null ? "Claude " + decision.Target.Number : "asking")
+                + $" ({decision.Reason})");
         return decision;
     }
 

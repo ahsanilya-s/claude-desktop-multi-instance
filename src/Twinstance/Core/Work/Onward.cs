@@ -21,16 +21,23 @@ internal enum Go
 /// </summary>
 internal static class Onward
 {
-    private const string Verb = @"(?:continue|go on|carry on|resume|proceed|keep (?:going|working|on|at it)|weiter(?:machen)?|jari rakh(?:o|ein|en|na)|aage (?:barho|badho|chalo|karo))";
+    private const string Verb =
+        @"(?:continue|go on|carry on|resume|proceed|keep (?:going|working|on|at it)|weiter(?:machen)?|"
+            + @"jari rakh(?:o|ein|en|na)|aage (?:barho|badho|chalo|karo))";
 
     /// <summary>
     /// What stands directly before the verb if it is said to Claude. "My resume", "the Continue button" and
     /// "do not continue" are something else.
     /// </summary>
-    private const string Before = @"(?:please|pls|plz|kindly|and|then|so|now|just|ok|okay|yes|yeah|sure|good|great|fine|perfect|you (?:can|may|should|could)|(?:can|could|will|would) you|let'?s|let us|(?:want|need|like) you to|go ahead and|mach|bitte)";
+    private const string Before =
+        @"(?:please|pls|plz|kindly|and|then|so|now|just|ok|okay|yes|yeah|sure|good|great|fine|perfect|"
+            + @"you (?:can|may|should|could)|(?:can|could|will|would) you|let'?s|let us|(?:want|need|like) you to|"
+            + @"go ahead and|mach|bitte)";
 
     /// <summary>How Claude offers something.</summary>
-    private const string Offered = @"(?:(?:shall|should|may|can|could) i|(?:want|like|wish) me to|i (?:can|could|will|would|should)|i'll|i'd|let me|if you|say|ready to)";
+    private const string Offered =
+        @"(?:(?:shall|should|may|can|could) i|(?:want|like|wish) me to|i (?:can|could|will|would|should)|i'll|"
+            + @"i'd|let me|if you|say|ready to)";
 
     private static bool Fits(string text, string form) =>
         Regex.IsMatch(text, form, RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
@@ -68,7 +75,11 @@ internal static class Onward
         // Nothing but such words, and one that says to do it.
         if (Fits(
             text,
-            @"^\W*(?:(?:please|pls|plz|ok|okay|k|yes|yeah|yep|yup|sure|fine|good|great|perfect|nice|right|correct|now|and|then|so|just|again|you|can|could|may|i|am|back|it|that|this|the|rest|work|working|task|same|with|from|where|left|off|stopped|were|was|your|limit|is|has|been|reset|over|go|ahead|retry|try|do|finish|complete|all|both|for|me|bitte|mach|ja|haan|han|ji|theek|thik|hai|kar|karo|karein|karen|karte|raho|rakho|jari|thanks|thank|thx|claude)\b\W*){1,16}$"))
+            @"^\W*(?:(?:please|pls|plz|ok|okay|k|yes|yeah|yep|yup|sure|fine|good|great|perfect|nice|right|"
+                + @"correct|now|and|then|so|just|again|you|can|could|may|i|am|back|it|that|this|the|rest|work|"
+                + @"working|task|same|with|from|where|left|off|stopped|were|was|your|limit|is|has|been|reset|over|"
+                + @"go|ahead|retry|try|do|finish|complete|all|both|for|me|bitte|mach|ja|haan|han|ji|theek|thik|hai|"
+                + @"kar|karo|karein|karen|karte|raho|rakho|jari|thanks|thank|thx|claude)\b\W*){1,16}$"))
         {
             if (Fits(text, @"\b(?:again|retry|finish|complete|limit|jari|raho|back|left off|the rest)\b"))
                 return (Go.On, "");
@@ -89,7 +100,8 @@ internal static class Onward
         text.Length <= 400
         && Fits(
             text,
-            @"^\W*(?:yes|yeah|yep|yup|sure|go ahead|haan)\b(?:\W+(?:and|but|also|then|please|with|only|just)\b|\s*[,.!;:-])");
+            @"^\W*(?:yes|yeah|yep|yup|sure|go ahead|haan)"
+                + @"\b(?:\W+(?:and|but|also|then|please|with|only|just)\b|\s*[,.!;:-])");
 
     /// <summary>
     /// Whether Claude's last words offer to go on with the work: the name they give it, or an empty text.
@@ -106,7 +118,8 @@ internal static class Onward
         {
             var m = Regex.Match(
                 part,
-                $@"\b{Offered}\b[^.!?\n]*?\b(?:{Verb}|finish|complete|do the rest|start with|begin with)\b(?<rest>[^.!?\n]*)",
+                $@"\b{Offered}\b[^.!?\n]*?\b(?:{Verb}|finish|complete|do the rest|start with|begin with)"
+                    + @"\b(?<rest>[^.!?\n]*)",
                 RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
             if (m.Success) return Name(m.Groups["rest"].Value);
 
@@ -144,7 +157,9 @@ internal static class Onward
         if (rest.Length == 0
             || Fits(
                 rest,
-                @"^(?:[,;:(\u2013-]|(?:and|but|then|please|pls|now|again|here|there|thanks?|until|till|if|when|while|as|so|because|since|after|before|unless|later|today|tomorrow|only|also|ahead|where|without)\b)"))
+                @"^(?:[,;:(\u2013-]|(?:and|but|then|please|pls|now|again|here|there|thanks?|until|till|if|"
+                    + @"when|while|as|so|because|since|after|before|unless|later|today|tomorrow|only|also|ahead|"
+                    + @"where|without)\b)"))
         {
             return "";
         }
@@ -157,8 +172,17 @@ internal static class Onward
 
     /// <summary>Words that say nothing about which work is meant.</summary>
     private static readonly HashSet<string> Empty = new(
-        ("a an the this that these those it its my your our his her their of with on to at in for from by and or all both each every rest remaining remainder work works working task tasks job jobs plan plans planned step steps part parts phase phases point points item items thing things stuff same next last latest "
-            + "previous above other others one ones any more anymore some project implementation implementing development developing coding building writing testing fixing doing change changes what where you we i were was are is be been left off stopped started did had have has before earlier again now please first second third everything anything further forward ahead here there list todo todos process session conversation chat request requests following current open unfinished good great nice today tonight tomorrow soon later monday tuesday wednesday thursday friday saturday sunday").Split(' '));
+        ("a an the this that these those it its my your our his her their of with on to at in for from by and "
+            + "or all both each every rest remaining remainder work works working task tasks job jobs plan plans "
+            + "planned step steps part parts phase phases point points item items thing things stuff same next "
+            + "last latest "
+            + "previous above other others one ones any more anymore some project implementation implementing "
+            + "development developing coding building writing testing fixing doing change changes what where "
+            + "you we i were was are is be been left off stopped started did had have has before earlier again "
+            + "now please first second third everything anything further forward ahead here there list todo "
+            + "todos process session conversation chat request requests following current open unfinished good "
+            + "great nice today tonight tomorrow soon later monday tuesday wednesday thursday friday saturday "
+            + "sunday").Split(' '));
 
     private static IEnumerable<string> All(string text) =>
         Regex.Matches(text.Length > 4000 ? text.Substring(0, 4000) : text, @"[\p{L}\p{N}]+")
@@ -222,13 +246,19 @@ internal static class Onward
     /// </summary>
     public static bool CallsOff(string text, string request)
     {
-        const string Off = @"\b(?:leave|forget|skip|drop|cancel|abandon) (?:about )?the\b|\b(?:not|no longer|n't) (?:be )?(?:needed|necessary|wanted|required)\b|\bno (?:longer )?need\b|\b(?:don't|do not|dont) (?:need|want|bother)\b|\bmyself\b|\bby hand\b";
+        const string Off = @"\b(?:leave|forget|skip|drop|cancel|abandon) (?:about )?the\b|"
+            + @"\b(?:not|no longer|n't) (?:be )?(?:needed|necessary|wanted|required)\b|\bno (?:longer )?need\b|"
+            + @"\b(?:don't|do not|dont) (?:need|want|bother)\b|\bmyself\b|\bby hand\b";
         var words = new HashSet<string>(Telling(request));
         foreach (var said in Regex.Split(text.Length > 3000 ? text.Substring(0, 3000) : text, @"(?<=[.!?;])\s+|\n+"))
         {
             if (Fits(
                 said,
-                @"\b(?:leave|forget|skip|drop|cancel|abandon) (?:it|that|this|them)\b(?! (?:to|for|out|in|on|at|open|running|blank|empty)\b)|\bnever ?mind\b|\binstead\s*[.!]?\s*$|\bi(?:'ll|'ve| will| can| did| have)? (?:do|did|done|make|made|handle|handled|finish|finished) (?:it|that|this|them)\b[^.!?]{0,40}\b(?:myself|by hand|already)\b"))
+                @"\b(?:leave|forget|skip|drop|cancel|abandon) (?:it|that|this|them)"
+                    + @"\b(?! (?:to|for|out|in|on|at|open|running|blank|empty)\b)|\bnever ?mind\b|"
+                    + @"\binstead\s*[.!]?\s*$|\bi(?:'ll|'ve| will| can| did| have)?"
+                    + @" (?:do|did|done|make|made|handle|handled|finish|finished) (?:it|that|this|them)"
+                    + @"\b[^.!?]{0,40}\b(?:myself|by hand|already)\b"))
             {
                 return true;
             }

@@ -287,10 +287,9 @@ internal static class RandomSharing
                 }
                 else if (op < 80)
                 {
-                    say = One(
-                        "continue",
-                        $"continue from {Nr(other)}",
-                        "go on with the newest"); // the newest of the others here: the model only looks at what is asked for and given
+                    // "The newest" is the newest of the others here: the model only looks at what is asked
+                    // for and given.
+                    say = One("continue", $"continue from {Nr(other)}", "go on with the newest");
                     then = () =>
                     {
                         if (asked == 0) return;
@@ -329,7 +328,9 @@ internal static class RandomSharing
                     why = "exception " + x.GetType().Name;
                 }
                 then?.Invoke();
-                log.Add($"[{Nr(who)} in {Path.GetFileName(me.Root)} {me.Code}] {say}{(asked > 0 ? $" -> {(yes ? "yes" : "no")} {shown!.Reach}{(both ? " both" : "")}" : "")}");
+                log.Add(
+                    $"[{Nr(who)} in {Path.GetFileName(me.Root)} {me.Code}] {say}"
+                        + (asked > 0 ? $" -> {(yes ? "yes" : "no")} {shown!.Reach}{(both ? " both" : "")}" : ""));
                 if (why.Length == 0)
                 {
                     foreach (var reader in keys)
@@ -337,7 +338,11 @@ internal static class RandomSharing
                         foreach (var c in all)
                         {
                             if (pc.Desk.Sharing.May(reader, c) != May(reader, c))
-                                why = $"{Nr(reader)} {(May(reader, c) ? "should be able to" : "must not")} read {c.Code} of {Nr(c.Owner)} in {Path.GetFileName(c.Root)}";
+                            {
+                                why = $"{Nr(reader)} "
+                                    + (May(reader, c) ? "should be able to" : "must not")
+                                    + $" read {c.Code} of {Nr(c.Owner)} in {Path.GetFileName(c.Root)}";
+                            }
                         }
                     }
                 }
@@ -362,13 +367,21 @@ internal static class RandomSharing
                     var key = Regex.Replace(why, @"mk\d+q|nt\d+q|\b[0-9a-f]{5,}\b|\d+|: .*", "#");
                     kinds[key] = kinds.TryGetValue(key, out var v) ? v + 1 : 1;
                     if (kinds[key] <= 3)
-                        Console.WriteLine($"#{seed}/{n}\n   {string.Join("\n   ", log.Skip(Math.Max(0, log.Count - 7)))}\n     -> {why}\n     {text.Substring(0, Math.Min(400, text.Length)).Replace("\n", "\n     ")}");
+                    {
+                        Console.WriteLine(
+                            $"#{seed}/{n}\n   "
+                                + string.Join("\n   ", log.Skip(Math.Max(0, log.Count - 7)))
+                                + $"\n     -> {why}\n     "
+                                + text.Substring(0, Math.Min(400, text.Length)).Replace("\n", "\n     "));
+                    }
                     break;
                 }
             }
             try { Directory.Delete(Runner.Root, true); } catch (IOException) { }
         }
-        Console.WriteLine($"seed {seed}: {rounds} rounds, {bad} to look at: {string.Join("; ", kinds.Select(k => k.Value + "x " + k.Key))}");
+        Console.WriteLine(
+            $"seed {seed}: {rounds} rounds, {bad} to look at: "
+                + string.Join("; ", kinds.Select(k => k.Value + "x " + k.Key)));
         Runner.Root = top;
         return bad;
     }

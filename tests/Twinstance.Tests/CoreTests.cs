@@ -129,7 +129,12 @@ public static class CoreTests
     {
         Check.Write(
             Env.SettingsFile,
-            "{\"instances\":[{\"id\":\"..\\\\evil\",\"number\":2,\"dataDir\":\"C:\\\\x\"},{\"id\":\"A\",\"number\":-1,\"dataDir\":\"C:\\\\x\"},{\"id\":\"B\",\"number\":3},{\"id\":\"C\",\"number\":4,\"dataDir\":\"C:\\\\c\",\"color\":\"red\"},7]}");
+            "{\"instances\":["
+                + "{\"id\":\"..\\\\evil\",\"number\":2,\"dataDir\":\"C:\\\\x\"},"
+                + "{\"id\":\"A\",\"number\":-1,\"dataDir\":\"C:\\\\x\"},"
+                + "{\"id\":\"B\",\"number\":3},"
+                + "{\"id\":\"C\",\"number\":4,\"dataDir\":\"C:\\\\c\",\"color\":\"red\"},"
+                + "7]}");
         var s = Loaded();
         Check.Equal(2, s.Instances.Count);
         Check.Equal(InstanceStore.DefaultColor(4), s.Find("C")!.Color);
