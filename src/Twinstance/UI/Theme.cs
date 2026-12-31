@@ -32,6 +32,7 @@ internal static class Theme
         ("MeterTrack", "#DBE6FE", "#24365F"),
         ("Warning", "#FBB315", "#FBB315"),
         ("WarningTrack", "#FDEFCB", "#4A3A10"),
+        ("WarningSign", "#B45309", "#FBB315"),
         ("Critical", "#DC3C3D", "#DC3C3D"),
         ("CriticalTrack", "#F9DADA", "#542526"),
         ("Select", "#1D4ED8", "#2F63E0"),
@@ -50,7 +51,7 @@ internal static class Theme
                 app.Resources[key] = SystemColors.WindowBrush;
             foreach (var key in new[]
             {
-                "Text", "Muted", "Line", "Edge", "Warning", "Critical", "Good", "Meter", "Weekly"
+                "Text", "Muted", "Line", "Edge", "Warning", "WarningSign", "Critical", "Good", "Meter", "Weekly"
             })
             {
                 app.Resources[key] = SystemColors.WindowTextBrush;

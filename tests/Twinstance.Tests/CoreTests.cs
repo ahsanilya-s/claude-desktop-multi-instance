@@ -81,6 +81,10 @@ public static class CoreTests
         var again = Loaded();
         Check.True(again.Find("Claude2")?.Label == "Work", "previous version is used");
         Check.True(File.Exists(Env.SettingsFile + ".damaged"), "damaged file is kept");
+        Check.True(Loaded().Find("Claude2")?.Label == "Work", "also when nothing was saved in between");
+        again.Save();
+        File.WriteAllText(Env.SettingsFile, "{ broken again");
+        Check.True(Loaded().Find("Claude2")?.Label == "Work", "the next save leaves the last good version alone");
     }
 
     public static void Settings_that_another_program_holds_are_never_taken_for_none()

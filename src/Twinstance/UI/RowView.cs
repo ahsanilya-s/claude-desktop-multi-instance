@@ -250,7 +250,7 @@ internal sealed class RowView : Border
             mood switch
             {
                 Wording.Mood.Good => "Good",
-                Wording.Mood.Warning => "Warning",
+                Wording.Mood.Warning => "WarningSign",
                 Wording.Mood.Critical => "Critical",
                 _ => "Edge"
             });

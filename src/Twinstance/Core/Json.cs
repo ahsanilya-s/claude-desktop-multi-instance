@@ -60,14 +60,16 @@ internal static class Json
     }
 
     /// <summary>
-    /// Keeps a copy of one of these files that cannot be understood, before the next change writes over it.
+    /// Puts one of these files aside that cannot be understood. If it stayed where it is, the next save would make it the
+    /// .bak, in the place of the last good version.
     /// </summary>
     internal static void KeepDamaged(string path)
     {
-        Log.Write($"{Path.GetFileName(path)} is damaged; a copy is kept");
+        Log.Write($"{Path.GetFileName(path)} is damaged; it is kept as .damaged");
         try
         {
             File.Copy(path, path + ".damaged", true);
+            File.Delete(path);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
     }
@@ -195,7 +197,15 @@ internal static class Json
     {
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         var temp = path + ".new";
-        File.WriteAllText(temp, Write(value), new UTF8Encoding(false));
+        using (var stream = new FileStream(temp, FileMode.Create, FileAccess.Write, FileShare.None))
+        {
+            var bytes = new UTF8Encoding(false).GetBytes(Write(value));
+            stream.Write(bytes, 0, bytes.Length);
+
+            // The text has to be on the disk before the old file goes: Windows can write the new name first, and a power
+            // cut in between would leave a file of the right length without its text.
+            stream.Flush(true);
+        }
         if (File.Exists(path))
             File.Replace(temp, path, path + ".bak", true);
         else

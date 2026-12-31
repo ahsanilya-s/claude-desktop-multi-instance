@@ -119,6 +119,7 @@ public static class ScreenTests
                 Check.True(Name(b).Length > 0, $"{name}: every button has a name for screen readers");
             foreach (var t in All<TextBlock>(root).Where(t => t.IsVisible && t.TextWrapping == TextWrapping.Wrap))
                 Check.True(t.ActualHeight > 0 || t.Text.Length == 0, $"{name}: text is laid out");
+            foreach (var fault in Texts.Faults(w, root)) Check.True(false, $"{name}: {fault}");
             if (Runner.Shots == null) return;
             var bitmap = new RenderTargetBitmap(
                 (int)Math.Ceiling(root.ActualWidth * 1.5),
