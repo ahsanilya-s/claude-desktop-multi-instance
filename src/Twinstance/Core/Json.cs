@@ -9,13 +9,24 @@ using System.Web.Script.Serialization;
 
 namespace Twinstance.Core;
 
-/// <summary>Small, forgiving JSON helpers. Files written by other programs may be locked, half-written or changed.</summary>
+/// <summary>
+/// Small, forgiving JSON helpers. Files written by other programs may be locked, half-written or changed.
+/// </summary>
 internal static class Json
 {
     internal static Dictionary<string, object?>? ParseObject(string text)
     {
-        try { return new JavaScriptSerializer { MaxJsonLength = int.MaxValue, RecursionLimit = 200 }.DeserializeObject(text) as Dictionary<string, object?>; }
-        catch (Exception e) when (e is ArgumentException or InvalidOperationException or FormatException or OverflowException or IndexOutOfRangeException) { return null; } // FormatException: a broken \u sign
+        try
+        {
+            return new JavaScriptSerializer { MaxJsonLength = int.MaxValue, RecursionLimit = 200 }.DeserializeObject(
+                text) as Dictionary<string, object?>;
+        }
+        catch (Exception e) when (e is ArgumentException or InvalidOperationException or FormatException
+            or OverflowException or IndexOutOfRangeException)
+        {
+            // FormatException: a broken \u sign
+            return null;
+        }
     }
 
     /// <summary>
@@ -25,20 +36,40 @@ internal static class Json
     internal static string? ReadOwn(string path, int tries)
     {
         for (var n = 1; ; n++)
+        {
             try
             {
-                using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete); using var reader = new StreamReader(stream, Encoding.UTF8);
+                using var stream = new FileStream(
+                    path,
+                    FileMode.Open,
+                    FileAccess.Read,
+                    FileShare.ReadWrite | FileShare.Delete);
+                using var reader = new StreamReader(stream, Encoding.UTF8);
                 return reader.ReadToEnd();
             }
-            catch (Exception e) when (e is FileNotFoundException or DirectoryNotFoundException) { return null; }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { if (n >= tries) throw new IOException(e.Message, e); System.Threading.Thread.Sleep(50); }
+            catch (Exception e) when (e is FileNotFoundException or DirectoryNotFoundException)
+            {
+                return null;
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                if (n >= tries) throw new IOException(e.Message, e);
+                System.Threading.Thread.Sleep(50);
+            }
+        }
     }
 
-    /// <summary>Keeps a copy of one of these files that cannot be understood, before the next change writes over it.</summary>
+    /// <summary>
+    /// Keeps a copy of one of these files that cannot be understood, before the next change writes over it.
+    /// </summary>
     internal static void KeepDamaged(string path)
     {
         Log.Write($"{Path.GetFileName(path)} is damaged; a copy is kept");
-        try { File.Copy(path, path + ".damaged", true); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+        try
+        {
+            File.Copy(path, path + ".damaged", true);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
     }
 
     /// <summary>Reads a file another program may have open. Null if it is missing, locked or too large.</summary>
@@ -46,56 +77,116 @@ internal static class Json
     {
         try
         {
-            using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+            using var stream = new FileStream(
+                path,
+                FileMode.Open,
+                FileAccess.Read,
+                FileShare.ReadWrite | FileShare.Delete);
             if (stream.Length > maxBytes) return null;
             using var reader = new StreamReader(stream, Encoding.UTF8);
             return reader.ReadToEnd();
         }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException) { return null; }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException
+            or NotSupportedException)
+        {
+            return null;
+        }
     }
 
     internal static object? Get(this IDictionary<string, object?>? map, string key) =>
         map != null && map.TryGetValue(key, out var value) ? value : null;
-    internal static Dictionary<string, object?>? Map(this IDictionary<string, object?>? map, string key) => map.Get(key) as Dictionary<string, object?>;
-    internal static IEnumerable<Dictionary<string, object?>> Items(this IDictionary<string, object?>? map, string key) =>
-        (map.Get(key) as IEnumerable)?.OfType<Dictionary<string, object?>>() ?? Enumerable.Empty<Dictionary<string, object?>>();
-    internal static string Text(this IDictionary<string, object?>? map, string key, string fallback = "") => map.Get(key) as string ?? fallback;
-    internal static bool Flag(this IDictionary<string, object?>? map, string key, bool fallback) => map.Get(key) is bool b ? b : fallback;
+
+    internal static Dictionary<string, object?>? Map(this IDictionary<string, object?>? map, string key) =>
+        map.Get(key) as Dictionary<string, object?>;
+
+    internal static IEnumerable<Dictionary<string, object?>> Items(
+        this IDictionary<string, object?>? map,
+        string key) =>
+        (map.Get(key) as IEnumerable)?.OfType<Dictionary<string, object?>>()
+        ?? Enumerable.Empty<Dictionary<string, object?>>();
+
+    internal static string Text(this IDictionary<string, object?>? map, string key, string fallback = "") =>
+        map.Get(key) as string ?? fallback;
+
+    internal static bool Flag(this IDictionary<string, object?>? map, string key, bool fallback) =>
+        map.Get(key) is bool b ? b : fallback;
+
     internal static double? Number(this IDictionary<string, object?>? map, string key) => map.Get(key) switch
     {
-        int i => i, long l => l, decimal d => (double)d, double x when !double.IsNaN(x) && !double.IsInfinity(x) => x, _ => null,
+        int i => i,
+        long l => l,
+        decimal d => (double)d,
+        double x when !double.IsNaN(x) && !double.IsInfinity(x) => x,
+        _ => null,
     };
 
     private static readonly DateTime Epoch = new(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+
     internal static DateTime? FromUnix(double? value, bool milliseconds)
     {
         // 2001 to 2100, so a value in the wrong unit is rejected instead of shown.
         var seconds = milliseconds ? value / 1000 : value;
         return seconds is > 978307200 and < 4102444800 ? Epoch.AddSeconds(seconds.Value) : null;
     }
+
     internal static double ToUnix(DateTime utc) => Math.Floor((utc - Epoch).TotalSeconds);
 
-    internal static string Write(object? value) { var s = new StringBuilder(); Write(s, value, 0); return s.Append('\n').ToString(); }
+    internal static string Write(object? value)
+    {
+        var s = new StringBuilder();
+        Write(s, value, 0);
+        return s.Append('\n').ToString();
+    }
 
     private static void Write(StringBuilder s, object? value, int depth)
     {
         string pad = new(' ', (depth + 1) * 2), end = new(' ', depth * 2);
         switch (value)
         {
-            case null: s.Append("null"); break;
-            case string text: s.Append(new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.Serialize(text)); break;
-            case bool b: s.Append(b ? "true" : "false"); break;
+            case null:
+                s.Append("null");
+                break;
+            case string text:
+                s.Append(new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.Serialize(text));
+                break;
+            case bool b:
+                s.Append(b ? "true" : "false");
+                break;
             case IDictionary<string, object?> map:
-                if (map.Count == 0) { s.Append("{}"); break; }
-                s.Append("{\n"); var n = 0;
-                foreach (var pair in map) { s.Append(n++ > 0 ? ",\n" : "").Append(pad); Write(s, pair.Key, 0); s.Append(": "); Write(s, pair.Value, depth + 1); }
-                s.Append('\n').Append(end).Append('}'); break;
+                if (map.Count == 0)
+                {
+                    s.Append("{}");
+                    break;
+                }
+                s.Append("{\n");
+                var n = 0;
+                foreach (var pair in map)
+                {
+                    s.Append(n++ > 0 ? ",\n" : "").Append(pad);
+                    Write(s, pair.Key, 0);
+                    s.Append(": ");
+                    Write(s, pair.Value, depth + 1);
+                }
+                s.Append('\n').Append(end).Append('}');
+                break;
             case IEnumerable list:
                 var items = list.Cast<object?>().ToList();
-                if (items.Count == 0) { s.Append("[]"); break; }
-                s.Append("[\n"); for (var i = 0; i < items.Count; i++) { s.Append(i > 0 ? ",\n" : "").Append(pad); Write(s, items[i], depth + 1); }
-                s.Append('\n').Append(end).Append(']'); break;
-            default: s.Append(Convert.ToString(value, CultureInfo.InvariantCulture)); break;
+                if (items.Count == 0)
+                {
+                    s.Append("[]");
+                    break;
+                }
+                s.Append("[\n");
+                for (var i = 0; i < items.Count; i++)
+                {
+                    s.Append(i > 0 ? ",\n" : "").Append(pad);
+                    Write(s, items[i], depth + 1);
+                }
+                s.Append('\n').Append(end).Append(']');
+                break;
+            default:
+                s.Append(Convert.ToString(value, CultureInfo.InvariantCulture));
+                break;
         }
     }
 
@@ -105,6 +196,9 @@ internal static class Json
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         var temp = path + ".new";
         File.WriteAllText(temp, Write(value), new UTF8Encoding(false));
-        if (File.Exists(path)) File.Replace(temp, path, path + ".bak", true); else File.Move(temp, path);
+        if (File.Exists(path))
+            File.Replace(temp, path, path + ".bak", true);
+        else
+            File.Move(temp, path);
     }
 }
