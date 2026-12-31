@@ -94,12 +94,13 @@
 window.ShowActivated = false;   // the window in front stays in front
 window.ShowInTaskbar = false;
 window.Left = window.Top = -9000;
+window.Loaded += (_, _) =&gt; window.Left = window.Top = -9000;  // some windows move when they are loaded
 window.Show();
 window.Dispatcher.Invoke(() =&gt; { }, DispatcherPriority.ApplicationIdle);  // until everything is laid out</code></pre>
 <p>It is the real window with real sizes. Everything can be asked now:</p>
 <ul>
-<li><b>Is a text cut off?</b> <code>LayoutInformation.GetLayoutClip</code> says whether the parent gave it too little room. For texts that end in &quot;…&quot; measure the same text again without a limit.</li>
-<li><b>Can it be read?</b> Compare the text colour with the next solid background behind it. WCAG asks for 4.5 to 1. Ask only what really paints there, <code>Border</code> and <code>Panel</code>: a check box has a white background too, but only in its box.</li>
+<li><b>Is a text cut off?</b> <code>LayoutInformation.GetLayoutClip</code> says whether the parent gave it too little room. For texts that end in &quot;…&quot; measure the same text again without a limit. In a row that is wider than the window every text has its room, and the last one is still not seen: compare its place with the part of the row that is shown.</li>
+<li><b>Can it be read?</b> Compare the text colour with the next solid background behind it. WCAG asks for 4.5 to 1. Count what lets light through, such as <code>Opacity</code>. Ask only what really paints there, the text itself, <code>Border</code> and <code>Panel</code>: a check box has a white background too, but only in its box.</li>
 <li><b>Can a screen reader name it?</b> Every visible button needs a text or an <code>AutomationProperties.Name</code>.</li>
 <li><b>Does the work area get the room?</b> &quot;The list starts within the first 75 units&quot; and &quot;a row is lower than 66 units&quot; are tests here. A design rule that is not a test gets lost with the next changes.</li>
 <li><b>What does a click do?</b> Raise the button's <code>ClickEvent</code>. No mouse is needed.</li>
@@ -114,12 +115,12 @@ window.Dispatcher.Invoke(() =&gt; { }, DispatcherPriority.ApplicationIdle);  // 
 <li>The test needs an STA thread: put <code>[STAThread]</code> on <code>Main</code>. A small runner of your own is easier than teaching this to a test framework.</li>
 <li>Make the data up, and make it hard: a long name, an empty list, four rows, four hundred rows, a language with long words.</li>
 <li>Do not depend on the PC. The first run on GitHub failed because Claude Desktop was not installed there. Now the test brings a stand-in.</li>
-<li>A window that moves itself when it is loaded comes back onto the screen. Set the place again in <code>Loaded</code>.</li>
 </ul>
 <h2 id="limits">Limits</h2>
 <ul>
 <li>It does not replace a person with a keyboard, a real screen reader or a second monitor.</li>
 <li>Comparing pictures dot by dot is another matter: fonts differ between Windows versions. Here people look at them.</li>
+<li>The check for contrast knows plain colours. A text on a picture or a gradient needs eyes.</li>
 </ul>
 <h2 id="take-along">Take along</h2>
 <p>Do not test the clicks, test what is on the screen after them. That part needs no mouse.</p>

@@ -73,7 +73,7 @@
 <dt>What it solves</dt><dd>&quot;Can we clean up the layout without risk?&quot;, also for changes by a tool or an AI assistant</dd>
 <dt>Works with</dt><dd>Languages with repeatable builds, such as C# and Go</dd>
 <dt>Code</dt><dd><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/samples/Test-SameProgram.ps1">Test-SameProgram.ps1</a></dd>
-<dt>Tested</dt><dd>Here: 56 files, 3,175 lines became 17,509, and both programs stayed the same to the last byte</dd>
+<dt>Tested</dt><dd>Here: 55 files, 10,305 lines became 24,620, and both programs stayed the same to the last byte</dd>
 </dl>
 <nav aria-label="On this page">
 <ul>
@@ -88,7 +88,7 @@
 </aside>
 <div class="text">
 <h2 id="the-problem">The problem</h2>
-<p>Code that was written fast had several steps on one line. It worked, all tests passed, and it was hard to read. Changing the layout of everything makes one commit that nobody can check by eye. Researchers looked at seven long-lived open-source systems: up to <a href="https://2011.icse-conferences.org/content/non-essential-changes-version-histories.html">15.5% of a system's method updates</a> were only such non-essential differences, mixed with the real ones.</p>
+<p>Code that was written fast had several steps on one line. It worked, all tests passed, and it was hard to read. Changing the layout of everything makes one commit that nobody can check by eye. Even without layout much of what a reviewer reads is not a real change: in seven long-lived Java systems up to <a href="https://www.cs.mcgill.ca/~martin/papers/icse2011.pdf">15.5% of a system's method updates</a> only followed a rename or something similar.</p>
 <h2 id="what-works">What works</h2>
 <p><b>1. A commit of its own.</b> Nothing else goes in: no better name, no small repair. Only then can the proof be simple.</p>
 <p><b>2. Build both sides so that they can be the same.</b> A build must not say when, where or from which commit it was made:</p>
@@ -98,7 +98,8 @@
     -p:DebugType=none `
     -p:IncludeSourceRevisionInInformationalVersion=false</code></pre>
 <p><b>3. Compare the files.</b> The script does all of this for two commits:</p>
-<pre><code>powershell -File samples\Test-SameProgram.ps1 -Project src\Twinstance\Twinstance.csproj -Before 7164aab -After c808807</code></pre>
+<pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File samples\Test-SameProgram.ps1 `
+    -Project src\Twinstance\Twinstance.csproj -Before 7164aab -After c808807</code></pre>
 <pre><code>The same: 2 files, byte for byte</code></pre>
 <p><b>4. Try it with a commit that does change something.</b> It has to say &quot;different&quot;, or it proves nothing.</p>
 <p><b>5. Keep it that way.</b> An <code>.editorconfig</code> holds the rules, and CI runs <code>dotnet format whitespace --verify-no-changes</code>. The commit's number goes into <code>.git-blame-ignore-revs</code>, so that &quot;who wrote this line?&quot; still finds the real author.</p>

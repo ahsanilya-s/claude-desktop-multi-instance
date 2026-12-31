@@ -11,7 +11,7 @@ written? Build a bench that breaks the file on purpose, at every point, and says
 | Size | 1 or 2 people, 3 to 4 months (a guess) |
 | You need | C#, C++, Rust or Python, Windows |
 | Field | Software quality, file systems |
-| Sources read | 1 study, 3 reports |
+| Sources read | 1 study, 3 reports, 1 existing tool |
 | Updated | 31 December 2026 |
 
 ## The problem
@@ -21,17 +21,24 @@ is short, but with enough users somebody meets it.
 
 ## Is it real?
 
-- [calibre](https://bugs.launchpad.net/calibre/+bug/1964123) lost its settings when the power went (2022, repaired the next day).
-- [Notepad++](https://community.notepad-plus-plus.org/topic/25011) lost settings and shortcuts in the same way (2023).
-- A [home server](https://mustafa.net/2026/12/01/unexpected-end-of-json-input-empty-file-power-cut/) found an empty file and restarted 43,522
-  times (2026).
+- A user of [calibre](https://bugs.launchpad.net/calibre/+bug/1964123) lost the settings when the power went (2022). Saving was changed the next
+  day, and ten days later it happened again. The page names no proven
+  cause.
+- A user of [Notepad++](https://community.notepad-plus-plus.org/topic/25011) lost settings and shortcuts after a power cut. Others could only guess
+  why.
+- A [home server](https://mustafa.net/2026/12/01/unexpected-end-of-json-input-empty-file-power-cut/) had an empty data file after a power cut, and a
+  program restarted 43,522 times (2026).
 - Researchers tested [11 well-known programs](https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai) on Linux in
   2014 and found 60 such faults.
 
 ## What exists
 
-The researchers' tools, ALICE and BOB, are for Linux and for people who know file systems. No tool was found for Windows desktop programs that a
-maintainer can run in an hour.
+- The researchers' tools, ALICE and BOB, are for Linux and for people who know file systems.
+- [unsynced](https://github.com/hy3560/unsynced) (September 2026, Apache-2.0), also for Linux, works out every state that a power cut can leave, runs
+  your check on each and names the step that is missing. Read how it does that before you begin.
+
+**Missing:** the same for Windows desktop programs, so that a maintainer can run it in an hour. Two of the reports above end with a guess;
+your bench could end them with an answer.
 
 ## First version
 

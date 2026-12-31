@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A checker for Urdu and other right-to-left text in user interfaces</title>
-<meta name="description" content="Urdu in its usual script, Nastaliq, hangs below the line and needs more height than Latin letters. In many programs it is cut off, or shown in a script that readers find hard. Build a checker that opens a page or a window with real Urdu text and reports what breaks.">
+<meta name="description" content="Urdu in its usual script, Nastaliq, hangs below the line and needs more height than Latin letters. A field that was made for Latin text can be too small for it. Build a checker that puts real Urdu text into a page, looks at the drawn letters and reports what is cut off.">
 <link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/nastaliq-check.html">
 <link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/nastaliq-check.md">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Twinstance">
 <meta property="og:title" content="A checker for Urdu and other right-to-left text in user interfaces">
-<meta property="og:description" content="Urdu in its usual script, Nastaliq, hangs below the line and needs more height than Latin letters. In many programs it is cut off, or shown in a script that readers find hard. Build a checker that opens a page or a window with real Urdu text and reports what breaks.">
+<meta property="og:description" content="Urdu in its usual script, Nastaliq, hangs below the line and needs more height than Latin letters. A field that was made for Latin text can be too small for it. Build a checker that puts real Urdu text into a page, looks at the drawn letters and reports what is cut off.">
 <meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/nastaliq-check.html">
 <meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-ideas.png">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
       "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/nastaliq-check.html",
       "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/nastaliq-check.html",
       "headline": "A checker for Urdu and other right-to-left text in user interfaces",
-      "description": "Urdu in its usual script, Nastaliq, hangs below the line and needs more height than Latin letters. In many programs it is cut off, or shown in a script that readers find hard. Build a checker that opens a page or a window with real Urdu text and reports what breaks.",
+      "description": "Urdu in its usual script, Nastaliq, hangs below the line and needs more height than Latin letters. A field that was made for Latin text can be too small for it. Build a checker that puts real Urdu text into a page, looks at the drawn letters and reports what is cut off.",
       "inLanguage": "en",
       "dateModified": "2026-12-31",
       "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
@@ -66,7 +66,7 @@
 <div class="head">
 <p class="crumb"><a href="./">Project ideas</a></p>
 <h1>A checker for Urdu and other right-to-left text in user interfaces</h1>
-<p>Urdu in its usual script, Nastaliq, hangs below the line and needs more height than Latin letters. In many programs it is cut off, or shown in a script that readers find hard. Build a checker that opens a page or a window with real Urdu text and reports what breaks.</p>
+<p>Urdu in its usual script, Nastaliq, hangs below the line and needs more height than Latin letters. A field that was made for Latin text can be too small for it. Build a checker that puts real Urdu text into a page, looks at the drawn letters and reports what is cut off.</p>
 </div>
 <aside class="facts">
 <dl>
@@ -76,7 +76,7 @@
 <dt>Size</dt><dd>1 or 2 people, 3 months (a guess)</dd>
 <dt>You need</dt><dd>JavaScript or C#, and somebody who reads Urdu</dd>
 <dt>Field</dt><dd>Languages, user interfaces, accessibility</dd>
-<dt>Sources read</dt><dd>1 W3C document, 2 reports</dd>
+<dt>Sources read</dt><dd>1 W3C document, 2 reports, 3 existing tools</dd>
 </dl>
 <nav aria-label="On this page">
 <ul>
@@ -97,16 +97,21 @@
 <h2 id="is-it-real">Is it real?</h2>
 <ul>
 <li>The W3C lists what is <a href="https://www.w3.org/TR/alreq-gap/">missing for the Arabic script on the web</a> (September 2026). One gap has a high priority for Urdu and Kashmiri: a page cannot ask for &quot;any Nastaliq font&quot;, and no browser supports the new way to do it.</li>
-<li>Anki, a program for learning, <a href="https://forums.ankiweb.net/t/height-of-input-fields-when-creating-cards-is-too-small-for-nastaliq-fonts/32581">cut off Nastaliq text</a> in its input fields (2023).</li>
-<li><a href="https://dev.to/abdobostawe97/dirrtl-is-not-enough-five-bugs-in-arabic-uis-2oj">Five such faults</a> in Arabic pages, all found by eye (December 2026).</li>
+<li>In Anki, a program for learning, the input fields were <a href="https://forums.ankiweb.net/t/height-of-input-fields-when-creating-cards-is-too-small-for-nastaliq-fonts/32581">too small for a Nastaliq font</a> and got a scroll bar (2023).</li>
+<li><a href="https://dev.to/abdobostawe97/dirrtl-is-not-enough-five-bugs-in-arabic-uis-2oj">Five faults of Arabic pages</a>, shown on a page of examples (December 2026): gaps on the wrong side, letters pulled apart, numbers in the wrong order, a full stop at the wrong end, arrows that point the wrong way.</li>
 </ul>
+<p>Not checked: how often letters are cut off in finished pages. Look at ten pages with an Urdu version before you build anything.</p>
 <h2 id="what-exists">What exists</h2>
-<p>Guides, lists of rules and checkers for single points of style sheets. No tool was found that puts real text into a finished page and measures what is cut off.</p>
+<ul>
+<li><a href="https://github.com/ijeffreyboyi-dot/rtl-audit">rtl-audit</a> and <a href="https://github.com/essaadarbeh/rtl-ready">rtl-ready</a> (both December 2026, MIT) open a page in a browser and report faults of direction, numbers and fields. rtl-ready also warns about lines lower than 1.2.</li>
+<li><a href="https://github.com/techaurah/nakshgate">NakshGate</a> (31 December 2026, MIT) checks a list of texts and asks for a line height of 1.8 for Nastaliq. It does not look at the page.</li>
+</ul>
+<p><b>Missing:</b> a look at the drawn letters, and a measured answer to how much height each font needs.</p>
 <h2 id="first-version">First version</h2>
 <ol>
 <li>Take a page that is open in the browser. Replace its texts with Urdu ones of the same meaning or length.</li>
 <li>Measure: is a letter cut off at the top or bottom? Does a text run out of its box? Has the box grown over the next one?</li>
-<li>Turn the direction round, and look at what did not turn: icons, tables, fields for numbers and e-mail.</li>
+<li>Leave direction, numbers and icons to the tools above, and run one of them with yours.</li>
 <li>A report with pictures: here, this element, this much.</li>
 <li>A set of hard texts: long words, Urdu with English names, prices, dates, a phone number.</li>
 </ol>

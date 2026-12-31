@@ -112,7 +112,7 @@ HKCU\Software\RegisteredApplications                      MyTool = Software\MyTo
 </ol>
 <p><b>4. Hand it over once.</b> The folder goes first and the link last. Electron does not start if anything stands after a link (measured): it guards against <a href="https://www.electronjs.org/blog/protocol-handler-fix">links that bring their own switches</a>.</p>
 <h2 id="a-link-comes-from-anywhere">A link comes from anywhere</h2>
-<p>Every web page can open a link of your type, so it is input from a stranger that ends on a command line. Allow only the characters a link needs, and refuse quotes, spaces, backslashes and control characters:</p>
+<p>Every web page can open a link of your type, so it is input from a stranger that ends on a command line. Allow only the characters a link needs, and refuse double quotes, spaces, backslashes and control characters:</p>
 <pre><code>Regex.IsMatch(link, @&quot;\Aapp:(//)?[A-Za-z0-9][A-Za-z0-9\-._~:/?#\[\]@!$&amp;'()*+,;=%]*\z&quot;)</code></pre>
 <p>Note <code>\A</code> and <code>\z</code>: with <code>^</code> and <code>$</code> a line break at the end gets through.</p>
 <p>A sign-in link can hold a code that opens the account. Do not write it to a log, do not keep it, and do not try twice.</p>
@@ -121,7 +121,7 @@ HKCU\Software\RegisteredApplications                      MyTool = Software\MyTo
 <h2 id="limits">Limits</h2>
 <ul>
 <li>The choice in Windows Settings is one more step. Offer a way without it, such as a code by e-mail.</li>
-<li>If your program is removed, Windows asks the person again. Remove all five keys when you uninstall.</li>
+<li>If your program is removed, Windows asks the person again. When you uninstall, delete your <b>value</b> <code>MyTool</code> in <code>RegisteredApplications</code> and never that key: every program on the PC has its entry there. Then delete <code>Software\Classes\MyTool.Link</code> and <code>Software\MyTool</code>.</li>
 </ul>
 <h2 id="take-along">Take along</h2>
 <p>Where a wrong guess costs the person something, count how often you know, not how often you are right. And write the rule so that it can be tested without a browser, a window or an account.</p>

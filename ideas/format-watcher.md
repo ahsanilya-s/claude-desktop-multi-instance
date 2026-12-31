@@ -11,7 +11,7 @@ update can break several tools at once. A watcher could learn how the files look
 | Size | 3 to 5 months (a guess); it grows with data |
 | You need | JSON in any language, CI for the runs |
 | Field | Data formats, software maintenance |
-| Sources read | 2 requests to a maker, own experience |
+| Sources read | 1 request to a maker, 1 count, 4 existing tools |
 | Updated | 31 December 2026 |
 
 ## The problem
@@ -21,21 +21,29 @@ Its author learns it from a complaint.
 
 ## Is it real?
 
-Users asked for a documented schema of the session files of Claude Code
-([#53516](https://github.com/anthropics/claude-code/issues/53516), April 2026). The request was closed as not planned. A
-[second report](https://github.com/anthropics/claude-code/issues/47977) shows that even the place of such files surprises people. Twinstance
-reads these files as well and has to say in its README that any update can break this.
+- Users asked for a documented schema of the session files of Claude Code
+  ([#53516](https://github.com/anthropics/claude-code/issues/53516), April 2026). The request was closed as not planned. The makers say that
+  [the format is internal and changes between versions](https://code.claude.com/docs/en/sessions).
+- [One count](https://wal.sh/research/claude-code-version-drift/index.html) of these files (June 2026): 320,115 entries from 38 versions, in
+  which fields came, went and came back.
+- Twinstance reads these files as well and has to say in its README that any update can break this.
 
-Not checked: how often such formats really change. That is the first thing the project would find out.
+Not checked: how often the formats of other programs change. That is the first thing the project would find out.
 
 ## What exists
 
-Schema inference from examples is well known (for JSON for example [quicktype](https://github.com/glideapps/quicktype)). Schema registries
-exist for data that you produce yourself. No tool was found that watches formats made by **others** over many versions.
+- [quicktype](https://github.com/glideapps/quicktype) and others learn the shape of JSON from examples.
+- [data-shape-guard](https://github.com/paper-daemon/data-shape-guard) (August 2026, MIT) warns when JSON data no longer has the shape it had, for
+  data of your own.
+- [format-scan](https://github.com/frederick-douglas-pearce/claude-code-sessions/tree/main/tooling/format-scan) (2026) reports the shape of the
+  session files of Claude Code without their content and compares it with a documented one.
+
+**Missing:** a history over several programs, and the list of who reads which field, so that somebody is told.
 
 ## First version
 
-1. Take samples of a format and learn its shape: fields, types, which are always there, which values come from a short list.
+1. Take samples of **two** formats from different programs and learn their shape: fields, types, which are always there, which values come
+   from a short list.
 2. **Keep the shape, never the content.** No text of a person leaves the PC. This has to be true in the code, not only in the promise.
 3. Compare the shape of version B with version A. Three kinds of news: added, gone, changed its type or meaning.
 4. For each piece of news say who is affected: a tool declares in a small file which fields it reads.

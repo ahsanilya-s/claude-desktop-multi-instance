@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>&quot;Where did this app put my files?&quot; for packaged Windows apps</title>
-<meta name="description" content="Apps from the Store write their settings and data to a private folder with a name such as Claude_pzs8sxrjxfjjc. People look in AppData, find nothing and lose data when they uninstall. A small tool could show the real place of everything one app has written.">
+<meta name="description" content="Many packaged apps, from the Store or not, keep their settings in a private folder with a name such as Claude_pzs8sxrjxfjjc. People look in AppData, find nothing and lose data when they uninstall. A small tool could show the real place of everything one app has written.">
 <link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/packaged-app-finder.html">
 <link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/packaged-app-finder.md">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Twinstance">
 <meta property="og:title" content="&quot;Where did this app put my files?&quot; for packaged Windows apps">
-<meta property="og:description" content="Apps from the Store write their settings and data to a private folder with a name such as Claude_pzs8sxrjxfjjc. People look in AppData, find nothing and lose data when they uninstall. A small tool could show the real place of everything one app has written.">
+<meta property="og:description" content="Many packaged apps, from the Store or not, keep their settings in a private folder with a name such as Claude_pzs8sxrjxfjjc. People look in AppData, find nothing and lose data when they uninstall. A small tool could show the real place of everything one app has written.">
 <meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/packaged-app-finder.html">
 <meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-ideas.png">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
       "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/packaged-app-finder.html",
       "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/packaged-app-finder.html",
       "headline": "\"Where did this app put my files?\" for packaged Windows apps",
-      "description": "Apps from the Store write their settings and data to a private folder with a name such as Claude_pzs8sxrjxfjjc. People look in AppData, find nothing and lose data when they uninstall. A small tool could show the real place of everything one app has written.",
+      "description": "Many packaged apps, from the Store or not, keep their settings in a private folder with a name such as Claude_pzs8sxrjxfjjc. People look in AppData, find nothing and lose data when they uninstall. A small tool could show the real place of everything one app has written.",
       "inLanguage": "en",
       "dateModified": "2026-12-31",
       "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
@@ -66,17 +66,17 @@
 <div class="head">
 <p class="crumb"><a href="./">Project ideas</a></p>
 <h1>&quot;Where did this app put my files?&quot; for packaged Windows apps</h1>
-<p>Apps from the Store write their settings and data to a private folder with a name such as <code>Claude_pzs8sxrjxfjjc</code>. People look in AppData, find nothing and lose data when they uninstall. A small tool could show the real place of everything one app has written.</p>
+<p>Many packaged apps, from the Store or not, keep their settings in a private folder with a name such as <code>Claude_pzs8sxrjxfjjc</code>. People look in AppData, find nothing and lose data when they uninstall. A small tool could show the real place of everything one app has written.</p>
 </div>
 <aside class="facts">
 <dl>
-<dt>What you build</dt><dd>A window that shows where a Store app keeps its files, and saves a copy of them</dd>
+<dt>What you build</dt><dd>A window that shows where a packaged app keeps its files, and saves a copy of them</dd>
 <dt>Kind</dt><dd>Tool for people</dd>
 <dt>Level</dt><dd>Own product, final-year project</dd>
 <dt>Size</dt><dd>1 person, 4 to 8 weeks (a guess)</dd>
 <dt>You need</dt><dd>C#, C++ or Rust, Windows</dd>
 <dt>Field</dt><dd>Windows, storage</dd>
-<dt>Sources read</dt><dd>2 pages of Microsoft, 1 report, 2 existing tools</dd>
+<dt>Sources read</dt><dd>2 pages of Microsoft, 2 reports, 3 existing tools</dd>
 </dl>
 <nav aria-label="On this page">
 <ul>
@@ -97,11 +97,16 @@
 <h2 id="is-it-real">Is it real?</h2>
 <ul>
 <li>Microsoft describes it: new files below AppData go to <a href="https://learn.microsoft.com/en-us/windows/msix/desktop/desktop-to-uwp-behind-the-scenes">a private place for this user and this package</a>, and they are removed with the app.</li>
-<li>People stumble over it: <a href="https://github.com/anthropics/claude-code/issues/47977">#47977</a> (April 2026) is a report about a setting that is read from another place than the documents say.</li>
+<li>In Claude Desktop, &quot;Edit Config&quot; <a href="https://github.com/anthropics/claude-code/issues/26073">opens another file than the one the app reads</a>, and settings are ignored without a word (February 2026, open).</li>
+<li>In Codex, tools were missing because a program that it starts <a href="https://github.com/openai/codex/issues/63557">could not see the private folder</a> (November 2026, open).</li>
 <li>The first version of the program in this repository <a href="../notes/packaged-app-files.html">had this very fault</a>.</li>
 </ul>
 <h2 id="what-exists">What exists</h2>
-<p><a href="https://github.com/marcinotorowski/MSIX-Hero">MSIX Hero</a> shows packages and what is in them, for people who build packages. <a href="https://github.com/microsoft/winappCli">winapp</a> is for developers. Neither answers the simple question of a person with one app and lost files.</p>
+<ul>
+<li><a href="https://github.com/marcinotorowski/MSIX-Hero">MSIX Hero</a> shows packages and what is in them, for people who build packages. It also names the private folder of an app.</li>
+<li><a href="https://github.com/sanderdewit/msix">msix</a> is a module for PowerShell that finds and repairs faults of packages, and <a href="https://github.com/microsoft/winappCli">winapp</a> helps developers to make them.</li>
+</ul>
+<p><b>Missing:</b> the answer for a person with one app, a path from a guide and lost files.</p>
 <h2 id="first-version">First version</h2>
 <ol>
 <li>A list of installed packaged apps with name and icon.</li>

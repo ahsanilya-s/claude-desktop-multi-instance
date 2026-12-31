@@ -8,15 +8,15 @@ the same program, compare the program before and after, byte for byte. Then nobo
 | What it solves | "Can we clean up the layout without risk?", also for changes by a tool or an AI assistant |
 | Works with | Languages with repeatable builds, such as C# and Go |
 | Code | [Test-SameProgram.ps1](../samples/Test-SameProgram.ps1) |
-| Tested | Here: 56 files, 3,175 lines became 17,509, and both programs stayed the same to the last byte |
+| Tested | Here: 55 files, 10,305 lines became 24,620, and both programs stayed the same to the last byte |
 | Updated | 31 December 2026 |
 
 ## The problem
 
 Code that was written fast had several steps on one line. It worked, all tests passed, and it was hard to read. Changing the layout of
-everything makes one commit that nobody can check by eye. Researchers looked at seven long-lived open-source systems: up to
-[15.5% of a system's method updates](https://2011.icse-conferences.org/content/non-essential-changes-version-histories.html) were
-only such non-essential differences, mixed with the real ones.
+everything makes one commit that nobody can check by eye. Even without layout much of what a reviewer reads is not a real change: in seven
+long-lived Java systems up to [15.5% of a system's method updates](https://www.cs.mcgill.ca/~martin/papers/icse2011.pdf) only followed a
+rename or something similar.
 
 ## What works
 
@@ -35,7 +35,8 @@ dotnet build App.csproj -c Release `
 **3. Compare the files.** The script does all of this for two commits:
 
 ```powershell
-powershell -File samples\Test-SameProgram.ps1 -Project src\Twinstance\Twinstance.csproj -Before 7164aab -After c808807
+powershell -NoProfile -ExecutionPolicy Bypass -File samples\Test-SameProgram.ps1 `
+    -Project src\Twinstance\Twinstance.csproj -Before 7164aab -After c808807
 ```
 
 ```text

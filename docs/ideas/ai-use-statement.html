@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A statement on AI use, made from your own logs | Project idea</title>
-<meta name="description" content="Universities such as Warwick and Limerick ask students to say how they used AI tools. A statement from memory leaves things out. A small program could make a first draft from the logs that these tools already keep on the PC, with the dates, the prompts and the files, for the student to correct.">
+<meta name="description" content="Some universities ask students to say how they used AI tools, and a statement from memory leaves things out. For chats there is a first program that makes a draft from an export. For tools that write code, whose logs already lie on the PC, none was found.">
 <link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/ai-use-statement.html">
 <link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/ai-use-statement.md">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Twinstance">
 <meta property="og:title" content="A statement on AI use, made from your own logs">
-<meta property="og:description" content="Universities such as Warwick and Limerick ask students to say how they used AI tools. A statement from memory leaves things out. A small program could make a first draft from the logs that these tools already keep on the PC, with the dates, the prompts and the files, for the student to correct.">
+<meta property="og:description" content="Some universities ask students to say how they used AI tools, and a statement from memory leaves things out. For chats there is a first program that makes a draft from an export. For tools that write code, whose logs already lie on the PC, none was found.">
 <meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/ai-use-statement.html">
 <meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-ideas.png">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
       "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/ai-use-statement.html",
       "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/ai-use-statement.html",
       "headline": "A statement on AI use, made from your own logs",
-      "description": "Universities such as Warwick and Limerick ask students to say how they used AI tools. A statement from memory leaves things out. A small program could make a first draft from the logs that these tools already keep on the PC, with the dates, the prompts and the files, for the student to correct.",
+      "description": "Some universities ask students to say how they used AI tools, and a statement from memory leaves things out. For chats there is a first program that makes a draft from an export. For tools that write code, whose logs already lie on the PC, none was found.",
       "inLanguage": "en",
       "dateModified": "2026-12-31",
       "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
@@ -66,7 +66,7 @@
 <div class="head">
 <p class="crumb"><a href="./">Project ideas</a></p>
 <h1>A statement on AI use, made from your own logs</h1>
-<p>Universities such as Warwick and Limerick ask students to say how they used AI tools. A statement from memory leaves things out. A small program could make a first draft from the logs that these tools already keep on the PC, with the dates, the prompts and the files, for the student to correct.</p>
+<p>Some universities ask students to say how they used AI tools, and a statement from memory leaves things out. For chats there is a first program that makes a draft from an export. For tools that write code, whose logs already lie on the PC, none was found.</p>
 </div>
 <aside class="facts">
 <dl>
@@ -76,7 +76,7 @@
 <dt>Size</dt><dd>1 or 2 people, about 3 months (a guess)</dd>
 <dt>You need</dt><dd>Any language that reads JSON and text files</dd>
 <dt>Field</dt><dd>Education, AI tools</dd>
-<dt>Sources read</dt><dd>3 universities, 4 existing tools</dd>
+<dt>Sources read</dt><dd>3 universities, 3 existing tools</dd>
 </dl>
 <nav aria-label="On this page">
 <ul>
@@ -93,21 +93,26 @@
 </aside>
 <div class="text">
 <h2 id="the-problem">The problem</h2>
-<p>A student works for six months with one or several AI tools. At the end a form asks: which tool, which version, what for, which prompts? After six months few people remember.</p>
+<p>A student works for six months on a program with one or several AI tools. At the end a form asks: which tool, which version, what for, which prompts? After six months few people remember.</p>
 <h2 id="is-it-real">Is it real?</h2>
 <ul>
-<li>Warwick, revised on 29 November 2026: &quot;Every submission carries a declaration.&quot; It also tells students to <a href="https://warwick.ac.uk/fac/cross_fac/education-academy/teaching-practice/assessment/declarations/">keep records of their use</a>.</li>
-<li>A Cambridge school's form asks for the tool with name and version, and for <a href="https://www.cshss.cam.ac.uk/education/generative-artificial-intelligence-ai-and-scholarship/template-declaration-use-generative">the prompts</a>.</li>
-<li>Limerick's form has a line that says the student <a href="https://www.ul.ie/provost/functions-processes/academic-integrity-unit/toolkit/self-declaration-template">has kept records</a>.</li>
+<li>Warwick, revised on 29 November 2026: &quot;Every submission carries a declaration&quot;, and students should <a href="https://warwick.ac.uk/fac/cross_fac/education-academy/teaching-practice/assessment/declarations/">keep records of their use</a>. The same page names the limits: at a school where a declaration was compulsory, 74% of the students who had used AI did not fill it in, and collecting logs can feel like being watched.</li>
+<li>A Cambridge school offers its departments a <b>sample</b> form. It asks for the tool with name and version, <a href="https://www.cshss.cam.ac.uk/education/generative-artificial-intelligence-ai-and-scholarship/template-declaration-use-generative">the prompt</a>, what it was used for and what was changed afterwards.</li>
+<li>Limerick's template does not ask how. The student confirms that the use was allowed and that <a href="https://www.ul.ie/provost/functions-processes/academic-integrity-unit/toolkit/self-declaration-template">records were kept</a>.</li>
 </ul>
 <p>Not checked: how many universities ask for this, and how teachers use the statements. Ask three teachers and three students first.</p>
 <h2 id="what-exists">What exists</h2>
-<p>Tools that mark which lines of code came from an AI, such as <a href="https://github.com/git-ai-project/git-ai">git-ai</a>. They answer &quot;which line&quot;, for a team. No tool was found that answers the form of a university: what was asked, for which part of the work, and what the student did with the answer.</p>
+<ul>
+<li><a href="https://github.com/tarisoy/ai-use-statement">ai-use-statement</a> (December 2026, MIT) takes a finished text and an export of ChatGPT or Claude, marks the sentences that came from a chat and writes the statement as a Word file. It works in the browser and uploads nothing.</li>
+<li><a href="https://github.com/Yygz314/ai-use-statement-docx">ai-use-statement-docx</a> (September 2026, MIT) does something similar as a skill for Codex.</li>
+<li><a href="https://github.com/git-ai-project/git-ai">git-ai</a> links each line of code to the tool and the prompt, for teams, from the day it is installed.</li>
+</ul>
+<p><b>Missing:</b> the student who wrote a <b>program</b> with a coding tool. Its logs know the dates and the files that changed.</p>
 <h2 id="first-version">First version</h2>
 <ol>
-<li>Read the logs of <b>one</b> tool. Claude Code, for example, keeps one text file for each conversation under <code>~/.claude/projects</code>.</li>
-<li>Let the student choose which folders and dates belong to the project. Nothing else is opened.</li>
-<li>Make a table: date, tool and version, what was asked in one line, files that changed.</li>
+<li><b>Start on the first day.</b> Claude Code <a href="https://code.claude.com/docs/en/sessions">removes conversations after 30 days</a> unless you change <code>cleanupPeriodDays</code>. The program has to say so at once; at the end it is too late.</li>
+<li>Read the logs of <b>one</b> tool. Claude Code keeps one text file for each conversation under <code>~/.claude/projects</code>.</li>
+<li>Let the student choose which folders and dates belong to the project. Nothing else is opened. Make a table: date, tool and version, what was asked in one line, files that changed.</li>
 <li>The student marks each line: idea, code, text, explanation, not used.</li>
 <li>Write the statement in the words of one real form, with the table as an appendix.</li>
 </ol>

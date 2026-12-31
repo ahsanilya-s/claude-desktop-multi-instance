@@ -30,8 +30,12 @@ Your own wish is a start. It counts as one of three.
 they do, for whom, when they last changed, and **what they do not do**. If you find nothing at all, be suspicious: you have the wrong words,
 or nobody wants it.
 
-**4. The gap, in one sentence. (5 minutes)** "Pickers ask which browser. For the links of apps there is none." If the sentence needs "better",
-"smarter" or "with AI", it is not a gap yet.
+Then search once more, with other words and **sorted by last update**. The closest tool to [one of the ideas here](try-for-windows.md) was five
+days old, had no star and a description in Russian. The first search had missed it, and the page said "no such tool was found".
+
+**4. The gap, in one sentence. (5 minutes)** "Tools pick a browser or another app. None picks between two windows of the same app." If the
+sentence needs "better", "smarter" or "with AI", it is not a gap yet. A gap can close in a week. What you measure stays yours, so plan
+something that is worth reading even if a tool appears.
 
 **5. The first version. (10 minutes)** Five steps that end in something a stranger can use. What can you show after two weeks? If the answer is
 "the login", take the login out.
@@ -68,9 +72,9 @@ problem. Ten minutes with them are worth more than all of the above.
 | Question | [The right window for a link](link-picker.md) |
 | --- | --- |
 | Who, when | Somebody with two accounts of one app, at every link from a browser |
-| Real? | Two issues on GitHub, and the most annoying fault of an own program |
-| Exists | Pickers for browsers, small ones, some from this year |
-| Gap | For the links of apps there is none |
+| Real? | Reports about two editors, and the most annoying fault of an own program |
+| Exists | Pickers for browsers, and a program that sends a link type to another app |
+| Gap | None was found that picks between two windows or accounts of the same app |
 | First version | One link type, two targets, a small window. Two weeks |
 | Number | Links in the right window out of 100, and how often it had to ask |
 | In the way | Few people have two of something. **Find them first** |

@@ -28,7 +28,8 @@ not work, what does, how it was tested and where the limits are, with code you m
 
 ## The code
 
-The files in [samples](../samples/) work on their own: one file each, no packages, and a check at the end that shows it at work.
+The files in [samples](../samples/) work on their own: one file each and no packages. The `Check` at the end shows it at work; leave it out
+when you copy the file.
 
 ```powershell
 git clone https://github.com/ahsanilya-s/claude-desktop-multi-instance.git

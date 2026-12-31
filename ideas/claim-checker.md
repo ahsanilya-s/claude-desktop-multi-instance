@@ -11,7 +11,7 @@ nobody notices. Give each claim a source and a check, and let a build fail when 
 | Size | 1 or 2 people, 3 to 4 months (a guess) |
 | You need | Any language, HTTP, some text comparison |
 | Field | Documentation, research |
-| Sources read | 2 studies, 2 existing tools |
+| Sources read | 2 studies, 4 existing tools |
 | Updated | 31 December 2026 |
 
 ## The problem
@@ -28,9 +28,12 @@ program: the text says "under 1 MB", and the file grew to 1.4.
 
 ## What exists
 
-[apysource](https://github.com/alganet/apysource) checks in CI whether a quote is still on its page. [Open Terms Archive](https://github.com/OpenTermsArchive/engine)
-records how the terms of services change. Link checkers are many. No tool was found that joins the three kinds of claims in one
-document: about the web, about your own program, and about something a person has tried by hand.
+- About the web: [apysource](https://github.com/alganet/apysource) checks in CI whether a quote is still on its page.
+  [Open Terms Archive](https://github.com/OpenTermsArchive/engine) records how the terms of services change. Link checkers are many.
+- About your own program: [docclaims](https://github.com/jhaney0214-sys/docclaims) (September 2026, MIT) compares the numbers in a README with where they
+  come from. [driftdoc](https://github.com/thesatellite-ai/driftdoc) (December 2026) compares sentences with the code.
+
+**Missing:** both in one document, and the third kind: something a person has tried by hand, which can only grow old.
 
 ## First version
 

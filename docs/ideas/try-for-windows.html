@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>try for Windows: see what a command would change before it does</title>
-<meta name="description" content="On Linux, try runs a command, shows every file it would change and asks whether to keep that. For Windows no such tool was found. With AI tools that run commands for people, &quot;show me first&quot; is worth more than before.">
+<meta name="description" content="On Linux, try runs a command, shows every file it would change and asks whether to keep that. For Windows there is a first tool that does it for one folder. Still missing is the warning that matters most: this command also wrote somewhere else.">
 <link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/try-for-windows.html">
 <link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/try-for-windows.md">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Twinstance">
 <meta property="og:title" content="try for Windows: see what a command would change before it does">
-<meta property="og:description" content="On Linux, try runs a command, shows every file it would change and asks whether to keep that. For Windows no such tool was found. With AI tools that run commands for people, &quot;show me first&quot; is worth more than before.">
+<meta property="og:description" content="On Linux, try runs a command, shows every file it would change and asks whether to keep that. For Windows there is a first tool that does it for one folder. Still missing is the warning that matters most: this command also wrote somewhere else.">
 <meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/try-for-windows.html">
 <meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-ideas.png">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
       "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/try-for-windows.html",
       "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/try-for-windows.html",
       "headline": "try for Windows: see what a command would change before it does",
-      "description": "On Linux, try runs a command, shows every file it would change and asks whether to keep that. For Windows no such tool was found. With AI tools that run commands for people, \"show me first\" is worth more than before.",
+      "description": "On Linux, try runs a command, shows every file it would change and asks whether to keep that. For Windows there is a first tool that does it for one folder. Still missing is the warning that matters most: this command also wrote somewhere else.",
       "inLanguage": "en",
       "dateModified": "2026-12-31",
       "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
@@ -66,17 +66,17 @@
 <div class="head">
 <p class="crumb"><a href="./">Project ideas</a></p>
 <h1><code>try</code> for Windows: see what a command would change before it does</h1>
-<p>On Linux, <code>try</code> runs a command, shows every file it would change and asks whether to keep that. For Windows no such tool was found. With AI tools that run commands for people, &quot;show me first&quot; is worth more than before.</p>
+<p>On Linux, <code>try</code> runs a command, shows every file it would change and asks whether to keep that. For Windows there is a first tool that does it for one folder. Still missing is the warning that matters most: this command also wrote somewhere else.</p>
 </div>
 <aside class="facts">
 <dl>
-<dt>What you build</dt><dd>A command that runs another one, shows what it would change, and asks</dd>
+<dt>What you build</dt><dd>A command that runs another one in a copy, shows what it would change, and warns about changes elsewhere</dd>
 <dt>Kind</dt><dd>Developer tool, systems</dd>
 <dt>Level</dt><dd>Master's thesis, final-year project</dd>
 <dt>Size</dt><dd>4 to 6 months (a guess). The hardest one here</dd>
-<dt>You need</dt><dd>C, C++, Rust or Go, and interest in how Windows opens files</dd>
+<dt>You need</dt><dd>C#, C++, Rust or Go, and interest in how Windows opens files</dd>
 <dt>Field</dt><dd>Operating systems, security</dd>
-<dt>Sources read</dt><dd>4 existing tools, 2 documents</dd>
+<dt>Sources read</dt><dd>6 existing tools, 3 documents</dd>
 </dl>
 <nav aria-label="On this page">
 <ul>
@@ -101,31 +101,31 @@
 </ul>
 <h2 id="what-exists">What exists</h2>
 <ul>
-<li><a href="https://github.com/sandboxie-plus/Sandboxie">Sandboxie</a> keeps programs in a box, with a driver, for people who know what they do.</li>
-<li><a href="https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/">Windows Sandbox</a> is a whole second Windows that forgets everything. Your project is not in it, and Windows Home does not have it.</li>
+<li><a href="https://github.com/artemkill0/FolderSandbox">FolderSandbox</a> (December 2026, GPL-3.0) runs a command in a copy of a folder, shows what is new, changed and deleted, and takes over what you choose. Its description says nothing about changes outside the folder.</li>
+<li><a href="https://github.com/0xBitrot/holt">Holt</a> (December 2026) redirects files and registry keys with a driver and can list them afterwards. On a PC with Secure Boot, Microsoft has to sign that driver first.</li>
+<li><a href="https://github.com/sandboxie-plus/Sandboxie">Sandboxie</a> keeps programs in a box, also with a driver, for people who know what they do.</li>
+<li><a href="https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/">Windows Sandbox</a> is a whole second Windows that forgets everything. You can share a folder with it, and then changes there are real. Windows Home does not have it.</li>
 <li><a href="https://github.com/microsoft/AttackSurfaceAnalyzer">Attack Surface Analyzer</a> compares a PC before and after an installation. The change has happened by then.</li>
 </ul>
-<p>Between &quot;everything is separate&quot; and &quot;look afterwards&quot; there is room for one command in one folder.</p>
+<p><b>Missing:</b> one command, in one folder, without a driver, that says what it could <b>not</b> keep in the copy.</p>
 <h2 id="first-version">First version</h2>
-<p>Do not begin with a driver. Begin with a promise that you can keep:</p>
 <ol>
-<li><code>try &lt;command&gt;</code> in a project folder. Make a quick copy of the folder; on ReFS and Dev Drive blocks can be shared, elsewhere copy what Git does not know and let Git do the rest.</li>
-<li>Run the command in the copy.</li>
-<li>Show the difference: new, changed, deleted, with sizes. Deleted first.</li>
+<li>Run the command in a copy of the folder. List what is new, changed and deleted, deleted first. FolderSandbox does this: build on it (mind its licence), or write a small one to learn how. Work that is not committed yet belongs into the copy too.</li>
+<li><b>Watch the rest.</b> Put all child processes into one job object, follow the events of file access, and warn: &quot;this one also wrote to <code>C:\Users\you\.ssh</code>&quot;.</li>
 <li>Keep, throw away, or keep only some.</li>
-<li><b>Say what it cannot see:</b> files outside the folder, the registry, the network.</li>
+<li><b>Say what it cannot see:</b> what went to a server, and in the first version the registry.</li>
+<li>Run it over many real commands and publish the table.</li>
 </ol>
-<p>The next step watches the rest: a job object for all child processes, and events of file access to warn &quot;this one wrote to <code>C:\Users\you\.ssh</code>&quot;.</p>
 <h2 id="questions-worth-answering">Questions worth answering</h2>
 <ul>
-<li>Of 200 commands from real build and clean-up scripts, how many change something outside their folder?</li>
-<li>How long does the copy take for projects of 100 MB, 1 GB and 10 GB, with shared blocks and without?</li>
+<li>Of 200 commands from real build and clean-up scripts, how many change something outside their folder? This number says whether a copy of the folder is enough.</li>
+<li>How long does the copy take for projects of 100 MB, 1 GB and 10 GB? ReFS can <a href="https://learn.microsoft.com/en-us/windows-server/storage/refs/block-cloning">share blocks between copies</a>; try with and without.</li>
 <li>Do people decide differently when they see the list first? Let them judge ten commands with and without it.</li>
 </ul>
 <h2 id="hard-parts">Hard parts</h2>
 <ul>
 <li>A command that asks a server cannot be undone. Say so before it runs.</li>
-<li>Programs that know their full path go round the copy.</li>
+<li>Programs that know their full path go round the copy. They are the reason for the watch.</li>
 <li>Calling something &quot;safe&quot; makes people careless. Choose the words with care: this shows changes, it does not keep out an attacker.</li>
 </ul>
 <h2 id="start-from-here">Start from here</h2>
@@ -134,7 +134,7 @@
 <li><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/src/Twinstance/Core/Work/JsonLines.cs">Lines.Read</a> if you want to try your tool with the commands an assistant really ran</li>
 </ul>
 <h2 id="what-could-go-wrong">What could go wrong</h2>
-<p>You spend five months on redirecting every file. The version with a copy of the folder is dull, and helps in the second week.</p>
+<p>You spend five months on redirecting every file. A copy and a good warning are dull, and they help much sooner.</p>
 </div>
 </main>
 

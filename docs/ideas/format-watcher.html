@@ -76,7 +76,7 @@
 <dt>Size</dt><dd>3 to 5 months (a guess); it grows with data</dd>
 <dt>You need</dt><dd>JSON in any language, CI for the runs</dd>
 <dt>Field</dt><dd>Data formats, software maintenance</dd>
-<dt>Sources read</dt><dd>2 requests to a maker, own experience</dd>
+<dt>Sources read</dt><dd>1 request to a maker, 1 count, 4 existing tools</dd>
 </dl>
 <nav aria-label="On this page">
 <ul>
@@ -95,13 +95,22 @@
 <h2 id="the-problem">The problem</h2>
 <p>A tool reads <code>config.json</code> of an app. After an update a field is a list instead of a text. The tool crashes, or worse, shows a wrong number. Its author learns it from a complaint.</p>
 <h2 id="is-it-real">Is it real?</h2>
-<p>Users asked for a documented schema of the session files of Claude Code (<a href="https://github.com/anthropics/claude-code/issues/53516">#53516</a>, April 2026). The request was closed as not planned. A <a href="https://github.com/anthropics/claude-code/issues/47977">second report</a> shows that even the place of such files surprises people. Twinstance reads these files as well and has to say in its README that any update can break this.</p>
-<p>Not checked: how often such formats really change. That is the first thing the project would find out.</p>
+<ul>
+<li>Users asked for a documented schema of the session files of Claude Code (<a href="https://github.com/anthropics/claude-code/issues/53516">#53516</a>, April 2026). The request was closed as not planned. The makers say that <a href="https://code.claude.com/docs/en/sessions">the format is internal and changes between versions</a>.</li>
+<li><a href="https://wal.sh/research/claude-code-version-drift/index.html">One count</a> of these files (June 2026): 320,115 entries from 38 versions, in which fields came, went and came back.</li>
+<li>Twinstance reads these files as well and has to say in its README that any update can break this.</li>
+</ul>
+<p>Not checked: how often the formats of other programs change. That is the first thing the project would find out.</p>
 <h2 id="what-exists">What exists</h2>
-<p>Schema inference from examples is well known (for JSON for example <a href="https://github.com/glideapps/quicktype">quicktype</a>). Schema registries exist for data that you produce yourself. No tool was found that watches formats made by <b>others</b> over many versions.</p>
+<ul>
+<li><a href="https://github.com/glideapps/quicktype">quicktype</a> and others learn the shape of JSON from examples.</li>
+<li><a href="https://github.com/paper-daemon/data-shape-guard">data-shape-guard</a> (August 2026, MIT) warns when JSON data no longer has the shape it had, for data of your own.</li>
+<li><a href="https://github.com/frederick-douglas-pearce/claude-code-sessions/tree/main/tooling/format-scan">format-scan</a> (2026) reports the shape of the session files of Claude Code without their content and compares it with a documented one.</li>
+</ul>
+<p><b>Missing:</b> a history over several programs, and the list of who reads which field, so that somebody is told.</p>
 <h2 id="first-version">First version</h2>
 <ol>
-<li>Take samples of a format and learn its shape: fields, types, which are always there, which values come from a short list.</li>
+<li>Take samples of <b>two</b> formats from different programs and learn their shape: fields, types, which are always there, which values come from a short list.</li>
 <li><b>Keep the shape, never the content.</b> No text of a person leaves the PC. This has to be true in the code, not only in the promise.</li>
 <li>Compare the shape of version B with version A. Three kinds of news: added, gone, changed its type or meaning.</li>
 <li>For each piece of news say who is affected: a tool declares in a small file which fields it reads.</li>

@@ -16,8 +16,8 @@ This is the shortest list of steps that made a release here something to answer 
 **Before**
 
 - [ ] All tests pass in the build that people get. Debug and release differ: "Run without installing" crashed only in the release build.
-- [ ] They pass on a computer that is not yours. GitHub's servers had no Claude Desktop, only two processors and a clock that ticks every
-      16 ms. Each of these three showed something.
+- [ ] They pass on a computer that is not yours. GitHub's servers had no Claude Desktop and a clock that ticks every 16 ms. Both showed
+      something.
 - [ ] Somebody who did not build it has tried to break it. Seven independent reviews found more than 50 faults here that passing tests
       had missed. An AI assistant that gets only the code and the question can do this too. Let it prove each fault with an example.
 - [ ] The documents say what is **not** tested. People forgive "not tested on Windows 10". They do not forgive finding out.

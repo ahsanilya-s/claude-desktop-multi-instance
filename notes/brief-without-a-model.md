@@ -31,8 +31,8 @@ points: it costs tokens, it needs an account that may still ask, and it can say 
 7. the requests in between, one line each
 8. the summary the tool itself had made
 
-**Share the room out twice.** Every part has a least and a most. First each gets its least, by importance. What is left over goes to the
-parts that were cut, the person's own words first.
+**Share the room out twice.** Every part has a least and a most. By importance, each takes what it needs up to its most, and leaves the
+others their least. What is left over goes to the person's own words that were cut.
 
 **Say how the work stands, and how you know.** "Its last request has an answer, but that was not the end: two tests had not reported
 back." The next one then looks before it says "done".
@@ -70,9 +70,12 @@ Tokens are estimated: 354 answers of Claude had 2.75 characters a token on avera
 
 - Rules do not understand. A decision made in passing, in unusual words, is missed. A model would see it.
 - It needs a log with a structure. For a plain chat text it does not work.
-- Whether a new conversation works **better** with such a brief than with a summary by a model has not been measured here. Others
-  measured handovers with notes by models: in [Handoff Debt](https://arxiv.org/abs/2606.02875) the next model needed 20 to 59% fewer
-  steps (median), in [The Handoff Tax](https://arxiv.org/abs/2608.24358) less than half of the lost quality came back.
+- Whether a new conversation works **better** with such a brief than with a summary by a model has not been measured here. Others measured
+  handovers between models that repair programs, and more text was not always better. In
+  [Handoff Debt](https://arxiv.org/abs/2606.02875) the next model needed 20 to 46% fewer steps with notes than with the files alone
+  (median), and 57 to 59% fewer with the whole history. In [The Handoff Tax](https://arxiv.org/abs/2608.24358) a strong model took over
+  from a weak one: the changed files alone brought back 64 and 84% of the lost quality, a summary by a model 40 to 60%, the whole history
+  36 and 47%.
 
 ## Take along
 

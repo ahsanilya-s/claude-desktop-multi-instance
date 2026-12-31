@@ -52,9 +52,9 @@ settings.
 | change starting, links, usage figures, settings, installing | `src\Twinstance\Core` |
 | change shared work: reading conversations, briefs, permission | `src\Twinstance\Core\Work` |
 | change what Claude knows about `/twinstance` | `src\Twinstance\Plugin` |
-| find the test for it | `tests\Twinstance.Tests`, in the same folders |
+| find the test for it | `tests\Twinstance.Tests`, for shared work in its folder `Work` |
 | copy one piece into your own program | `samples` |
-| correct a note or an idea | `notes`, `ideas`. Then run `tools\Build-Site.ps1`, which makes the web pages |
+| correct a note or an idea | `notes`, `ideas`. Then `powershell -NoProfile -ExecutionPolicy Bypass -File tools\Build-Site.ps1` makes the web pages |
 | change the other web pages | `docs\*.html`, by hand |
 | change what runs on GitHub | `.github\workflows`: the checks for each change, the release, and the message to search engines (its public key is the text file with the long name in `docs`) |
 | know why something is as it is | [ARCHITECTURE.md](docs/dev/ARCHITECTURE.md), [DEVLOG.md](docs/dev/DEVLOG.md), `notes` |

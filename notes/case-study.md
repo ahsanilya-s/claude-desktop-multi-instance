@@ -18,7 +18,7 @@ started the app a second time, with its own data folder. Version 0.1 was publish
 
 ## What was really wrong
 
-Then it was used every day. Three things went wrong, and no test had looked at any of them:
+Then it was used for real. Three things went wrong, and no test had looked at any of them:
 
 | What people saw | Why |
 | --- | --- |

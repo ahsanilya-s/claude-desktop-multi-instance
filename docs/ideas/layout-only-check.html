@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A check that says &quot;this change is layout only&quot; | Project idea</title>
-<meta name="description" content="Large changes that only move or wrap code hide the one line that matters. A check in the pull request could say: these 40 files are the same program as before, and here are the three places that are not.">
+<meta name="description" content="Large changes that only move or wrap code hide the one line that matters. Tools can show such changes apart from the others. None was found that gives a reviewer one sentence to rely on: 1,208 of 1,211 members are the same as before, look at these three.">
 <link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/layout-only-check.html">
 <link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/layout-only-check.md">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Twinstance">
 <meta property="og:title" content="A check that says &quot;this change is layout only&quot;">
-<meta property="og:description" content="Large changes that only move or wrap code hide the one line that matters. A check in the pull request could say: these 40 files are the same program as before, and here are the three places that are not.">
+<meta property="og:description" content="Large changes that only move or wrap code hide the one line that matters. Tools can show such changes apart from the others. None was found that gives a reviewer one sentence to rely on: 1,208 of 1,211 members are the same as before, look at these three.">
 <meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/layout-only-check.html">
 <meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-ideas.png">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
       "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/layout-only-check.html",
       "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/layout-only-check.html",
       "headline": "A check that says \"this change is layout only\"",
-      "description": "Large changes that only move or wrap code hide the one line that matters. A check in the pull request could say: these 40 files are the same program as before, and here are the three places that are not.",
+      "description": "Large changes that only move or wrap code hide the one line that matters. Tools can show such changes apart from the others. None was found that gives a reviewer one sentence to rely on: 1,208 of 1,211 members are the same as before, look at these three.",
       "inLanguage": "en",
       "dateModified": "2026-12-31",
       "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
@@ -66,7 +66,7 @@
 <div class="head">
 <p class="crumb"><a href="./">Project ideas</a></p>
 <h1>A check that says &quot;this change is layout only&quot;</h1>
-<p>Large changes that only move or wrap code hide the one line that matters. A check in the pull request could say: these 40 files are the same program as before, and here are the three places that are not.</p>
+<p>Large changes that only move or wrap code hide the one line that matters. Tools can show such changes apart from the others. None was found that gives a reviewer one sentence to rely on: 1,208 of 1,211 members are the same as before, look at these three.</p>
 </div>
 <aside class="facts">
 <dl>
@@ -74,9 +74,9 @@
 <dt>Kind</dt><dd>Developer tool</dd>
 <dt>Level</dt><dd>Final-year project</dd>
 <dt>Size</dt><dd>1 person, 3 months for one language (a guess)</dd>
-<dt>You need</dt><dd>The parser of one language: Roslyn, TypeScript or tree-sitter</dd>
+<dt>You need</dt><dd>One language and its parser, for example C# and Roslyn</dd>
 <dt>Field</dt><dd>Code review, compilers</dd>
-<dt>Sources read</dt><dd>1 study, 3 existing tools</dd>
+<dt>Sources read</dt><dd>1 study, 6 existing tools</dd>
 </dl>
 <nav aria-label="On this page">
 <ul>
@@ -95,33 +95,39 @@
 <h2 id="the-problem">The problem</h2>
 <p>An assistant or a formatter changes 3,000 lines. The reviewer sees red and green everywhere, scrolls, and approves. Whether a condition was turned round in line 2,117 is not found out.</p>
 <h2 id="is-it-real">Is it real?</h2>
-<p>Kawrykow and Robillard looked at more than 24,000 change sets of seven long-lived open-source systems: up to <a href="https://2011.icse-conferences.org/content/non-essential-changes-version-histories.html">15.5% of a system's method updates</a> were only non-essential differences. That was in 2011, before assistants could rewrite a file in seconds. A count from today is missing.</p>
+<p>Kawrykow and Robillard looked at more than 24,000 change sets of seven long-lived Java systems. Up to <a href="https://www.cs.mcgill.ca/~martin/papers/icse2011.pdf">15.5% of a system's method updates</a> only followed a rename or something similar. They left layout out of the count, and it was 2011, before assistants could rewrite a file in seconds. A count with layout, from today, was not found.</p>
+<p>Here it happened twice in one day: <a href="../notes/reformat-without-changing.html">the layout of all files</a> changed, and then members moved to new files.</p>
 <h2 id="what-exists">What exists</h2>
 <ul>
-<li><a href="https://github.com/psf/black">Black</a> compares the syntax tree of the files it formats itself. It does not judge other changes.</li>
-<li><a href="https://github.com/Wilfred/difftastic">difftastic</a> shows a diff by syntax. It leaves the judgement to you.</li>
+<li><a href="https://github.com/tsantalis/RefactoringMiner">RefactoringMiner</a> comes from research and exists since 2015. It finds what was renamed, moved and extracted, also across files, in Java, C#, Python, TypeScript and others, and has an action for pull requests.</li>
+<li><a href="https://github.com/Wilfred/difftastic">difftastic</a> shows a diff by syntax. With <code>--check-only --exit-code</code> it answers for each file whether its syntax has changed.</li>
+<li><a href="https://github.com/randlee/roslyn-diff">roslyn-diff</a> (2026, MIT) compares two versions of a C# file, marks what is formatting only, and sees what was moved inside the file.</li>
+<li><a href="https://semanticdiff.com">SemanticDiff</a> hides changes of layout in pull requests, for more than ten languages. It belongs to a company.</li>
+<li><a href="https://github.com/psf/black">Black</a> compares the syntax tree of the files it formats itself.</li>
 <li><a href="https://github.com/diffkemp/diffkemp">diffkemp</a> looks for differences in meaning between two versions of the Linux kernel.</li>
 </ul>
-<p>In between there is room for something modest: no proof about behaviour, only &quot;the same program text, differently written&quot;.</p>
+<p><b>Missing:</b> a promise. These tools show what they found; a reviewer needs to know that there is <b>nothing else</b>. And how often such a promise would be wrong.</p>
 <h2 id="first-version">First version</h2>
 <ol>
-<li>Take both versions of a file and read them with the language's own parser. Leave out spaces.</li>
+<li>Let two of the tools above judge commits with a known answer, such as the two under &quot;Start from here&quot;. What do they miss? Then decide whether you build on one of them or read both versions with the language's own parser.</li>
 <li>Take every member (function, method, class) as one item. Match them by name and content, also across files, so that moving is seen as moving.</li>
 <li>Say for each: the same, moved, changed. Texts that were cut into pieces are joined before comparing.</li>
 <li>Handle comments on their own: the same text at another member is worth a line, since people read them and compilers do not.</li>
-<li>Write the result into the pull request: &quot;1,208 of 1,211 members are the same. Look at these three.&quot;</li>
+<li>Write one line: &quot;1,208 of 1,211 members are the same. Look at these three.&quot; What the tool did not understand counts as changed.</li>
 </ol>
 <h2 id="questions-worth-answering">Questions worth answering</h2>
 <ul>
 <li>In the last 1,000 merged pull requests of a well-known project, how many lines are layout only? How many mix layout with a real change?</li>
-<li>Do reviewers find a hidden change more often if the check has removed the rest? Hide one in ten large changes and measure with students.</li>
+<li>Do reviewers find a hidden change more often if the check has removed the rest? Hide one in ten large changes and measure with students. Read first what was measured about &quot;refactoring-aware code review&quot;.</li>
 <li>Which harmless differences come up most: order of imports, a new pair of brackets, a local name? Each is a decision: safe or not?</li>
 </ul>
 <h2 id="hard-parts">Hard parts</h2>
 <ul>
 <li>&quot;The same&quot; needs a definition for each language. In Python the space at the start of a line is part of the program.</li>
 <li>Order matters sometimes: the order of static fields in C# decides when they are set.</li>
+<li>The same text in another file can call something else, because that file has other <code>using</code> lines. Say &quot;moved&quot; there, not &quot;the same&quot;.</li>
 <li>A tool like this must never be wrong to the safe side. One &quot;the same&quot; that is not true, and nobody uses it again.</li>
+<li>A pull request from a fork gets <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows">a token that can only read</a>. Write the result into the summary of the run.</li>
 </ul>
 <h2 id="start-from-here">Start from here</h2>
 <ul>

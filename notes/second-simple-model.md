@@ -40,7 +40,7 @@ It is slow and nobody would ship it. You can read it once and believe it.
 left explains the fault by itself:
 
 ```text
-share plans with Ada; stop bills with everyone      (Ada lost "plans" as well)
+share plans/2026 with Ben; share plans with everyone      (Ben lost "plans/2026")
 ```
 
 **4. Break the code on purpose.** A test that has never failed has not shown that it can. Put in one fault at a time and see whether
@@ -57,7 +57,8 @@ something notices. Here about 50 were tried: 13 were noticed by no test. Each of
 ## Details that cost time
 
 - **Random is not hard enough by itself.** The first made-up conversations were short and had no standing rules. With long texts and
-  rules they found three more faults. Ask what your cases never have.
+  rules they found three more faults. The sample of this note had two projects, "plans" and "bills". A reviewer tried "plans/2026" as well and
+  found a fault that no random step could show. With that name in the list the test finds it at once. Ask what your cases never have.
 - **The model must not share code with the real thing,** or both are wrong in the same way.
 - **A difference can be a fault of the model.** Decide which one is right before you change something. Sometimes the answer is that
   nobody had decided it yet.

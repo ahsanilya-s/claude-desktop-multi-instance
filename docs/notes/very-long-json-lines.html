@@ -73,7 +73,7 @@
 <dt>What it solves</dt><dd>A log viewer or tool that needs minutes and gigabytes of memory for one file</dd>
 <dt>Works with</dt><dd>Any language with a fast search in bytes; the sample is C# without packages</dd>
 <dt>Code</dt><dd><a href="https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/samples/BigLines.cs">BigLines.cs</a></dd>
-<dt>Tested</dt><dd>131 real files with 9.8 GB, the largest 1.7 GB</dd>
+<dt>Tested</dt><dd>The reader in Twinstance with 131 real files of 9.8 GB, the largest 1.7 GB; the sample, a shorter version of it, with made-up files</dd>
 </dl>
 <nav aria-label="On this page">
 <ul>
@@ -98,7 +98,7 @@ while (data[quote - 1 - slashes] == '\\') slashes++;
 if (slashes % 2 == 0) return quote + 1;  // \&quot; goes on, \\&quot; ends</code></pre>
 <p><b>3. Decode only what you use.</b> A value is known by its start and end until somebody asks for the text.</p>
 <p><b>4. Take only whole lines.</b> The other program may be in the middle of one. A line counts when its line break is there. Remember that place and go on from it next time, instead of reading everything again.</p>
-<p><b>5. Let the other program work.</b> Open with <code>FileShare.ReadWrite | FileShare.Delete</code>. Without <code>Delete</code> it cannot rename or replace its own file while you read.</p>
+<p><b>5. Let the other program work.</b> Open with <code>FileShare.ReadWrite | FileShare.Delete</code>. Without <code>Delete</code> it cannot rename or replace its own file while you read. If the file is shorter than your place, the other program has started it again: begin at the start.</p>
 <h2 id="measured">Measured</h2>
 <p>A made-up file of 66 MB: 4,000 lines, 40 of them with 1.5 MB. One field was read from each line. .NET Framework 4.8, on a laptop.</p>
 <div class="table"><table>
@@ -109,7 +109,7 @@ if (slashes % 2 == 0) return quote + 1;  // \&quot; goes on, \\&quot; ends</code
 <tr><td>Build every line as objects (<code>JavaScriptSerializer</code>)</td><td>13 to 15 MB/s</td></tr>
 </tbody></table></div>
 <p>A modern library such as <code>System.Text.Json</code> would do better than the last line; its <code>Utf8JsonReader</code> can skip values too. It is not part of .NET Framework. For parsing whole files at the highest speed look at <a href="https://github.com/simdjson/simdjson">simdjson</a>.</p>
-<p>In Twinstance this reads every conversation of a PC: 131 files with 9.8 GB, the slowest in 3 seconds with 95 MB of memory.</p>
+<p>In Twinstance this reads every conversation of a PC: 131 files with 9.8 GB, the slowest in 3 seconds with 95 MB of memory. Of a very long one it reads the first 16 MB and the last 192 MB; that left out a part in the middle of six.</p>
 <h2 id="details-that-cost-time">Details that cost time</h2>
 <ul>
 <li><b>The buffer has to hold one line.</b> It starts with 1 MB and doubles. Set an upper end; here it is 512 MB.</li>

@@ -1,7 +1,7 @@
 # The right window for a link, for every app
 
-Links such as `slack:`, `vscode:` and `claude:` go to one program, even if you have two accounts, two profiles or two projects open. For web
-links there are pickers. For the links of apps no such tool was found. Build the general one.
+Links such as `slack:`, `vscode:` and `claude:` go to one program, even if you have two accounts, two profiles or two projects open. Some
+tools pick a browser, and one sends a link type to another app. None was found that picks between two windows of the **same** app.
 
 | | |
 | --- | --- |
@@ -11,7 +11,7 @@ links there are pickers. For the links of apps no such tool was found. Build the
 | Size | 1 or 2 people, 3 months (a guess) |
 | You need | C#, C++ or Rust, Windows |
 | Field | Windows, desktop |
-| Sources read | 3 reports, a search for tools |
+| Sources read | 4 reports, 2 existing tools |
 | Updated | 31 December 2026 |
 
 ## The problem
@@ -21,24 +21,27 @@ the wrong account, and you copy things by hand.
 
 ## Is it real?
 
-- [#30793](https://github.com/anthropics/claude-code/issues/30793) (March 2026): a link opens in the first VS Code window instead of the
-  one where the work is.
-- [microsoft/vscode #108257](https://github.com/microsoft/vscode/issues/108257): the same wish for the editor itself.
+- Cursor, an editor: after an update, links to files in WSL [opened a new window](https://forum.cursor.com/t/158160) instead of the one with
+  the project (April 2026, reported as solved in August). The same came up for [links over SSH](https://forum.cursor.com/t/166093) in July.
+- VS Code [had this in 2020](https://github.com/microsoft/vscode/issues/108257); it was closed in 2021.
 - Signing in to a second Claude Desktop [ended in the first one](../notes/links-to-the-right-window.md). It was the most annoying fault of
   the program in this repository.
 
 ## What exists
 
-Pickers for web links, for example [Byway](https://github.com/6078HITHEDAY/Byway). They ask which browser. No tool was found that does this
-for the link types of apps.
+- Pickers for web links, for example [Byway](https://github.com/6078HITHEDAY/Byway). They ask which **browser**.
+- [win-link-router](https://github.com/karmaniverous/win-link-router) (since 2025, BSD licence) takes any link type and sends it to another app
+  or web address, by rules and with a second choice. Its description says nothing about two windows or accounts of one app.
+
+**Missing:** the choice between two copies of the same app, by a rule or a short question.
 
 ## First version
 
-1. The person chooses link types the tool should take. It becomes the default for these in Windows Settings; the person does that, not the
-   tool.
-2. For each type a list of targets: a program and its arguments, for example the same app with another data folder.
-3. Rules that a person can read: "from the browser profile Work → Slack Work", "contains `/team-a/` → window A".
-4. No rule fits: a small window at the mouse with the targets, a key for each. "Remember for links like this."
+1. One link type and two targets, for example the same app with two data folders. The person makes the tool the default in Windows Settings,
+   not the tool itself.
+2. Rules that a person can read: "contains `/team-a/` → window A", "otherwise the window used last".
+3. No rule fits: a small window at the mouse with the targets, a key for each. "Remember for links like this."
+4. More link types. Look at win-link-router now: perhaps this is a change to it and not a new program.
 5. Take the tool away and everything is as before.
 
 ## Questions worth answering
@@ -53,6 +56,7 @@ for the link types of apps.
   [check it as you would check a form on the web](../notes/links-to-the-right-window.md).
 - Links can hold sign-in codes. Do not store them, not even for a "last links" list.
 - Some apps hand the link to their first window by themselves. Then the right start is not enough, and every app is a case of its own.
+- Not checked: whether you can see from which browser **profile** a link came. Find out in the first week, before you promise it.
 
 ## Start from here
 

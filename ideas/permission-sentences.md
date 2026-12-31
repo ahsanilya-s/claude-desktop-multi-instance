@@ -11,7 +11,7 @@ Turn the sentence into a rule, say the rule back in plain words, and measure whe
 | Size | 4 to 6 months (a guess) |
 | You need | Any language, 20 to 30 people for a study; a language model is optional |
 | Field | Security, human-computer interaction, language |
-| Sources read | 5 papers, 1 standard |
+| Sources read | 6 papers, 1 standard |
 | Updated | 31 December 2026 |
 
 ## The problem
@@ -30,8 +30,12 @@ and it can be sure of something you did not say. Both can end with the wrong per
 
 ## What exists
 
-Policy languages for experts, assistants that guess, and research on predicting what people would say. The step in between is hardly
-measured: **the sentence that says back what was understood.** Do people read it? Which wording makes a mistake visible?
+Policy languages for experts, assistants that guess, and research on predicting what people would say. That a summary in plain words helps is
+measured for people who know software: of [41 people](https://arxiv.org/abs/2510.20692), 93% saw with a summary what a change of rules had taken
+away, and 39% without (2026).
+
+**Missing:** the other direction. The program says back what it understood, and it is wrong. Do people notice? Which wording makes the
+mistake visible?
 
 ## First version
 

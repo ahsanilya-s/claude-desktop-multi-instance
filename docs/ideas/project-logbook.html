@@ -76,7 +76,7 @@
 <dt>Size</dt><dd>1 person, 2 to 3 months (a guess)</dd>
 <dt>You need</dt><dd>Git and any language</dd>
 <dt>Field</dt><dd>Education, developer tools</dd>
-<dt>Sources read</dt><dd>1 university guide, a search for tools</dd>
+<dt>Sources read</dt><dd>1 university guide, 2 existing tools</dd>
 </dl>
 <nav aria-label="On this page">
 <ul>
@@ -98,10 +98,14 @@
 <p>Sussex asks for <a href="https://www.sussex.ac.uk/ei/internal/forstudents/informatics/undergraduate/finalyearprojects/informationforstudents">a weekly record of the work</a> in its final-year projects, as an appendix to the report, with a meeting with the supervisor at least every two weeks. Your own university has its own rule: read it first, the format differs.</p>
 <p>Not checked: how many universities ask for it, and whether anybody reads it. Ask your supervisor what they look for in one.</p>
 <h2 id="what-exists">What exists</h2>
-<p>Tools that write change lists or a daily report from commits, made for teams. No tool was found that makes a student's log: weeks, meetings, decisions, and what did <b>not</b> work.</p>
+<ul>
+<li><a href="https://github.com/Apurba94/weekly-report">weekly-report</a> (October 2026, MIT) writes a weekly page from the commits and notes of several repositories, with room for plans and for what is in the way.</li>
+<li><a href="https://github.com/ekyaaa/git_trace">GitTrace</a> (2026, MIT) makes the logbook of an internship from commits, with a calendar and files for Word and Excel. A model writes the text.</li>
+</ul>
+<p><b>Missing:</b> what did <b>not</b> work, what was decided, and why.</p>
 <h2 id="first-version">First version</h2>
 <ol>
-<li>Take a week. Collect commits, changed files, closed tasks and notes from a folder.</li>
+<li>Take a week. Collect commits, changed files and notes; weekly-report does this already.</li>
 <li>Group them by part of the project, and leave out what is only layout or generated.</li>
 <li>Find what was given up: a branch without a merge, a file that came and went, a commit that was taken back.</li>
 <li>Ask two questions: &quot;Why did you drop this?&quot; and &quot;What will you do next week?&quot;</li>

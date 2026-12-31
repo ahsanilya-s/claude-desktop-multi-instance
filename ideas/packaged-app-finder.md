@@ -1,17 +1,17 @@
 # "Where did this app put my files?" for packaged Windows apps
 
-Apps from the Store write their settings and data to a private folder with a name such as `Claude_pzs8sxrjxfjjc`. People look in AppData,
-find nothing and lose data when they uninstall. A small tool could show the real place of everything one app has written.
+Many packaged apps, from the Store or not, keep their settings in a private folder with a name such as `Claude_pzs8sxrjxfjjc`. People look in
+AppData, find nothing and lose data when they uninstall. A small tool could show the real place of everything one app has written.
 
 | | |
 | --- | --- |
-| What you build | A window that shows where a Store app keeps its files, and saves a copy of them |
+| What you build | A window that shows where a packaged app keeps its files, and saves a copy of them |
 | Kind | Tool for people |
 | Level | Own product, final-year project |
 | Size | 1 person, 4 to 8 weeks (a guess) |
 | You need | C#, C++ or Rust, Windows |
 | Field | Windows, storage |
-| Sources read | 2 pages of Microsoft, 1 report, 2 existing tools |
+| Sources read | 2 pages of Microsoft, 2 reports, 3 existing tools |
 | Updated | 31 December 2026 |
 
 ## The problem
@@ -24,15 +24,20 @@ folder. Windows has sent the files somewhere else, and only the app sees them wh
 - Microsoft describes it: new files below AppData go to
   [a private place for this user and this package](https://learn.microsoft.com/en-us/windows/msix/desktop/desktop-to-uwp-behind-the-scenes),
   and they are removed with the app.
-- People stumble over it: [#47977](https://github.com/anthropics/claude-code/issues/47977) (April 2026) is a report about a setting that is
-  read from another place than the documents say.
+- In Claude Desktop, "Edit Config" [opens another file than the one the app reads](https://github.com/anthropics/claude-code/issues/26073), and
+  settings are ignored without a word (February 2026, open).
+- In Codex, tools were missing because a program that it starts [could not see the private folder](https://github.com/openai/codex/issues/63557)
+  (November 2026, open).
 - The first version of the program in this repository [had this very fault](../notes/packaged-app-files.md).
 
 ## What exists
 
-[MSIX Hero](https://github.com/marcinotorowski/MSIX-Hero) shows packages and what is in them, for people who build packages.
-[winapp](https://github.com/microsoft/winappCli) is for developers. Neither answers the simple question of a person with one app and lost
-files.
+- [MSIX Hero](https://github.com/marcinotorowski/MSIX-Hero) shows packages and what is in them, for people who build packages. It also names the
+  private folder of an app.
+- [msix](https://github.com/sanderdewit/msix) is a module for PowerShell that finds and repairs faults of packages, and
+  [winapp](https://github.com/microsoft/winappCli) helps developers to make them.
+
+**Missing:** the answer for a person with one app, a path from a guide and lost files.
 
 ## First version
 

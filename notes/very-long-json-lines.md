@@ -8,7 +8,7 @@ hundred: find the end of each value and go on. In C# that was about 15 times as 
 | What it solves | A log viewer or tool that needs minutes and gigabytes of memory for one file |
 | Works with | Any language with a fast search in bytes; the sample is C# without packages |
 | Code | [BigLines.cs](../samples/BigLines.cs) |
-| Tested | 131 real files with 9.8 GB, the largest 1.7 GB |
+| Tested | The reader in Twinstance with 131 real files of 9.8 GB, the largest 1.7 GB; the sample, a shorter version of it, with made-up files |
 | Updated | 31 December 2026 |
 
 ## The problem
@@ -38,7 +38,7 @@ if (slashes % 2 == 0) return quote + 1;  // \" goes on, \\" ends
 that place and go on from it next time, instead of reading everything again.
 
 **5. Let the other program work.** Open with `FileShare.ReadWrite | FileShare.Delete`. Without `Delete` it cannot rename or replace
-its own file while you read.
+its own file while you read. If the file is shorter than your place, the other program has started it again: begin at the start.
 
 ## Measured
 
@@ -53,7 +53,8 @@ A made-up file of 66 MB: 4,000 lines, 40 of them with 1.5 MB. One field was read
 A modern library such as `System.Text.Json` would do better than the last line; its `Utf8JsonReader` can skip values too. It is not
 part of .NET Framework. For parsing whole files at the highest speed look at [simdjson](https://github.com/simdjson/simdjson).
 
-In Twinstance this reads every conversation of a PC: 131 files with 9.8 GB, the slowest in 3 seconds with 95 MB of memory.
+In Twinstance this reads every conversation of a PC: 131 files with 9.8 GB, the slowest in 3 seconds with 95 MB of memory. Of a very long
+one it reads the first 16 MB and the last 192 MB; that left out a part in the middle of six.
 
 ## Details that cost time
 

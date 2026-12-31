@@ -52,7 +52,7 @@ link (measured): it guards against [links that bring their own switches](https:/
 ## A link comes from anywhere
 
 Every web page can open a link of your type, so it is input from a stranger that ends on a command line. Allow only the
-characters a link needs, and refuse quotes, spaces, backslashes and control characters:
+characters a link needs, and refuse double quotes, spaces, backslashes and control characters:
 
 ```csharp
 Regex.IsMatch(link, @"\Aapp:(//)?[A-Za-z0-9][A-Za-z0-9\-._~:/?#\[\]@!$&'()*+,;=%]*\z")
@@ -71,7 +71,9 @@ signed in.
 ## Limits
 
 - The choice in Windows Settings is one more step. Offer a way without it, such as a code by e-mail.
-- If your program is removed, Windows asks the person again. Remove all five keys when you uninstall.
+- If your program is removed, Windows asks the person again. When you uninstall, delete your **value** `MyTool` in
+  `RegisteredApplications` and never that key: every program on the PC has its entry there. Then delete `Software\Classes\MyTool.Link`
+  and `Software\MyTool`.
 
 ## Take along
 

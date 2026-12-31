@@ -76,7 +76,7 @@
 <dt>Size</dt><dd>1 or 2 people, 3 to 4 months (a guess)</dd>
 <dt>You need</dt><dd>C#, C++, Rust or Python, Windows</dd>
 <dt>Field</dt><dd>Software quality, file systems</dd>
-<dt>Sources read</dt><dd>1 study, 3 reports</dd>
+<dt>Sources read</dt><dd>1 study, 3 reports, 1 existing tool</dd>
 </dl>
 <nav aria-label="On this page">
 <ul>
@@ -96,13 +96,17 @@
 <p>A settings file is written with one line of code. In between, there is a moment in which the old text is gone and the new one is not there. It is short, but with enough users somebody meets it.</p>
 <h2 id="is-it-real">Is it real?</h2>
 <ul>
-<li><a href="https://bugs.launchpad.net/calibre/+bug/1964123">calibre</a> lost its settings when the power went (2022, repaired the next day).</li>
-<li><a href="https://community.notepad-plus-plus.org/topic/25011">Notepad++</a> lost settings and shortcuts in the same way (2023).</li>
-<li>A <a href="https://mustafa.net/2026/12/01/unexpected-end-of-json-input-empty-file-power-cut/">home server</a> found an empty file and restarted 43,522 times (2026).</li>
+<li>A user of <a href="https://bugs.launchpad.net/calibre/+bug/1964123">calibre</a> lost the settings when the power went (2022). Saving was changed the next day, and ten days later it happened again. The page names no proven cause.</li>
+<li>A user of <a href="https://community.notepad-plus-plus.org/topic/25011">Notepad++</a> lost settings and shortcuts after a power cut. Others could only guess why.</li>
+<li>A <a href="https://mustafa.net/2026/12/01/unexpected-end-of-json-input-empty-file-power-cut/">home server</a> had an empty data file after a power cut, and a program restarted 43,522 times (2026).</li>
 <li>Researchers tested <a href="https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai">11 well-known programs</a> on Linux in 2014 and found 60 such faults.</li>
 </ul>
 <h2 id="what-exists">What exists</h2>
-<p>The researchers' tools, ALICE and BOB, are for Linux and for people who know file systems. No tool was found for Windows desktop programs that a maintainer can run in an hour.</p>
+<ul>
+<li>The researchers' tools, ALICE and BOB, are for Linux and for people who know file systems.</li>
+<li><a href="https://github.com/hy3560/unsynced">unsynced</a> (September 2026, Apache-2.0), also for Linux, works out every state that a power cut can leave, runs your check on each and names the step that is missing. Read how it does that before you begin.</li>
+</ul>
+<p><b>Missing:</b> the same for Windows desktop programs, so that a maintainer can run it in an hour. Two of the reports above end with a guess; your bench could end them with an answer.</p>
 <h2 id="first-version">First version</h2>
 <ol>
 <li>Watch a program save its settings, and write down the steps: open, empty, write, rename. Process Monitor shows them; the first version may use its export.</li>

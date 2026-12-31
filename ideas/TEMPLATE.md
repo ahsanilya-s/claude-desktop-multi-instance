@@ -23,7 +23,8 @@ At least two sources that others can open, each with its year and what it really
 
 ## What exists
 
-The closest tools with links. What do they do, and what not? "No tool was found" is honest, "there is none" is not.
+The closest tools with links and year. Search twice, the second time with other words and sorted by last update. What do they do, and what
+not? End with **Missing:** and one sentence. "None was found" is honest, "there is none" is not.
 
 ## First version
 

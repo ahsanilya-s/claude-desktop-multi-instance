@@ -101,7 +101,7 @@
 <p>It is slow and nobody would ship it. You can read it once and believe it.</p>
 <p><b>2. Random steps with a seed.</b> The same number gives the same steps, so every fault can be shown again. Print the number.</p>
 <p><b>3. Make it short.</b> A list of 12 steps that fails tells you little. Leave out one step after the other as long as it still fails. What is left explains the fault by itself:</p>
-<pre><code>share plans with Ada; stop bills with everyone      (Ada lost &quot;plans&quot; as well)</code></pre>
+<pre><code>share plans/2026 with Ben; share plans with everyone      (Ben lost &quot;plans/2026&quot;)</code></pre>
 <p><b>4. Break the code on purpose.</b> A test that has never failed has not shown that it can. Put in one fault at a time and see whether something notices. Here about 50 were tried: 13 were noticed by no test. Each of those was a missing test, and one led to a real fault.</p>
 <h2 id="what-it-found-here">What it found here</h2>
 <div class="table"><table>
@@ -113,7 +113,7 @@
 </tbody></table></div>
 <h2 id="details-that-cost-time">Details that cost time</h2>
 <ul>
-<li><b>Random is not hard enough by itself.</b> The first made-up conversations were short and had no standing rules. With long texts and rules they found three more faults. Ask what your cases never have.</li>
+<li><b>Random is not hard enough by itself.</b> The first made-up conversations were short and had no standing rules. With long texts and rules they found three more faults. The sample of this note had two projects, &quot;plans&quot; and &quot;bills&quot;. A reviewer tried &quot;plans/2026&quot; as well and found a fault that no random step could show. With that name in the list the test finds it at once. Ask what your cases never have.</li>
 <li><b>The model must not share code with the real thing,</b> or both are wrong in the same way.</li>
 <li><b>A difference can be a fault of the model.</b> Decide which one is right before you change something. Sometimes the answer is that nobody had decided it yet.</li>
 <li><b>Run a few with every change and thousands before a release.</b> The few are part of the tests here and take seconds.</li>

@@ -11,7 +11,7 @@ notes of the week already say what happened; a program can put them in order and
 | Size | 1 person, 2 to 3 months (a guess) |
 | You need | Git and any language |
 | Field | Education, developer tools |
-| Sources read | 1 university guide, a search for tools |
+| Sources read | 1 university guide, 2 existing tools |
 | Updated | 31 December 2026 |
 
 ## The problem
@@ -29,12 +29,16 @@ Not checked: how many universities ask for it, and whether anybody reads it. Ask
 
 ## What exists
 
-Tools that write change lists or a daily report from commits, made for teams. No tool was found that makes a student's log: weeks,
-meetings, decisions, and what did **not** work.
+- [weekly-report](https://github.com/Apurba94/weekly-report) (October 2026, MIT) writes a weekly page from the commits and notes of several
+  repositories, with room for plans and for what is in the way.
+- [GitTrace](https://github.com/ekyaaa/git_trace) (2026, MIT) makes the logbook of an internship from commits, with a calendar and files for Word
+  and Excel. A model writes the text.
+
+**Missing:** what did **not** work, what was decided, and why.
 
 ## First version
 
-1. Take a week. Collect commits, changed files, closed tasks and notes from a folder.
+1. Take a week. Collect commits, changed files and notes; weekly-report does this already.
 2. Group them by part of the project, and leave out what is only layout or generated.
 3. Find what was given up: a branch without a merge, a file that came and went, a commit that was taken back.
 4. Ask two questions: "Why did you drop this?" and "What will you do next week?"

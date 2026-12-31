@@ -76,7 +76,7 @@
 <dt>Size</dt><dd>1 or 2 people, 3 to 4 months (a guess)</dd>
 <dt>You need</dt><dd>Any language, HTTP, some text comparison</dd>
 <dt>Field</dt><dd>Documentation, research</dd>
-<dt>Sources read</dt><dd>2 studies, 2 existing tools</dd>
+<dt>Sources read</dt><dd>2 studies, 4 existing tools</dd>
 </dl>
 <nav aria-label="On this page">
 <ul>
@@ -100,7 +100,11 @@
 <li>Pew Research found that <a href="https://www.pewresearch.org/data-labs/2024/05/17/when-online-content-disappears/">38% of the web pages from 2013</a> could not be opened any more in October 2023.</li>
 </ul>
 <h2 id="what-exists">What exists</h2>
-<p><a href="https://github.com/alganet/apysource">apysource</a> checks in CI whether a quote is still on its page. <a href="https://github.com/OpenTermsArchive/engine">Open Terms Archive</a> records how the terms of services change. Link checkers are many. No tool was found that joins the three kinds of claims in one document: about the web, about your own program, and about something a person has tried by hand.</p>
+<ul>
+<li>About the web: <a href="https://github.com/alganet/apysource">apysource</a> checks in CI whether a quote is still on its page. <a href="https://github.com/OpenTermsArchive/engine">Open Terms Archive</a> records how the terms of services change. Link checkers are many.</li>
+<li>About your own program: <a href="https://github.com/jhaney0214-sys/docclaims">docclaims</a> (September 2026, MIT) compares the numbers in a README with where they come from. <a href="https://github.com/thesatellite-ai/driftdoc">driftdoc</a> (December 2026) compares sentences with the code.</li>
+</ul>
+<p><b>Missing:</b> both in one document, and the third kind: something a person has tried by hand, which can only grow old.</p>
 <h2 id="first-version">First version</h2>
 <ol>
 <li>A file next to the document: each claim with its place in the text, its source and a kind.</li>

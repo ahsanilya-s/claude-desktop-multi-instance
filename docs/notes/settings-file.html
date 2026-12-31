@@ -88,7 +88,7 @@
 </aside>
 <div class="text">
 <h2 id="the-problem">The problem</h2>
-<p><code>File.WriteAllText(path, text)</code> empties the file first and then writes. If the program or the PC stops in between, the file is empty or cut. This keeps happening to good programs: <a href="https://bugs.launchpad.net/calibre/+bug/1964123">calibre</a>, <a href="https://community.notepad-plus-plus.org/topic/25011">Notepad++</a>, and a home server that found <a href="https://mustafa.net/2026/12/01/unexpected-end-of-json-input-empty-file-power-cut/">an empty file after a power cut and restarted 43,522 times</a>. Researchers found <a href="https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai">60 such faults in 11 well-known programs</a> on Linux.</p>
+<p><code>File.WriteAllText(path, text)</code> empties the file first and then writes. If the program or the PC stops in between, the file is empty or cut. People report this about good programs too: a home server found <a href="https://mustafa.net/2026/12/01/unexpected-end-of-json-input-empty-file-power-cut/">an empty file after a power cut and restarted 43,522 times</a>. Settings of <a href="https://bugs.launchpad.net/calibre/+bug/1964123">calibre</a> and <a href="https://community.notepad-plus-plus.org/topic/25011">Notepad++</a> were gone after one as well; there nobody could prove the cause. Researchers found <a href="https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai">60 such faults in 11 well-known programs</a> on Linux.</p>
 <h2 id="what-works">What works</h2>
 <p><b>1. Write beside it, then swap.</b> Microsoft names this way for <a href="https://learn.microsoft.com/en-us/windows/win32/fileio/deprecation-of-txf">files that are like a document</a>:</p>
 <pre><code>using (var stream = new FileStream(path + &quot;.new&quot;, FileMode.Create, FileAccess.Write, FileShare.None))
@@ -97,23 +97,24 @@
     stream.Flush(true);
 }
 File.Replace(path + &quot;.new&quot;, path, path + &quot;.bak&quot;, true);</code></pre>
-<p>Whoever reads the file sees the old text or the new one, never a half. The version before stays as <code>.bak</code>.</p>
+<p>Whoever reads the file sees the old text or the new one, never a half. The version before stays as <code>.bak</code>. For a moment there can be no file at all: while the sample saved 325 times, a second program looked 114,743 times and found none 554 times. So look for <code>.bak</code> before you take it for the first start.</p>
 <p><b>2. Get it onto the disk before the swap.</b> <code>Flush(true)</code> waits <a href="https://learn.microsoft.com/en-us/dotnet/api/system.io.filestream.flush">until all buffers are written</a>. Without it, Windows may note the new name first. After a power cut you then have a file with the right name and length, full of zeros.</p>
 <p><b>3. &quot;Could not read&quot; is not &quot;empty&quot;.</b> This one is easy to miss, and it is the one that was found here. A virus scanner or a backup holds the file for a moment. The program gets an error, takes the list for empty, goes on, and with the next change it writes the empty list over the full one. No crash, no message. So:</p>
 <ul>
-<li>no file: this is the first start</li>
+<li>no file and no <code>.bak</code>: this is the first start</li>
 <li>the file is held: try again for two seconds, then stop with a message. Do not go on.</li>
 <li>the text is damaged: move it to <code>.damaged</code>, use the version before, and say so</li>
 </ul>
 <h2 id="how-it-was-found">How it was found</h2>
 <p>An independent review of the shared work asked what happens to the list of permissions if another program holds it for a moment. The answer was: it counts as empty and is written over. The same fault was in the settings of the release before, where it would have cost the list of all windows. Both have a test now that holds the file and looks at it afterwards.</p>
-<p>Two more were noticed while writing this page: the missing <code>Flush(true)</code>, and a damaged file that was copied and not moved. With the next save it took the place of the last good version, and one more damage would have lost the list.</p>
+<p>Two more were noticed while writing this page: the missing <code>Flush(true)</code>, and a damaged file that was copied and not moved. With the next save it took the place of the last good version, and one more damage would have lost the list. A review of this page then found that the settings were not saved while another program was reading them, and that the text of a deleted note stayed in the <code>.bak</code>.</p>
 <h2 id="details-that-cost-time">Details that cost time</h2>
 <ul>
-<li><code>File.Replace</code> needs an old file. For the first save use <code>File.Move</code>.</li>
+<li><code>File.Replace</code> needs an old file. For the first save make the folder and use <code>File.Move</code>.</li>
+<li>It fails while another program has the file open in the usual way, which lets nobody replace it. Try again for a moment.</li>
 <li>Move a damaged file aside. If it stays where it is, the next save puts it in the place of the last good version.</li>
 <li>After some failures of a swap the old file <a href="https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-replacefilew">has only its backup name</a>. So look for <code>.bak</code> also when the file itself is missing.</li>
-<li>When something has to be gone, it has to be gone from the <code>.bak</code> too. After a person takes back a permission or deletes a note, Twinstance writes twice.</li>
+<li>When something has to be gone, it has to be gone from the <code>.bak</code> too. After a person takes back a permission or deletes a note, write twice.</li>
 <li>Two copies of the program can overwrite each other. Let one copy own the file and the others ask it.</li>
 </ul>
 <h2 id="limits">Limits</h2>

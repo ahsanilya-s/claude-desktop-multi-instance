@@ -1,17 +1,17 @@
 # Every screen of a desktop program, in a picture, for each change
 
-Web teams can see pictures of every page in a pull request. For a desktop program somebody has to start it and click around. Build a tool
-that draws all windows off-screen, in light and dark and in each language, and shows only what looks different from before.
+Tools that compare pictures and write the result into a pull request exist, and they take any folder of pictures. For a desktop program the
+pictures are missing: somebody has to start it and click around. Build what draws every window, empty and full, in light and dark.
 
 | | |
 | --- | --- |
-| What you build | One page with pictures of all windows, old beside new, for each pull request |
+| What you build | A library that draws all windows in every state off-screen, and says which ones have no picture |
 | Kind | Developer tool |
 | Level | Final-year project, open source |
 | Size | 1 or 2 people, 3 to 4 months (a guess) |
 | You need | C# with WPF, WinForms, WinUI or Avalonia, GitHub Actions |
 | Field | Testing, user interfaces |
-| Sources read | 2 existing tools, own use |
+| Sources read | 5 existing tools, own use |
 | Updated | 31 December 2026 |
 
 ## The problem
@@ -29,15 +29,22 @@ fault.
 
 ## What exists
 
-[Verify.Xaml](https://github.com/VerifyTests/Verify.Xaml) compares pictures of WPF windows in tests. The many services for web pages do
-not take desktop windows. The step for people is missing: one page with all windows, where you see at a glance what a change did.
+- [reg-actions](https://github.com/reg-viz/reg-actions) compares a folder of pictures with the main branch and writes the result into the pull
+  request. [Argos](https://argos-ci.com/docs/argos-cli) and [Percy](https://github.com/percy/cli) take a folder of pictures as well.
+- [Verify.Xaml](https://github.com/VerifyTests/Verify.Xaml) compares pictures of WPF windows in tests.
+- [wtf-desktop-ui-audit](https://github.com/wtfsoftware/wtf-desktop-ui-audit) (November 2026, MIT) opens WinForms windows without a screen and
+  finds overlaps, cut-off texts and weak contrast. Support for WPF and Avalonia is marked as a preview.
+
+**Missing:** all windows of a program in all their states, with useful data, without a person who clicks. And numbers on what people do with
+such pictures.
 
 ## First version
 
-1. A small library: give it a window and a name, it draws it off-screen and saves a picture, in light and dark, small and large.
-2. A second run on the main branch. Compare: same, different, new, gone.
-3. One HTML page with the different ones first, old beside new, with the difference marked.
-4. The page as a file of the CI run, and one line in the pull request: "3 of 48 screens look different".
+1. A small library: give it a window, a name and made-up data. It draws the window off-screen and saves a picture, in light and dark, small
+   and large.
+2. States for each window: empty, one entry, far too many, a very long name, an error.
+3. **Say what is not covered:** "2 of 14 windows have no picture". The program itself knows which windows it has.
+4. Hand the folder to one of the tools above, or show old beside new on one page, the different ones first.
 5. Checks that need no eye: cut-off text, too little contrast, buttons without a name.
 
 ## Questions worth answering
@@ -51,6 +58,8 @@ not take desktop windows. The step for people is missing: one page with all wind
 - Windows with live data: clocks, progress bars, "3 minutes ago". The time has to be a value that tests can set.
 - Controls that draw only when they are visible, and controls from other makers.
 - WinUI windows are not as easy to draw off-screen as WPF ones. Find out in the first week.
+- A pull request from a fork gets [a token that can only read](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows),
+  so your tool cannot comment there. Leave the page as a file of the run.
 
 ## Start from here
 

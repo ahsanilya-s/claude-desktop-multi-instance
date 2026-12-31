@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Every screen of a desktop program, in a picture, for each change</title>
-<meta name="description" content="Web teams can see pictures of every page in a pull request. For a desktop program somebody has to start it and click around. Build a tool that draws all windows off-screen, in light and dark and in each language, and shows only what looks different from before.">
+<meta name="description" content="Tools that compare pictures and write the result into a pull request exist, and they take any folder of pictures. For a desktop program the pictures are missing: somebody has to start it and click around. Build what draws every window, empty and full, in light and dark.">
 <link rel="canonical" href="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/screen-catalogue.html">
 <link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/ahsanilya-s/claude-desktop-multi-instance/main/ideas/screen-catalogue.md">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Twinstance">
 <meta property="og:title" content="Every screen of a desktop program, in a picture, for each change">
-<meta property="og:description" content="Web teams can see pictures of every page in a pull request. For a desktop program somebody has to start it and click around. Build a tool that draws all windows off-screen, in light and dark and in each language, and shows only what looks different from before.">
+<meta property="og:description" content="Tools that compare pictures and write the result into a pull request exist, and they take any folder of pictures. For a desktop program the pictures are missing: somebody has to start it and click around. Build what draws every window, empty and full, in light and dark.">
 <meta property="og:url" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/screen-catalogue.html">
 <meta property="og:image" content="https://ahsanilya-s.github.io/claude-desktop-multi-instance/assets/card-ideas.png">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
       "@id": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/screen-catalogue.html",
       "url": "https://ahsanilya-s.github.io/claude-desktop-multi-instance/ideas/screen-catalogue.html",
       "headline": "Every screen of a desktop program, in a picture, for each change",
-      "description": "Web teams can see pictures of every page in a pull request. For a desktop program somebody has to start it and click around. Build a tool that draws all windows off-screen, in light and dark and in each language, and shows only what looks different from before.",
+      "description": "Tools that compare pictures and write the result into a pull request exist, and they take any folder of pictures. For a desktop program the pictures are missing: somebody has to start it and click around. Build what draws every window, empty and full, in light and dark.",
       "inLanguage": "en",
       "dateModified": "2026-12-31",
       "license": "https://github.com/ahsanilya-s/claude-desktop-multi-instance/blob/main/LICENSE",
@@ -66,17 +66,17 @@
 <div class="head">
 <p class="crumb"><a href="./">Project ideas</a></p>
 <h1>Every screen of a desktop program, in a picture, for each change</h1>
-<p>Web teams can see pictures of every page in a pull request. For a desktop program somebody has to start it and click around. Build a tool that draws all windows off-screen, in light and dark and in each language, and shows only what looks different from before.</p>
+<p>Tools that compare pictures and write the result into a pull request exist, and they take any folder of pictures. For a desktop program the pictures are missing: somebody has to start it and click around. Build what draws every window, empty and full, in light and dark.</p>
 </div>
 <aside class="facts">
 <dl>
-<dt>What you build</dt><dd>One page with pictures of all windows, old beside new, for each pull request</dd>
+<dt>What you build</dt><dd>A library that draws all windows in every state off-screen, and says which ones have no picture</dd>
 <dt>Kind</dt><dd>Developer tool</dd>
 <dt>Level</dt><dd>Final-year project, open source</dd>
 <dt>Size</dt><dd>1 or 2 people, 3 to 4 months (a guess)</dd>
 <dt>You need</dt><dd>C# with WPF, WinForms, WinUI or Avalonia, GitHub Actions</dd>
 <dt>Field</dt><dd>Testing, user interfaces</dd>
-<dt>Sources read</dt><dd>2 existing tools, own use</dd>
+<dt>Sources read</dt><dd>5 existing tools, own use</dd>
 </dl>
 <nav aria-label="On this page">
 <ul>
@@ -98,13 +98,18 @@
 <p>In this repository the first pictures showed four faults that no test had noticed, such as dark text on blue buttons. After that, pictures of all windows became part of every test run. <a href="../notes/offscreen-window-tests.html">How it is done</a>.</p>
 <p>Not checked: how other desktop projects do this. Ask five maintainers of open-source desktop programs how they noticed their last visual fault.</p>
 <h2 id="what-exists">What exists</h2>
-<p><a href="https://github.com/VerifyTests/Verify.Xaml">Verify.Xaml</a> compares pictures of WPF windows in tests. The many services for web pages do not take desktop windows. The step for people is missing: one page with all windows, where you see at a glance what a change did.</p>
+<ul>
+<li><a href="https://github.com/reg-viz/reg-actions">reg-actions</a> compares a folder of pictures with the main branch and writes the result into the pull request. <a href="https://argos-ci.com/docs/argos-cli">Argos</a> and <a href="https://github.com/percy/cli">Percy</a> take a folder of pictures as well.</li>
+<li><a href="https://github.com/VerifyTests/Verify.Xaml">Verify.Xaml</a> compares pictures of WPF windows in tests.</li>
+<li><a href="https://github.com/wtfsoftware/wtf-desktop-ui-audit">wtf-desktop-ui-audit</a> (November 2026, MIT) opens WinForms windows without a screen and finds overlaps, cut-off texts and weak contrast. Support for WPF and Avalonia is marked as a preview.</li>
+</ul>
+<p><b>Missing:</b> all windows of a program in all their states, with useful data, without a person who clicks. And numbers on what people do with such pictures.</p>
 <h2 id="first-version">First version</h2>
 <ol>
-<li>A small library: give it a window and a name, it draws it off-screen and saves a picture, in light and dark, small and large.</li>
-<li>A second run on the main branch. Compare: same, different, new, gone.</li>
-<li>One HTML page with the different ones first, old beside new, with the difference marked.</li>
-<li>The page as a file of the CI run, and one line in the pull request: &quot;3 of 48 screens look different&quot;.</li>
+<li>A small library: give it a window, a name and made-up data. It draws the window off-screen and saves a picture, in light and dark, small and large.</li>
+<li>States for each window: empty, one entry, far too many, a very long name, an error.</li>
+<li><b>Say what is not covered:</b> &quot;2 of 14 windows have no picture&quot;. The program itself knows which windows it has.</li>
+<li>Hand the folder to one of the tools above, or show old beside new on one page, the different ones first.</li>
 <li>Checks that need no eye: cut-off text, too little contrast, buttons without a name.</li>
 </ol>
 <h2 id="questions-worth-answering">Questions worth answering</h2>
@@ -118,6 +123,7 @@
 <li>Windows with live data: clocks, progress bars, &quot;3 minutes ago&quot;. The time has to be a value that tests can set.</li>
 <li>Controls that draw only when they are visible, and controls from other makers.</li>
 <li>WinUI windows are not as easy to draw off-screen as WPF ones. Find out in the first week.</li>
+<li>A pull request from a fork gets <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows">a token that can only read</a>, so your tool cannot comment there. Leave the page as a file of the run.</li>
 </ul>
 <h2 id="start-from-here">Start from here</h2>
 <ul>

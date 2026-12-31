@@ -1,7 +1,7 @@
 # What does this installer leave behind? A public list for each release
 
-You install a program, try it and remove it. Services, tasks, keys and folders can stay behind, and no public list was found that
-says which programs clean up. Install and remove popular programs on a fresh Windows, compare, and publish what each version leaves.
+You install a program, try it and remove it. Services, tasks, keys and folders can stay behind. A tool that measures this exists since
+November 2026; a public list with a way to repeat it was not found. Measure popular programs and publish what each version leaves.
 
 | | |
 | --- | --- |
@@ -9,9 +9,9 @@ says which programs clean up. Install and remove popular programs on a fresh Win
 | Kind | Data, developer tool |
 | Level | Final-year project |
 | Size | 1 person, 2 to 3 months (a guess) |
-| You need | PowerShell or C#, a virtual machine or GitHub Actions |
+| You need | PowerShell or C#, and Windows Sandbox (not in Windows Home) or a virtual machine |
 | Field | Windows, software quality |
-| Sources read | 2 existing tools |
+| Sources read | 3 existing tools |
 | Updated | 31 December 2026 |
 
 ## The problem
@@ -26,13 +26,18 @@ know, install and remove each in a virtual machine, and compare. If nothing is l
 
 ## What exists
 
-[Attack Surface Analyzer](https://github.com/microsoft/AttackSurfaceAnalyzer) by Microsoft compares a PC before and after an installation. The
-engine is there. Missing is the public list over many programs and versions, and one number people understand. Uninstall tools for private
-use guess what belongs to a program; here it is measured.
+- [sandbox-mcp](https://github.com/shanselman/sandbox-mcp) (MIT): `sbx install-test` installs and removes a program in a fresh Windows Sandbox and
+  reports every file, key, service, task and start entry that stays. The engine is there.
+- [Attack Surface Analyzer](https://github.com/microsoft/AttackSurfaceAnalyzer) by Microsoft compares a PC before and after an installation.
+- Revo Uninstaller has [67,360 logs of 12,616 programs](https://www.revouninstaller.com/logs-database/), made to remove programs with it. Not
+  checked: what is in them.
+
+**Missing:** the public list over many programs and versions, how to repeat each line of it, and one number people understand.
 
 ## First version
 
-1. A list of 20 programs from the winget catalogue. Each is installed and removed without questions, on a fresh machine.
+1. Three programs you know, with sandbox-mcp. Read its report line by line: what is noise? Then 20 programs from the winget catalogue, each
+   installed and removed without questions on a fresh machine.
 2. Four pictures of the PC: before, after the installation, after the first start, after removal.
 3. Compare files, registry, services, scheduled tasks, firewall rules, programs that start with Windows.
 4. Take out the noise: what changes on a PC where nothing is installed. Run that ten times first.
@@ -47,6 +52,8 @@ use guess what belongs to a program; here it is measured.
 ## Hard parts
 
 - Windows itself changes all the time. Most of the work is in the noise.
+- The machines of GitHub Actions are [Windows Server with many programs](https://github.com/actions/runner-images) on them already. That is not
+  the PC of your readers.
 - Some things stay on purpose: your documents, a shared library. Give the maker a place to explain.
 - Be fair. Publish the method, let makers check it, correct mistakes with a date. Read the licence of each program before you automate it.
 
@@ -54,7 +61,6 @@ use guess what belongs to a program; here it is measured.
 
 - [Setup.cs](../src/Twinstance/Core/Setup.cs) installs and removes itself in about 100 lines. Use it as the first test, since you can see
   everything it does. [The note](../notes/one-file-installer.md)
-- [ci.yml](../.github/workflows/ci.yml) runs on a fresh Windows for each change
 
 ## What could go wrong
 

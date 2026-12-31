@@ -23,6 +23,7 @@ window.WindowStartupLocation = WindowStartupLocation.Manual;
 window.ShowActivated = false;   // the window in front stays in front
 window.ShowInTaskbar = false;
 window.Left = window.Top = -9000;
+window.Loaded += (_, _) => window.Left = window.Top = -9000;  // some windows move when they are loaded
 window.Show();
 window.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);  // until everything is laid out
 ```
@@ -30,9 +31,11 @@ window.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);  // unt
 It is the real window with real sizes. Everything can be asked now:
 
 - **Is a text cut off?** `LayoutInformation.GetLayoutClip` says whether the parent gave it too little room. For texts that end in "…"
-  measure the same text again without a limit.
-- **Can it be read?** Compare the text colour with the next solid background behind it. WCAG asks for 4.5 to 1. Ask only what really
-  paints there, `Border` and `Panel`: a check box has a white background too, but only in its box.
+  measure the same text again without a limit. In a row that is wider than the window every text has its room, and the last one is still not
+  seen: compare its place with the part of the row that is shown.
+- **Can it be read?** Compare the text colour with the next solid background behind it. WCAG asks for 4.5 to 1. Count what lets light
+  through, such as `Opacity`. Ask only what really paints there, the text itself, `Border` and `Panel`: a check box has a white background
+  too, but only in its box.
 - **Can a screen reader name it?** Every visible button needs a text or an `AutomationProperties.Name`.
 - **Does the work area get the room?** "The list starts within the first 75 units" and "a row is lower than 66 units" are tests here.
   A design rule that is not a test gets lost with the next changes.
@@ -58,12 +61,12 @@ Looking is part of the test, and some things only the checks find. When the two 
 - Make the data up, and make it hard: a long name, an empty list, four rows, four hundred rows, a language with long words.
 - Do not depend on the PC. The first run on GitHub failed because Claude Desktop was not installed there. Now the test brings a
   stand-in.
-- A window that moves itself when it is loaded comes back onto the screen. Set the place again in `Loaded`.
 
 ## Limits
 
 - It does not replace a person with a keyboard, a real screen reader or a second monitor.
 - Comparing pictures dot by dot is another matter: fonts differ between Windows versions. Here people look at them.
+- The check for contrast knows plain colours. A text on a picture or a gradient needs eyes.
 
 ## Take along
 

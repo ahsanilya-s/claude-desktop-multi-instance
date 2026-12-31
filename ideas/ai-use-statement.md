@@ -1,8 +1,7 @@
 # A statement on AI use, made from your own logs
 
-Universities such as Warwick and Limerick ask students to say how they used AI tools. A statement from memory leaves things out. A small
-program could make a first draft from the logs that these tools already keep on the PC, with the dates, the prompts and the files, for the
-student to correct.
+Some universities ask students to say how they used AI tools, and a statement from memory leaves things out. For chats there is a first
+program that makes a draft from an export. For tools that write code, whose logs already lie on the PC, none was found.
 
 | | |
 | --- | --- |
@@ -12,36 +11,44 @@ student to correct.
 | Size | 1 or 2 people, about 3 months (a guess) |
 | You need | Any language that reads JSON and text files |
 | Field | Education, AI tools |
-| Sources read | 3 universities, 4 existing tools |
+| Sources read | 3 universities, 3 existing tools |
 | Updated | 31 December 2026 |
 
 ## The problem
 
-A student works for six months with one or several AI tools. At the end a form asks: which tool, which version, what for, which prompts?
-After six months few people remember.
+A student works for six months on a program with one or several AI tools. At the end a form asks: which tool, which version, what for, which
+prompts? After six months few people remember.
 
 ## Is it real?
 
-- Warwick, revised on 29 November 2026: "Every submission carries a declaration." It also tells students to
-  [keep records of their use](https://warwick.ac.uk/fac/cross_fac/education-academy/teaching-practice/assessment/declarations/).
-- A Cambridge school's form asks for the tool with name and version, and for
-  [the prompts](https://www.cshss.cam.ac.uk/education/generative-artificial-intelligence-ai-and-scholarship/template-declaration-use-generative).
-- Limerick's form has a line that says the student
-  [has kept records](https://www.ul.ie/provost/functions-processes/academic-integrity-unit/toolkit/self-declaration-template).
+- Warwick, revised on 29 November 2026: "Every submission carries a declaration", and students should
+  [keep records of their use](https://warwick.ac.uk/fac/cross_fac/education-academy/teaching-practice/assessment/declarations/). The same page
+  names the limits: at a school where a declaration was compulsory, 74% of the students who had used AI did not fill it in, and collecting
+  logs can feel like being watched.
+- A Cambridge school offers its departments a **sample** form. It asks for the tool with name and version,
+  [the prompt](https://www.cshss.cam.ac.uk/education/generative-artificial-intelligence-ai-and-scholarship/template-declaration-use-generative),
+  what it was used for and what was changed afterwards.
+- Limerick's template does not ask how. The student confirms that the use was allowed and that
+  [records were kept](https://www.ul.ie/provost/functions-processes/academic-integrity-unit/toolkit/self-declaration-template).
 
 Not checked: how many universities ask for this, and how teachers use the statements. Ask three teachers and three students first.
 
 ## What exists
 
-Tools that mark which lines of code came from an AI, such as [git-ai](https://github.com/git-ai-project/git-ai). They answer "which
-line", for a team. No tool was found that answers the form of a university: what was asked, for which part of the work, and what the
-student did with the answer.
+- [ai-use-statement](https://github.com/tarisoy/ai-use-statement) (December 2026, MIT) takes a finished text and an export of ChatGPT or Claude,
+  marks the sentences that came from a chat and writes the statement as a Word file. It works in the browser and uploads nothing.
+- [ai-use-statement-docx](https://github.com/Yygz314/ai-use-statement-docx) (September 2026, MIT) does something similar as a skill for Codex.
+- [git-ai](https://github.com/git-ai-project/git-ai) links each line of code to the tool and the prompt, for teams, from the day it is installed.
+
+**Missing:** the student who wrote a **program** with a coding tool. Its logs know the dates and the files that changed.
 
 ## First version
 
-1. Read the logs of **one** tool. Claude Code, for example, keeps one text file for each conversation under `~/.claude/projects`.
-2. Let the student choose which folders and dates belong to the project. Nothing else is opened.
-3. Make a table: date, tool and version, what was asked in one line, files that changed.
+1. **Start on the first day.** Claude Code [removes conversations after 30 days](https://code.claude.com/docs/en/sessions) unless you change
+   `cleanupPeriodDays`. The program has to say so at once; at the end it is too late.
+2. Read the logs of **one** tool. Claude Code keeps one text file for each conversation under `~/.claude/projects`.
+3. Let the student choose which folders and dates belong to the project. Nothing else is opened. Make a table: date, tool and version, what
+   was asked in one line, files that changed.
 4. The student marks each line: idea, code, text, explanation, not used.
 5. Write the statement in the words of one real form, with the table as an appendix.
 

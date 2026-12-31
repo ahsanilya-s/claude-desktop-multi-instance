@@ -34,11 +34,12 @@ var wish = new Wish { Share = Take("share") };
 wish.What = One(projects);
 Take("with");
 wish.Who = One(people);
+if (wish.What == null || wish.Who == null) return Ask("What, and with whom?");
 if (words.Count > 0) return Ask($"I did not understand \"{string.Join(" ", words)}\"");
 ```
 
 "Except", "until Friday", "only the first half" are words like any other. They are left over, so nothing happens and the person is
-asked. You do not have to know them to be safe from them.
+asked. You do not have to know them to be safe from them. A question mark counts too: "share it with Ada?" is not an order.
 
 **Show before you do.** The window says in plain words what would be given to whom, and nothing happens without a click. This catches
 the rest.
@@ -47,7 +48,8 @@ the rest.
 other way round, somebody has read what they should not.
 
 **Mend typing mistakes only where the words mean nothing.** "Stop" and "shop" are one letter apart. A word is changed only if it is
-unknown as it stands and only one known word is near. Never change names of people or things.
+unknown as it stands and only one known word is near. A mistyped name becomes only one that exists here, and the window shows it before
+anything happens.
 
 ## How it was tested
 
@@ -59,8 +61,9 @@ at random. The meaning is known, and the reader has two right answers: exactly t
 | Without mistakes | 2,481 | 519 | 0 |
 | With one or two typing mistakes | 1,790 | 1,203 | 7 |
 
-The 519 wanted something that does not exist here, such as a time limit. The seven asked about another account or another conversation than
-was meant; none of them changed a permission, because the window came first. You can repeat this with the numbers 1 to 6, 500 sentences each:
+The 519 wanted something that does not exist here, such as a time limit. Of the seven, six asked about another account than was meant, and
+one about a whole project instead of one conversation. None of them changed a permission, because the window came first. You can repeat
+this with the numbers 1 to 6, 500 sentences each:
 `dotnet run --project tests\Twinstance.Tests -- --random sentences 1 500 --slips`.
 
 7,500 everyday sentences made of similar words gave nothing to anybody. 42 of them ended a permission, such as "don't show the team

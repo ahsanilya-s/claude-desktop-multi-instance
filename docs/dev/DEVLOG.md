@@ -85,7 +85,7 @@ Short record of the work and why things went the way they did. Newest last.
   and found nothing about it. So there are now notes, samples and project ideas, and the front page names them in one line, below the
   program.
 - **The code first.** It had grown into long lines with several steps in each. A tool of our own unfolded them, one step to a line:
-  3,175 lines became 17,509, and the release build before and after is the same byte for byte. Then the largest files were split by
+  10,305 lines became 24,620, and the release build before and after is the same byte for byte. Then the largest files were split by
   topic, and shared work got its own folder. [How it was shown](../../notes/reformat-without-changing.md).
 - **Writing about it found faults in it.** The note on settings files says "onto the disk before the swap" and "move a damaged file
   aside". Twinstance did neither. The note on window tests describes two checks for cut-off and faint texts that only its sample had. Added to
@@ -95,5 +95,13 @@ Short record of the work and why things went the way they did. Newest last.
 - **One source for each text.** Notes and ideas are Markdown files that read well on GitHub. A script makes the web pages, the
   lists, the sitemap and the list for AI assistants from them, and stops at links to files that do not exist. CI checks that
   they are up to date.
+- **Then two reviewers tried to prove it wrong.** Both were AI agents that had not written a word of it. In the notes and samples they
+  found 23 faults. The worst: an instruction that would have deleted the entries of all programs in Windows' list of default apps,
+  a settings file that was not saved while another program was reading it, and a test whose names were too tame to show a fault that was
+  there. Two were in Twinstance itself: the settings were not saved in that moment either, and the text of a deleted note stayed in
+  the backup. In the ideas, eight sentences about what exists were wrong, because tools had appeared in the same month, and about
+  twenty citations said more than their source. Each point was checked again at its source before it was changed.
+- **What to do next time:** search twice, the second time sorted by last update; open the paper and not only its summary; let somebody
+  else try to break every sample before it is called one.
 - **Not done:** no promise about places in searches or answers of assistants. Nobody can give one, and no measurement was found
   that `llms.txt` changes anything. It is there because it costs nothing.
