@@ -134,14 +134,14 @@ function ConvertTo-List([string[]]$lines, [string]$from) {
         # "- [ ] text" is a box to tick, on paper.
         $box = if ($text -match '^\[ \] ') { $text = $text.Substring(4); '&#9744; ' } else { '' }
         [void]$html.Append('<li>' + $box + (ConvertTo-Line $text $from))
-        if ($n -lt $inner.Count) { [void]$html.Append("`n" + (ConvertTo-Html ($inner[$n..($inner.Count - 1)]) $from)) }
+        if ($n -lt $inner.Count) { [void]$html.Append("`n" + (ConvertTo-Markup ($inner[$n..($inner.Count - 1)]) $from)) }
         [void]$html.Append("</li>`n")
     }
     [void]$html.Append($(if ($ordered) { "</ol>`n" } else { "</ul>`n" }))
     return $html.ToString()
 }
 
-function ConvertTo-Html([string[]]$lines, [string]$from) {
+function ConvertTo-Markup([string[]]$lines, [string]$from) {
     $html = New-Object System.Text.StringBuilder
     $i = 0
     while ($i -lt $lines.Count) {
@@ -178,7 +178,7 @@ function ConvertTo-Html([string[]]$lines, [string]$from) {
                 }
                 [void]$html.Append("</tbody></table></div>`n")
             }
-            'quote' { [void]$html.Append("<blockquote>`n" + (ConvertTo-Html @($block | ForEach-Object { $_ -replace '^> ?', '' }) $from) + "</blockquote>`n") }
+            'quote' { [void]$html.Append("<blockquote>`n" + (ConvertTo-Markup @($block | ForEach-Object { $_ -replace '^> ?', '' }) $from) + "</blockquote>`n") }
             'list' { [void]$html.Append((ConvertTo-List @($block | Where-Object { $_ -notmatch '^\s*$' }) $from)) }
             default { [void]$html.Append('<p>' + (ConvertTo-Line (@($block | ForEach-Object { $_.Trim() }) -join ' ') $from) + "</p>`n") }
         }
@@ -188,9 +188,10 @@ function ConvertTo-Html([string[]]$lines, [string]$from) {
 
 # ---- pages
 
-# Title, summary, facts and the rest of a source.
-function Get-Source([string]$folder, [string]$name) {
-    $lines = (Read-Text "$folder/$name").TrimEnd("`n").Split("`n")
+# Title, summary, facts and the rest of a source, or of $text in its place.
+function Get-Source([string]$folder, [string]$name, [string]$text) {
+    if (-not $text) { $text = Read-Text "$folder/$name" }
+    $lines = $text.TrimEnd("`n").Split("`n")
     if ($lines[0] -notmatch '^# (.+)$') { throw "$folder/$name does not start with a title." }
     $page = @{ Folder = $folder; Name = $name; Title = $Matches[1]; Facts = [ordered]@{} }
     $i = 1
@@ -230,7 +231,7 @@ function Get-Html([hashtable]$page) {
     # Search engines cut titles off after about 60 letters, so a long one goes without the name of the group.
     $end = " | $(if ($index) { 'Twinstance' } else { $group.One })"
     $head = $title + $(if ($title.Length + $end.Length -le 65) { $end })
-    $body = (ConvertTo-Html $page.Body $folder)
+    $body = (ConvertTo-Markup $page.Body $folder)
     $crumbs = @("{ `"@type`": `"ListItem`", `"position`": 1, `"name`": `"Twinstance`", `"item`": `"$site`" }",
         "{ `"@type`": `"ListItem`", `"position`": 2, `"name`": `"$($group.Name)`", `"item`": `"$site$folder/`" }")
     if (-not $index) { $crumbs += "{ `"@type`": `"ListItem`", `"position`": 3, `"name`": $(ConvertTo-JsonText $title), `"item`": `"$url`" }" }
@@ -369,9 +370,8 @@ foreach ($folder in 'notes', 'ideas') {
     }
     $text = Set-List $text $rows.ToString()
     Set-Made "$folder/README.md" $text
-    if ($Check -and $stale.Contains("$folder/README.md")) { continue }
 
-    $index = Get-Source $folder 'README.md'
+    $index = Get-Source $folder 'README.md' $text
     Set-Made "docs/$folder/index.html" (Get-Html $index)
     $places.Add("$site$folder/|$(ConvertTo-Date $index.Facts['Updated'])")
     foreach ($p in $all) {

@@ -56,6 +56,7 @@ settings.
 | copy one piece into your own program | `samples` |
 | correct a note or an idea | `notes`, `ideas`. Then run `tools\Build-Site.ps1`, which makes the web pages |
 | change the other web pages | `docs\*.html`, by hand |
+| change what runs on GitHub | `.github\workflows`: the checks for each change, the release, and the message to search engines (its public key is the text file with the long name in `docs`) |
 | know why something is as it is | [ARCHITECTURE.md](docs/dev/ARCHITECTURE.md), [DEVLOG.md](docs/dev/DEVLOG.md), `notes` |
 
 ## Development setup
